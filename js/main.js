@@ -163,7 +163,7 @@
   });
 
   /* ---------------- Contact and course registration forms ---------------- */
-  ["contact-form", "registration-form"].forEach(function (formId) {
+  ["contact-form", "registration-form", "assessment-form"].forEach(function (formId) {
     var form = document.getElementById(formId);
     if (!form) return;
     var statusEl = document.getElementById("form-status");
@@ -227,7 +227,7 @@
         var courseErr = courseField.querySelector(".field-error");
         if (!courseField.querySelector('input[type="checkbox"]:checked')) {
           courseField.classList.add("has-error");
-          if (courseErr) courseErr.textContent = "Pick at least one course.";
+          if (courseErr) courseErr.textContent = courseField.getAttribute("data-error") || "Pick at least one course.";
           valid = false;
         } else {
           courseField.classList.remove("has-error");
