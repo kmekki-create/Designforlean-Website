@@ -118,8 +118,26 @@
         },
         { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
       );
+      /* A very tall element (such as the Field Notes list) can never show 15% of
+         itself in one window, so it would stay invisible. Reveal those as soon as
+         any part of them is on screen. */
+      var ioTall = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              ioTall.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0, rootMargin: "0px 0px -40px 0px" }
+      );
       revealEls.forEach(function (el) {
-        io.observe(el);
+        if (el.offsetHeight > window.innerHeight * 2) {
+          ioTall.observe(el);
+        } else {
+          io.observe(el);
+        }
       });
     }
   }
