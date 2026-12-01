@@ -1611,3 +1611,11 @@ table.compare td.no {
   .reg-facts, .check-group { grid-template-columns: 1fr; }
   .reg-agenda li { grid-template-columns: 4rem 1fr; }
 }
+
+/* ---------- Program card requirements ---------- */
+.program-card .program-hours { font-family: "JetBrains Mono", monospace; font-size: var(--text-sm); letter-spacing: 0.04em; color: var(--gold-400); margin: 0; }
+.program-card .program-label { font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: calc(var(--space-2) * -1); }
+.program-card .program-req { margin: auto 0 0; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); display: flex; flex-direction: column; gap: var(--space-3); }
+.program-card .program-req dt { font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); }
+.program-card .program-req dd { margin: 2px 0 0; font-size: var(--text-sm); font-weight: 600; }
+.program-card .btn-block { margin-top: 0; }
