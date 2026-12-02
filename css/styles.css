@@ -1619,3 +1619,30 @@ table.compare td.no {
 .program-card .program-req dt { font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); }
 .program-card .program-req dd { margin: 2px 0 0; font-size: var(--text-sm); font-weight: 600; }
 .program-card .btn-block { margin-top: 0; }
+
+/* ---- Book page ---- */
+[hidden] { display: none !important; }
+.book-hero { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+.book-cover img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55), 0 8px 20px -8px rgba(0,0,0,0.4); }
+.book-sub { font-size: var(--text-xl); color: var(--text-secondary); margin: var(--space-3) 0 var(--space-5); line-height: 1.4; }
+.book-formats { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-6) 0; }
+.book-format { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.book-format-name { font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); }
+.book-format-price { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.02em; }
+.book-reserve-box { padding: var(--space-5); border: 1px solid rgba(217, 164, 65, 0.4); border-radius: var(--radius-md, 12px); background: linear-gradient(180deg, rgba(217, 164, 65, 0.07), var(--surface) 60%); }
+.book-reserve-lead { margin: 0 0 var(--space-4); line-height: 1.6; }
+.book-cta-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+@media (max-width: 800px) {
+  .book-hero { grid-template-columns: 1fr; gap: var(--space-8); }
+  .book-cover { max-width: 300px; margin-inline: auto; }
+  .book-cta-row .btn { width: 100%; }
+}
+
+/* Nine nav links: keep labels on one line and tighten spacing on mid-width screens */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1360px) {
+  .nav-links { gap: var(--space-5); }
+  .nav-inner { gap: var(--space-4); }
+  .nav-actions .btn-secondary { display: none; }
+}
+.book-hero.no-cover { grid-template-columns: minmax(0, 760px); }

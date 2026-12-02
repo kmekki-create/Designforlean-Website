@@ -163,7 +163,25 @@
   });
 
   /* ---------------- Contact and course registration forms ---------------- */
-  ["contact-form", "registration-form", "assessment-form"].forEach(function (formId) {
+  /* ---------------- Book reservation buttons ----------------
+     Each button carries its payment link in data-pay. A button stays hidden
+     until it has an https link; the "opens soon" button shows meanwhile. */
+  (function () {
+    var anyPay = false;
+    document.querySelectorAll("a[data-pay]").forEach(function (a) {
+      var url = (a.getAttribute("data-pay") || "").trim();
+      if (/^https:\/\//.test(url)) {
+        a.setAttribute("href", url);
+        a.hidden = false;
+        anyPay = true;
+      }
+    });
+    if (anyPay) {
+      document.querySelectorAll("[data-pay-soon]").forEach(function (el) { el.hidden = true; });
+    }
+  })();
+
+  ["contact-form", "registration-form", "assessment-form", "book-form"].forEach(function (formId) {
     var form = document.getElementById(formId);
     if (!form) return;
     var statusEl = document.getElementById("form-status");
