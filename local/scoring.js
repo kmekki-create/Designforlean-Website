@@ -161,6 +161,16 @@
     var orderW = content.part_a.display_order_W.slice();
     var partAIds = orderA.concat(orderW);
     var quickIds = partAIds.concat(essentials.map(function (item) { return item.id; }));
+    var pairs = content.merges && Array.isArray(content.merges.pairs) ? content.merges.pairs.slice() : [];
+    var pairById = Object.create(null);
+    var pairByFill = Object.create(null);
+    pairs.forEach(function (pair) {
+      pairById[pair.asked_as] = pair;
+      pairById[pair.fills] = pair;
+      pairByFill[pair.fills] = pair;
+    });
+    var separateAttributes = attributes.filter(function (item) { return item.asked_separately !== false; });
+    var askedIds = quickIds.concat(separateAttributes.map(function (item) { return item.id; }), warnings.map(function (item) { return item.id; }));
     var fullIds = quickIds.concat(attributes.map(function (item) { return item.id; }), warnings.map(function (item) { return item.id; }));
     var allow = Object.create(null);
     fullIds.forEach(function (id) { allow[id] = true; });
@@ -181,6 +191,10 @@
       clusters: content.part_b.clusters.slice(),
       quickIds: quickIds,
       fullIds: fullIds,
+      askedIds: askedIds,
+      pairs: pairs,
+      pairById: pairById,
+      pairByFill: pairByFill,
       allow: allow,
       quickSet: quickSet,
       awByTable: awByTable
@@ -484,6 +498,78 @@
     return isScale(value) ? value : null;
   }
 
+  function attributeValue(answers, id, idx) {
+    var pair = idx.pairById[id];
+    if (pair) {
+      var fromPartA = ratedValue(answers, pair.asked_as);
+      if (fromPartA != null) return fromPartA;
+      return ratedValue(answers, pair.fills);
+    }
+    return ratedValue(answers, id);
+  }
+
+  function syncMerged(answers, idx) {
+    if (!answers) return answers;
+    idx.pairs.forEach(function (pair) {
+      var asked = answers[pair.asked_as];
+      var fills = answers[pair.fills];
+      var askedOk = isScale(asked);
+      var fillsOk = isScale(fills);
+      if (askedOk && fillsOk && asked !== fills) return;
+      if (askedOk && !fillsOk) answers[pair.fills] = asked;
+      else if (fillsOk && !askedOk) answers[pair.asked_as] = fills;
+    });
+    return answers;
+  }
+
+  function setAnswer(answers, id, value, idx) {
+    var pair = idx.pairById[id];
+    if (!isScale(value)) {
+      delete answers[id];
+      if (pair) {
+        delete answers[pair.asked_as];
+        delete answers[pair.fills];
+      }
+      return answers;
+    }
+    if (pair) {
+      answers[pair.asked_as] = value;
+      answers[pair.fills] = value;
+    } else {
+      answers[id] = value;
+    }
+    return answers;
+  }
+
+  function mergedConflict(answers, idx) {
+    if (!answers) return null;
+    for (var i = 0; i < idx.pairs.length; i += 1) {
+      var pair = idx.pairs[i];
+      var asked = answers[pair.asked_as];
+      var fills = answers[pair.fills];
+      if (isScale(asked) && isScale(fills) && asked !== fills) {
+        return pair.asked_as + " and " + pair.fills + " are a merged pair and must have the same rating.";
+      }
+    }
+    return null;
+  }
+
+  function toCsv(answers, idx) {
+    var mirrored = syncMerged(copyAnswers(answers, idx), idx);
+    var lines = ["id,value,maps_to"];
+    function row(id) {
+      if (!isScale(mirrored[id])) return;
+      var pair = idx.pairById[id];
+      var maps = pair ? pair.maps_to.join("|") : "";
+      lines.push(id + "," + mirrored[id] + "," + maps);
+    }
+    idx.partAIds.forEach(row);
+    idx.essentials.forEach(function (item) { row(item.id); });
+    idx.attributes.forEach(function (item) { row(item.id); });
+    idx.warnings.forEach(function (item) { row(item.id); });
+    return lines.join("\r\n") + "\r\n";
+  }
+
   function profile(answers, teamStat, idx) {
     var essentials = idx.essentials.map(function (item) {
       var teamCell = teamStat ? teamStat[item.id] : null;
@@ -508,7 +594,7 @@
       var attrs = idx.attributes.filter(function (item) { return item.cluster === cluster.id; });
       var vals = [];
       attrs.forEach(function (item) {
-        var value = ratedValue(answers, item.id);
+        var value = attributeValue(answers, item.id, idx);
         if (value != null) vals.push(value);
       });
       var need = Math.ceil(attrs.length / 2);
@@ -526,7 +612,7 @@
     var topAttrs = idx.attributes.filter(function (item) { return item.top_ten; });
     var topVals = [];
     topAttrs.forEach(function (item) {
-      var value = ratedValue(answers, item.id);
+      var value = attributeValue(answers, item.id, idx);
       if (value != null) topVals.push(value);
     });
     var topTen = topVals.length >= CONFIG.TOP_TEN_MIN
@@ -534,7 +620,7 @@
       : null;
     var ratedAttrs = [];
     idx.attributes.forEach(function (item) {
-      var value = ratedValue(answers, item.id);
+      var value = attributeValue(answers, item.id, idx);
       if (value != null) ratedAttrs.push({ id: item.id, n: item.n, name: item.name, label: item.label, value: value });
     });
     var lowest = ratedAttrs.slice().sort(function (a, b) { return a.value - b.value || a.n - b.n; }).slice(0, 5);
@@ -592,6 +678,7 @@
         statement: first.statement,
         why: "Live warning sign to work on first (Level " + first.level + ").",
         humanShare: humanShareFor(first.item, idx),
+        remedy: first.item.remedy || null,
         level: first.level,
         raw: first.raw
       });
@@ -621,6 +708,7 @@
         statement: best.item.self,
         why: why,
         humanShare: isStop ? humanShareFor(best.item, idx) : null,
+        remedy: isStop ? (best.item.remedy || null) : null,
         level: best.item.level,
         raw: stat[best.id].mean,
         eff: best.eff
@@ -658,7 +746,7 @@
     var any = false;
     level.names.forEach(function (name) {
       var id = "N" + name.attr;
-      var value = ratedValue(answers, id);
+      var value = attributeValue(answers, id, idx);
       if (value != null) any = true;
       if (value != null && value < CONFIG.SCALE_MAX) {
         rated.push({ label: name.label, attr: name.attr, id: id, value: value, item_ids: name.item_ids.slice() });
@@ -697,13 +785,24 @@
       labels: [],
       groups: groups.map(function (group) {
         var statements = group.item_ids.map(function (id) { return idx.items[id] ? idx.items[id].self : ""; }).filter(Boolean);
+        var draftLine = false;
+        if (!statements.length) {
+          group.names.forEach(function (name) {
+            var attr = idx.items[name.id];
+            if (attr && attr.plan_behavior_self) {
+              statements.push(attr.plan_behavior_self);
+              draftLine = true;
+            }
+          });
+        }
         var same = statements.length === 1 && statements[0] === practiceStatement && practiceStatement !== "";
         return {
           labels: group.names.map(function (name) { return name.label; }),
           names: group.names,
           statements: statements,
           sameAs: same ? practiceStep : 0,
-          empty: group.item_ids.length === 0
+          empty: statements.length === 0,
+          draft: draftLine
         };
       })
     };
@@ -716,14 +815,15 @@
     return answers;
   }
 
-  function copyAnswers(answers, allow) {
+  function copyAnswers(answers, idx) {
+    var allow = idx.allow;
     var out = Object.create(null);
     if (!answers || typeof answers !== "object") return out;
     Object.keys(answers).forEach(function (id) {
       if (!allow[id]) return;
       if (isScale(answers[id])) out[id] = answers[id];
     });
-    return out;
+    return syncMerged(out, idx);
   }
 
   function normalizePlan(plan) {
@@ -817,18 +917,28 @@
     var items = Object.create(null);
     var keys = Object.keys(raw.items);
     for (var i = 0; i < keys.length; i += 1) {
-      if (!idx.quickSet[keys[i]]) return { ok: false, message: "This file contains an unknown item." };
+      if (!idx.quickSet[keys[i]] && !idx.pairByFill[keys[i]]) return { ok: false, message: "This file contains an unknown item." };
+    }
+    function readCell(cell) {
+      if (!cell || typeof cell.n !== "number" || !Number.isInteger(cell.n) || typeof cell.sum !== "number" || !Number.isInteger(cell.sum)) return null;
+      if (cell.n < 0 || cell.n > raw.raterCount || cell.sum < cell.n || cell.sum > CONFIG.SCALE_MAX * cell.n) return null;
+      return { n: cell.n, sum: cell.sum };
     }
     for (var q = 0; q < idx.quickIds.length; q += 1) {
       var id = idx.quickIds[q];
-      var cell = raw.items[id];
-      if (!cell || typeof cell.n !== "number" || !Number.isInteger(cell.n) || typeof cell.sum !== "number" || !Number.isInteger(cell.sum)) {
-        return { ok: false, message: "A count in this summary is not valid." };
+      var cell = readCell(raw.items[id]);
+      if (!cell) return { ok: false, message: "A count in this summary is not valid." };
+      items[id] = cell;
+    }
+    for (var p = 0; p < idx.pairs.length; p += 1) {
+      var pair = idx.pairs[p];
+      var asked = items[pair.asked_as];
+      var filled = raw.items[pair.fills] ? readCell(raw.items[pair.fills]) : null;
+      if (raw.items[pair.fills] && !filled) return { ok: false, message: "A count in this summary is not valid." };
+      if (filled && asked && (filled.n !== asked.n || filled.sum !== asked.sum)) {
+        return { ok: false, message: pair.asked_as + " and " + pair.fills + " are a merged pair and must have the same rating." };
       }
-      if (cell.n < 0 || cell.n > raw.raterCount || cell.sum < cell.n || cell.sum > CONFIG.SCALE_MAX * cell.n) {
-        return { ok: false, message: "A count in this summary is not valid." };
-      }
-      items[id] = { n: cell.n, sum: cell.sum };
+      items[pair.fills] = { n: asked.n, sum: asked.sum };
     }
     return {
       ok: true,
@@ -865,7 +975,7 @@
       team: asString(src.team, 200),
       date: date,
       length: length,
-      answers: copyAnswers(src.answers, idx.allow),
+      answers: copyAnswers(src.answers, idx),
       team_summary: team,
       snapshots: normalizeSnapshots(src.snapshots),
       plan: normalizePlan(src.plan),
@@ -970,6 +1080,8 @@
           if (!idx.allow[answerIds[a]]) return reject("This file contains an unknown item.");
           if (!isScale(raw.answers[answerIds[a]])) return reject("A rating in this file is outside the scale.");
         }
+        var conflict = mergedConflict(raw.answers, idx);
+        if (conflict) return reject(conflict);
       }
       if (raw.team_summary != null) {
         var teamCheck = summaryShape(raw.team_summary, idx);
@@ -1025,6 +1137,10 @@
         }
       });
       items[id] = { n: n, sum: sum };
+    });
+    idx.pairs.forEach(function (pair) {
+      var cell = items[pair.asked_as];
+      if (cell) items[pair.fills] = { n: cell.n, sum: cell.sum };
     });
     return {
       kind: CONFIG.KIND_SUMMARY,
@@ -1092,7 +1208,7 @@
       attributes: idx.attributes.length,
       table52: idx.warnings.length,
       quick: idx.quickIds.length,
-      full: idx.fullIds.length,
+      full: idx.askedIds.length,
       clusters: clusterCounts,
       levels: levelCounts
     };
@@ -1128,6 +1244,10 @@
     analyzeGaps: analyzeGaps,
     gapLabel: gapLabel,
     profile: profile,
+    attributeValue: attributeValue,
+    setAnswer: setAnswer,
+    syncMerged: syncMerged,
+    toCsv: toCsv,
     buildPlan: buildPlan,
     baseSelfAnswers: baseSelfAnswers,
     normalize: normalize,

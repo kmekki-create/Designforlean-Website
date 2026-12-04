@@ -29,6 +29,7 @@
   var CHAPTER = "See Chapter 6 for examples.";
   var DAY1 = "Pick one visible change from the focus areas above and start. One behavior for the next ninety days.";
   var YEARLY = "Once a year, read the Table 5.2 warnings and ask, honestly, where you have begun to claim what is not yours: greatness, indispensability, ownership, the right to compel.";
+  var DRAFT_NOTE = "Draft wording, pending author approval; a later change request may revise text only (no logic changes).";
 
   var mem = Object.create(null);
   var S = {
@@ -151,7 +152,8 @@
   }
 
   function download(filename, obj) {
-    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+    var text = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+    var blob = new Blob([text], { type: typeof obj === "string" ? "text/csv" : "application/json" });
     var url = URL.createObjectURL(blob);
     var link = document.createElement("a");
     link.href = url;
@@ -186,7 +188,7 @@
   }
 
   function header(current) {
-    var html = '<header class="top"><p class="mark">The Trustee Leader</p><nav aria-label="Pages">';
+    var html = '<header class="top"><div class="brand"><p class="mark">The Trustee Leader</p><p class="mark-sub">Self-assessment</p></div><nav aria-label="Pages">';
     function link(path, label) {
       html += '<a href="#' + path + '"' + (current === path ? ' aria-current="page"' : "") + ">" + label + "</a>";
     }
@@ -204,8 +206,22 @@
     return '<footer>Content version ' + esc(content.contentVersion) + ". Local assessment. Nothing on this page is sent to a server.</footer>";
   }
 
-  function field(id, label, value, bind, type) {
-    return '<label class="field" for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || "text") + '" data-bind="' + bind + '" value="' + esc(value || "") + '">';
+  function field(id, label, value, bind, type, complete) {
+    return '<label class="field" for="' + id + '">' + label + '</label><input id="' + id + '" name="' + id + '" autocomplete="' + (complete || "on") + '" type="' + (type || "text") + '" data-bind="' + bind + '" value="' + esc(value || "") + '">';
+  }
+
+  function draftNote() {
+    return '<p class="small draft-note">' + DRAFT_NOTE + "</p>";
+  }
+
+  function readAutofill(target) {
+    var form = target && target.form;
+    if (!form) {
+      if (target && target.dataset && target.dataset.bind) bindValue(target.dataset.bind, target.value);
+      return;
+    }
+    var nodes = form.querySelectorAll("[data-bind]");
+    for (var i = 0; i < nodes.length; i += 1) bindValue(nodes[i].dataset.bind, nodes[i].value);
   }
 
   function ratings(id, current, withDK) {
@@ -259,9 +275,9 @@
   }
 
   function invitePanel(assessment) {
-    var html = '<section class="card" id="invite"><h2>Invite raters</h2>';
+    var html = '<section class="card" id="invite"><h2 class="band band-plan">Invite raters</h2>';
     html += '<label class="field" for="facilitator-name">Who will collect the ratings?</label>';
-    html += '<input id="facilitator-name" type="text" data-bind="invite" value="' + esc(S.inviteName) + '">';
+    html += '<input id="facilitator-name" name="facilitator-name" autocomplete="name" type="text" data-bind="invite" value="' + esc(S.inviteName) + '">';
     html += '<label class="field" for="invite-text">Suggested message</label>';
     html += '<textarea id="invite-text" readonly>' + esc(inviteMessage()) + "</textarea>";
     html += '<div class="row-actions"><button type="button" class="primary" data-action="copy-invite">Copy invitation</button>';
@@ -271,22 +287,22 @@
   }
 
   function identityFields(assessment) {
-    var html = '<fieldset class="setup"><legend>This assessment</legend>';
-    html += field("leader-name", "Leader name", assessment.leader.name, "name");
-    html += field("leader-role", "Role", assessment.leader.role, "role");
-    html += field("leader-org", "Organization", assessment.leader.org, "org");
-    html += field("team", "Team", assessment.team, "team");
+    var html = '<form autocomplete="on"><fieldset class="setup"><legend>This assessment</legend>';
+    html += field("leader-name", "Leader name", assessment.leader.name, "name", "text", "name");
+    html += field("leader-role", "Role", assessment.leader.role, "role", "text", "organization-title");
+    html += field("leader-org", "Organization", assessment.leader.org, "org", "text", "organization");
+    html += field("team", "Team", assessment.team, "team", "text", "on");
     html += '<p class="small">One team at a time. A leader of several groups may get different results for each.</p>';
     html += field("assessment-date", "Assessment date", assessment.date, "date", "date");
     html += '<label class="field" for="length">Length</label><select id="length" data-bind="length">';
     html += '<option value="quick"' + (assessment.length !== "full" ? " selected" : "") + ">Quick</option>";
     html += '<option value="full"' + (assessment.length === "full" ? " selected" : "") + ">Full</option></select>";
-    html += '<p class="small">Quick is 38 ratings. Full is 122 ratings and can be done in several sittings. Moving to Full keeps the answers you already gave.</p>';
+    html += '<p class="small">Quick is 38 ratings. Full is 115 ratings and can be done in several sittings. Moving to Full keeps the answers you already gave.</p>';
     html += '<div class="row-actions"><button type="button" data-action="another-team">Start another assessment for a different team</button>';
     html += '<button type="button" data-action="refresh">Show the statements</button>';
     html += '<button type="button" data-action="toggle-invite">Invite raters</button></div>';
     if (S.showInvite) html += invitePanel(assessment);
-    html += "</fieldset>";
+    html += "</fieldset></form>";
     return html;
   }
 
@@ -296,13 +312,13 @@
     var html = '<div class="scale-sticky">' + SCALE_LEGEND + "</div>";
     html += '<p aria-live="polite">' + answeredCount(idx.partAIds, answers) + " of 31 answered</p>";
     html += '<p><button type="button" data-action="first-unanswered">Go to first unanswered</button></p>';
-    html += "<h2>Leadership behaviors</h2><p>" + PART_A_HELP + "</p>";
+    html += '<h2 class="band band-do">Leadership behaviors</h2><p>' + PART_A_HELP + "</p>";
     idx.orderA.forEach(function (id, index) {
       var item = idx.items[id];
       html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + (index + 1) + "</span> " + esc(item.self) + "</legend>";
       html += ratings(id, answers[id], false) + "</fieldset>";
     });
-    html += "<h2>Warning signs</h2><p>" + WARN_SELF + "</p>";
+    html += '<h2 class="band band-warn">Warning signs</h2><p>' + WARN_SELF + "</p>";
     idx.orderW.forEach(function (id) {
       var item = idx.items[id];
       html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + esc(id) + "</span> " + esc(item.self) + "</legend>";
@@ -313,34 +329,43 @@
     } else {
       html += '<p class="note">All 31 statements are answered. <a href="#/results">See your level</a></p>';
     }
-    html += "<h2>Essentials</h2><p>" + HUMAN + "</p><p>" + ESSENTIAL_HELP + "</p>";
+    html += draftNote();
+    html += '<h2 class="band band-essential">Essentials</h2><p>' + HUMAN + "</p><p>" + ESSENTIAL_HELP + "</p>";
     idx.essentials.forEach(function (item) {
       html += '<fieldset class="item" id="item-' + item.id + '"><legend>' + esc(item.label) + "</legend>";
       html += '<p class="small">' + esc(item.names) + "</p>";
       html += '<p><span class="k">Reflect:</span> ' + esc(item.test_question) + "</p>";
+      if (item.self_question) html += '<p class="book">' + esc(item.self_question) + "</p>";
       html += '<p><span class="k">Red flag:</span> ' + esc(item.red_flag) + "</p>";
       html += ratings(item.id, answers[item.id], false);
       html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
     });
     if (assessment.length === "full") {
-      html += "<h2>Attributes</h2><p>" + HUMAN + "</p><p>" + ATTR_HELP + "</p>";
+      html += '<h2 class="band band-attr">Attributes</h2><p>' + HUMAN + "</p><p>" + ATTR_HELP + "</p>";
       idx.clusters.forEach(function (cluster) {
         var attrs = idx.attributes.filter(function (item) { return item.cluster === cluster.id; });
-        var rated = attrs.filter(function (item) { return TLA.isScale(answers[item.id]); }).length;
+        var rated = attrs.filter(function (item) { return TLA.attributeValue(answers, item.id, idx) != null; }).length;
         var open = S.openClusters[String(cluster.id)] ? " open" : "";
         html += '<details data-cluster="' + cluster.id + '"' + open + "><summary>" + esc(cluster.name) + " <span class=\"small\">" + rated + " of " + attrs.length + " rated</span></summary>";
         html += '<p class="small">' + esc(cluster.description) + "</p>";
         attrs.forEach(function (item) {
+          var merged = item.asked_separately === false && item.asked_as;
+          var value = TLA.attributeValue(answers, item.id, idx);
           html += '<fieldset class="item" id="item-' + item.id + '"><legend><span lang="ar" dir="rtl">' + esc(item.arabic) + "</span> " + esc(item.name);
           if (item.top_ten) html += ' <span class="pill">Top Ten</span>';
           html += "</legend><p>" + esc(item.label) + "</p>";
-          if (item.plain) html += '<p class="plain">' + esc(item.plain) + "</p>";
-          html += ratings(item.id, answers[item.id], false);
+          if (merged) {
+            html += '<p class="book">' + esc(idx.items[item.asked_as].self) + "</p>";
+            html += '<p class="small">Already answered in Part A (' + esc(item.asked_as) + "). This rating also counts for this Name.</p>";
+          } else if (item.plain_self) {
+            html += '<p class="plain">' + esc(item.plain_self) + "</p>";
+          }
+          html += ratings(item.id, value, false);
           html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
         });
         html += "</details>";
       });
-      html += "<h2>Allah-alone warnings</h2><p>" + HUMAN + "</p><p>" + WARN_SELF + "</p>";
+      html += '<h2 class="band band-audit">Allah-alone warnings</h2><p>' + HUMAN + "</p><p>" + WARN_SELF + "</p>";
       idx.warnings.forEach(function (item) {
         html += '<fieldset class="item" id="item-' + item.id + '"><legend>' + formatName(item.name) + "</legend>";
         html += "<p>" + esc(item.prompt) + "</p>";
@@ -353,16 +378,16 @@
 
   function createForm() {
     var d = S.draft;
-    var html = "<h1>I am the leader</h1>";
-    html += field("leader-name", "Leader name", d.name, "draft-name");
-    html += field("leader-role", "Role", d.role, "draft-role");
-    html += field("leader-org", "Organization", d.org, "draft-org");
-    html += field("team", "Team", d.team, "draft-team");
+    var html = '<form autocomplete="on"><h1>I am the leader</h1>';
+    html += field("leader-name", "Leader name", d.name, "draft-name", "text", "name");
+    html += field("leader-role", "Role", d.role, "draft-role", "text", "organization-title");
+    html += field("leader-org", "Organization", d.org, "draft-org", "text", "organization");
+    html += field("team", "Team", d.team, "draft-team", "text", "on");
     html += '<p class="small">One team at a time. A leader of several groups may get different results for each.</p>';
     html += field("assessment-date", "Assessment date", d.date, "draft-date", "date");
     html += '<label class="field" for="length">Length</label><select id="length" data-bind="draft-length"><option value="quick"' + (d.length !== "full" ? " selected" : "") + '>Quick</option><option value="full"' + (d.length === "full" ? " selected" : "") + ">Full</option></select>";
-    html += '<p class="small">Quick is 38 ratings. Full is 122 ratings and can be done in several sittings.</p>';
-    html += '<div class="row-actions"><button type="button" class="primary" data-action="create">Continue</button></div>';
+    html += '<p class="small">Quick is 38 ratings. Full is 115 ratings and can be done in several sittings.</p>';
+    html += '<div class="row-actions"><button type="button" class="primary" data-action="create">Continue</button></div></form>';
     return html;
   }
 
@@ -408,7 +433,7 @@
   }
 
   function warningsBlock(live) {
-    var html = "<h3>Warning signs to work on first</h3>";
+    var html = '<h3 class="warn-title">Warning signs to work on first</h3>';
     if (!live.length) html += "<p>No warning sign rated Often or Always.</p>";
     live.forEach(function (item) {
       html += '<article class="warn-card"><p class="book">' + esc(item.statement) + "</p><p>Level " + item.level + ", " + esc(idx.levels[item.level].name) + ". " + esc(TLA.scaleWord(item.raw, content.scale)) + "</p></article>";
@@ -423,12 +448,12 @@
   }
 
   function strengthBlock(pack) {
-    var html = "<h2>Top strengths</h2>";
+    var html = '<h2 class="band band-do">Top strengths</h2>';
     if (!pack.strengths.length) html += "<p>No item at 4.50 or higher yet.</p>";
     pack.strengths.forEach(function (row) {
       html += '<p class="book">' + esc(row.statement) + ' <span class="small">' + esc(TLA.trunc2(row.eff)) + "</span></p>";
     });
-    html += "<h2>Top gaps</h2>";
+    html += '<h2 class="band band-gap">Top gaps</h2>';
     pack.gaps.forEach(function (row) {
       html += '<p class="book">' + esc(row.statement) + ' <span class="small">' + esc(TLA.trunc2(row.eff)) + "</span></p>";
     });
@@ -436,7 +461,7 @@
   }
 
   function gapBlock(gaps) {
-    var html = "<h2>Blind spots and hidden strengths</h2>";
+    var html = '<h2 class="band band-essential">Blind spots and hidden strengths</h2>';
     gaps.blind.concat(gaps.hidden).forEach(function (item) {
       html += '<article class="card"><p class="k">' + esc(TLA.gapLabel(item)) + '</p><p class="book">' + esc(item.statement) + "</p><p>" + esc(TLA.trunc2(item.gap)) + "</p></article>";
     });
@@ -452,7 +477,7 @@
 
   function profileBlock(assessment, profile) {
     if (!profile.anyEssential && !profile.anyAttribute && !profile.anyAudit) return "";
-    var html = "<h2>Character profile</h2><p>" + HUMAN + "</p>";
+    var html = '<h2 class="band band-attr">Character profile</h2><p>' + HUMAN + "</p>";
     if (profile.anyEssential) {
       html += "<h3>Essentials</h3>";
       profile.essentialsSorted.forEach(function (item) {
@@ -504,8 +529,8 @@
     var html = '<p class="guard">' + esc(G_SHORT) + "</p>";
     html += "<p>" + esc(assessment.leader.name) + (assessment.team ? " · " + esc(assessment.team) : "") + " · " + esc(assessment.date) + "</p>";
     if (bundle.team) {
-      html += '<div class="panels"><section class="panel"><h2>Your view</h2>' + barsColumn(bundle.selfHeadlines, bundle.selfScored, null) + '</section>';
-      html += '<section class="panel"><h2>Team view (' + bundle.team.raterCount + " raters)</h2>" + barsColumn(bundle.team.headlines, bundle.team.scored, bundle.selfScored.avg) + "</section></div>";
+      html += '<div class="panels"><section class="panel"><h2 class="band band-do">Your view</h2>' + barsColumn(bundle.selfHeadlines, bundle.selfScored, null) + '</section>';
+      html += '<section class="panel"><h2 class="band band-essential">Team view (' + bundle.team.raterCount + " raters)</h2>" + barsColumn(bundle.team.headlines, bundle.team.scored, bundle.selfScored.avg) + "</section></div>";
     } else {
       html += "<p>Based on your own answers.</p>";
       html += "<p>" + TEAM_ABSENT + "</p>";
@@ -533,6 +558,7 @@
     html += '<a class="button" href="#/plan">See my action plan</a>';
     html += '<button type="button" class="primary" data-action="print-report">Print report</button>';
     html += '<button type="button" data-action="export-assessment">Export my file</button>';
+    html += '<button type="button" data-action="export-csv">Export CSV</button>';
     html += '<button type="button" data-action="toggle-invite">Invite raters</button>';
     html += '<label class="file-btn">Add team view<input type="file" accept="application/json,.json" data-action="import-summary"></label>';
     html += '<button type="button" data-action="start-new">Start a new assessment</button></div>';
@@ -567,8 +593,14 @@
     html += '<p class="book">' + BOOK_START + "</p><p class=\"book\">" + BOOK_COMPARE + "</p>";
     if (plan.established === 5) html += '<p class="book">' + BOOK_L5 + "</p>";
     html += '<p class="small">' + CHAPTER + "</p>";
+    var usesDraft = plan.focuses.some(function (focus) {
+      if (focus.remedy) return true;
+      return focus.groups && focus.groups.some(function (group) { return group.draft; });
+    });
+    if (usesDraft) html += draftNote();
     plan.focuses.forEach(function (focus, index) {
-      html += '<article class="focus"><h2>Focus ' + (index + 1) + "</h2>";
+      var tone = focus.type === "STOP" ? "warn" : focus.type === "NAMES" ? "essential" : "do";
+      html += '<article class="focus focus-' + tone + '"><h2 class="band band-' + tone + '">Focus ' + (index + 1) + "</h2>";
       html += '<p class="suggested">' + esc(focus.why) + "</p>";
       if (focus.type === "NAMES") html += namesFocusHtml(assessment, focus, interactive);
       else html += behaviorHtml(assessment, focus, interactive);
@@ -579,12 +611,12 @@
       html += "</article>";
     });
     if (plan.also.length) {
-      html += "<h2>Also keep an eye on</h2>";
+      html += '<h2 class="band band-warn">Also keep an eye on</h2>';
       plan.also.forEach(function (item) {
         html += '<p class="book">' + esc(item.statement) + " <span class=\"small\">Level " + item.level + ", " + esc(TLA.scaleWord(item.raw, content.scale)) + "</span></p>";
       });
     }
-    html += "<h2>Reflection</h2>";
+    html += '<h2 class="band band-plan">Reflection</h2>';
     plan.reflections.forEach(function (line) { html += "<p class=\"book\">" + esc(line) + "</p>"; });
     var d30 = TLA.addDays(assessment.date, 30);
     var d60 = TLA.addDays(assessment.date, 60);
@@ -592,23 +624,23 @@
     var from = TLA.addMonths(assessment.date, 6);
     var to = TLA.addMonths(assessment.date, 12);
     html += '<section class="timeline suggested"><p class="k">Suggested</p>';
-    html += "<h2>Day 1</h2><p>" + DAY1 + "</p>";
+    html += '<h2 class="day-title">Day 1</h2><p>' + DAY1 + "</p>";
     html += checkinBlock(assessment, "d30", "Day 30 (" + d30 + ")", interactive);
     html += checkinBlock(assessment, "d60", "Day 60 (" + d60 + ")", interactive);
-    html += "<h2>Day 90 (" + esc(d90) + ")</h2><p>Re-rate your focus items</p>";
+    html += '<h2 class="day-title">Day 90 (' + esc(d90) + ")</h2><p>Re-rate your focus items</p>";
     if (interactive) html += rerateForm(assessment, plan);
     else if (assessment.plan.lastRerate) html += compareHtml(assessment.plan.lastRerate);
     html += "<p>Repeat the whole assessment between " + esc(from) + " and " + esc(to) + ", with the same raters if possible.</p>";
     html += "<p>" + YEARLY + " Due " + esc(to) + ".</p></section>";
     if (interactive) {
-      html += '<label class="field" for="mentor">A mentor to share this with</label><input id="mentor" type="text" data-bind="mentor" value="' + esc(assessment.plan.mentor) + '">';
+      html += '<label class="field" for="mentor">A mentor to share this with</label><input id="mentor" name="mentor" autocomplete="name" type="text" data-bind="mentor" value="' + esc(assessment.plan.mentor) + '">';
       html += '<label class="field" for="commitments">Commitments I will make</label><textarea id="commitments" data-bind="commitments">' + esc(assessment.plan.commitments) + "</textarea>";
     } else {
       if (assessment.plan.mentor) html += "<p>A mentor to share this with: " + esc(assessment.plan.mentor) + "</p>";
       if (assessment.plan.commitments) html += "<p>Commitments I will make: " + esc(assessment.plan.commitments) + "</p>";
     }
     if (assessment.snapshots.length) {
-      html += "<h2>Snapshots</h2><ol>";
+      html += '<h2 class="band band-plan">Snapshots</h2><ol>';
       assessment.snapshots.forEach(function (snap) {
         var bits = [];
         for (var level = 1; level <= 5; level += 1) bits.push(snap.avgs[level] == null ? "—" : TLA.trunc2(snap.avgs[level]));
@@ -632,6 +664,7 @@
       html += '<textarea id="edit-' + focus.itemId + '" data-edit="' + focus.itemId + '">' + esc(current.custom ? current.text : book) + "</textarea>";
     }
     if (focus.humanShare) html += '<p class="k">The praiseworthy human share (Table 5.2):</p><p class="book">' + esc(focus.humanShare) + "</p>";
+    if (focus.remedy) html += '<p class="k">Remedy (draft):</p><p class="book">' + esc(focus.remedy) + "</p>";
     return html;
   }
 
@@ -647,7 +680,7 @@
         return name.label + " (" + name.id + ", " + TLA.trunc2(name.value) + ")";
       }).join(", ");
       html += "<h3>" + esc(title) + "</h3>";
-      if (group.empty || !group.statements.length) html += "<p>No matching behavior statement yet.</p>";
+      if (!group.statements.length) html += "<p>No matching behavior statement yet.</p>";
       group.statements.forEach(function (statement, index) {
         var itemId = group.item_ids ? group.item_ids[index] : (group.names[0] && group.names[0].item_ids ? group.names[0].item_ids[index] : "");
         html += '<p class="k">Make this true more often:</p><p class="book">' + esc(statement);
@@ -665,7 +698,7 @@
 
   function checkinBlock(assessment, key, title, interactive) {
     var node = assessment.plan.checkins[key];
-    var html = "<h2>" + esc(title) + "</h2>";
+    var html = '<h2 class="day-title">' + esc(title) + "</h2>";
     if (interactive) {
       html += '<label class="field" for="' + key + '-did">What did I do?</label><textarea id="' + key + '-did" data-checkin="' + key + '" data-part="did">' + esc(node.did) + "</textarea>";
       html += '<label class="field" for="' + key + '-notice">What did I notice?</label><textarea id="' + key + '-notice" data-checkin="' + key + '" data-part="notice">' + esc(node.notice) + "</textarea>";
@@ -734,13 +767,13 @@
     var lines = bundle.basis === "team" ? bundle.team.headlines : bundle.selfHeadlines;
     lines.forEach(function (line) { html += '<p class="book">' + esc(line) + "</p>"; });
     html += '<p class="guard">' + esc(G_SHORT) + "</p>";
-    html += "<h2>Top strengths</h2>";
+    html += '<h2 class="band band-do">Top strengths</h2>';
     if (!pack.strengths.length) html += "<p>No item at 4.50 or higher yet.</p>";
     pack.strengths.forEach(function (row) { html += "<p>" + esc(row.statement) + "</p>"; });
-    html += "<h2>Top gaps</h2>";
+    html += '<h2 class="band band-gap">Top gaps</h2>';
     pack.gaps.forEach(function (row) { html += "<p>" + esc(row.statement) + "</p>"; });
-    if (stop) html += "<h2>Stop doing this:</h2><p>" + esc(wording(assessment, stop.itemId, stop.statement).text) + "</p>";
-    html += "<h2>Ninety days</h2><p>" + esc(chosenText(assessment, bundle.plan)) + "</p>";
+    if (stop) html += '<h2 class="band band-warn">Stop doing this:</h2><p>' + esc(wording(assessment, stop.itemId, stop.statement).text) + "</p>";
+    html += '<h2 class="band band-plan">Ninety days</h2><p>' + esc(chosenText(assessment, bundle.plan)) + "</p>";
     html += "<p>Day 30 (" + esc(TLA.addDays(assessment.date, 30)) + ") · Day 60 (" + esc(TLA.addDays(assessment.date, 60)) + ") · Day 90 (" + esc(TLA.addDays(assessment.date, 90)) + ")</p>";
     html += "<p>Repeat the whole assessment between " + esc(from) + " and " + esc(to) + ", with the same raters if possible.</p>";
     html += "<p>" + YEARLY + " Due " + esc(to) + ".</p>";
@@ -764,18 +797,18 @@
     html += '<div class="scale-sticky">' + SCALE_LEGEND + "</div>";
     html += '<p aria-live="polite">' + answeredCount(idx.quickIds, answers) + " of 38 answered</p>";
     html += '<p><button type="button" data-action="first-unanswered">Go to first unanswered</button></p>';
-    html += "<p>" + RATER_HELP + "</p><h2>Leadership behaviors</h2>";
+    html += "<p>" + RATER_HELP + '</p>' + draftNote() + '<h2 class="band band-do">Leadership behaviors</h2>';
     idx.orderA.forEach(function (id, index) {
       html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + (index + 1) + "</span> " + esc(idx.items[id].rater) + "</legend>" + ratings(id, answers[id], true) + "</fieldset>";
     });
-    html += "<h2>Warning signs</h2><p>" + WARN_RATER + "</p>";
+    html += '<h2 class="band band-warn">Warning signs</h2><p>' + WARN_RATER + "</p>";
     idx.orderW.forEach(function (id) {
       html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + esc(id) + "</span> " + esc(idx.items[id].rater) + "</legend>" + ratings(id, answers[id], true) + "</fieldset>";
     });
-    html += "<h2>Essentials</h2><p>" + HUMAN + "</p><p>" + ESSENTIAL_HELP + "</p>";
+    html += '<h2 class="band band-essential">Essentials</h2><p>' + HUMAN + "</p><p>" + ESSENTIAL_HELP + "</p>";
     idx.essentials.forEach(function (item) {
       html += '<fieldset class="item" id="item-' + item.id + '"><legend>' + esc(item.label) + "</legend>";
-      if (item.rater_question) html += "<p>" + esc(item.rater_question) + "</p>";
+      if (item.rater_question) html += '<p class="book">' + esc(item.rater_question) + "</p>";
       html += '<p><span class="k">Red flag:</span> ' + esc(item.red_flag) + "</p>";
       html += ratings(item.id, answers[item.id], true);
       html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
@@ -815,15 +848,15 @@
   }
 
   function startView() {
-    var html = "<h1>The Trustee Leader self-assessment</h1>";
-    html += "<p>See where you stand on the trustee's path, compare your view with the people you lead, and leave with a 90-day plan.</p>";
-    html += '<div class="roles"><button type="button" class="primary" data-action="go-leader">I am the leader</button>';
-    html += '<button type="button" data-action="go-rater">I am rating a leader</button>';
-    html += '<button type="button" data-action="go-fac">I am collecting ratings</button></div>';
-    html += "<p>" + PRIVACY + "</p>";
+    var html = '<div class="hero"><h1>The Trustee Leader self-assessment</h1>';
+    html += "<p>See where you stand on the trustee's path, compare your view with the people you lead, and leave with a 90-day plan.</p></div>";
+    html += '<div class="roles"><button type="button" class="role role-leader primary" data-action="go-leader">I am the leader</button>';
+    html += '<button type="button" class="role role-rater" data-action="go-rater">I am rating a leader</button>';
+    html += '<button type="button" class="role role-fac" data-action="go-fac">I am collecting ratings</button></div>';
+    html += '<p class="privacy">' + PRIVACY + "</p>";
     html += '<label class="file-btn">Import an assessment file<input type="file" accept="application/json,.json" data-action="import-assessment"></label>';
     if (S.index.length) {
-      html += "<h2>Assessments on this device</h2><ul>";
+      html += '<h2 class="band band-plan">Assessments on this device</h2><ul class="saved">';
       S.index.forEach(function (item) {
         html += "<li>" + esc(item.name || "Leader") + " · " + esc(item.team || "") + " · " + esc(item.date || "") + ' <button type="button" data-action="open" data-id="' + esc(item.id) + '">Open</button></li>';
       });
@@ -968,7 +1001,15 @@
   function exportAssessment() {
     if (!S.current) return;
     saveCurrent();
-    download("assessment-" + fileSafe(S.current.leader.name) + ".json", S.current);
+    var file = JSON.parse(JSON.stringify(S.current));
+    file.metadata = { maps_to: idx.pairs.map(function (pair) { return pair.maps_to.slice(); }) };
+    download("assessment-" + fileSafe(S.current.leader.name) + ".json", file);
+  }
+
+  function exportCsv() {
+    if (!S.current) return;
+    saveCurrent();
+    download("assessment-" + fileSafe(S.current.leader.name) + ".csv", TLA.toCsv(S.current.answers, idx));
   }
 
   function exportSetup() {
@@ -1016,7 +1057,7 @@
     focusRateItems(plan).forEach(function (row) {
       before[row.id] = TLA.isScale(assessment.answers[row.id]) ? assessment.answers[row.id] : null;
       if (TLA.isScale(assessment.plan.rerate[row.id])) {
-        assessment.answers[row.id] = assessment.plan.rerate[row.id];
+        TLA.setAnswer(assessment.answers, row.id, assessment.plan.rerate[row.id], idx);
         after[row.id] = assessment.plan.rerate[row.id];
       }
     });
@@ -1111,7 +1152,7 @@
   document.body.addEventListener("input", function (event) {
     var target = event.target;
     if (target.dataset && target.dataset.bind) {
-      bindValue(target.dataset.bind, target.value);
+      readAutofill(target);
       if (S.current && target.dataset.bind.indexOf("draft-") !== 0 && target.dataset.bind !== "invite") saveCurrent();
       return;
     }
@@ -1137,9 +1178,9 @@
       return;
     }
     if (target.dataset && target.dataset.bind) {
-      bindValue(target.dataset.bind, target.value);
+      readAutofill(target);
       if (S.current && target.dataset.bind.indexOf("draft-") !== 0) saveCurrent();
-      if (target.dataset.bind === "length") render();
+      if (target.dataset.bind === "length" || target.dataset.bind === "draft-length") render();
       return;
     }
     if (target.name && target.name.indexOf("q-") === 0) {
@@ -1149,7 +1190,7 @@
         S.rater.answers[id] = value;
         saveRater();
       } else if (S.current && TLA.isScale(value)) {
-        S.current.answers[id] = value;
+        TLA.setAnswer(S.current.answers, id, value, idx);
         saveCurrent();
       }
       render();
@@ -1168,6 +1209,19 @@
       saveCurrent();
       render();
     }
+  });
+
+  document.body.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var form = event.target;
+    if (form && form.querySelectorAll) {
+      var nodes = form.querySelectorAll("[data-bind]");
+      for (var i = 0; i < nodes.length; i += 1) bindValue(nodes[i].dataset.bind, nodes[i].value);
+    }
+    if (!S.current && route() === "/leader") {
+      var create = document.querySelector("[data-action='create']");
+      if (create) create.click();
+    } else if (S.current) saveCurrent();
   });
 
   document.body.addEventListener("click", function (event) {
@@ -1219,13 +1273,14 @@
     if (action === "toggle-invite") { S.showInvite = !S.showInvite; render(); return; }
     if (action === "clear" && target.dataset.id) {
       if (route() === "/rater") delete S.rater.answers[target.dataset.id];
-      else if (S.current) delete S.current.answers[target.dataset.id];
+      else if (S.current) TLA.setAnswer(S.current.answers, target.dataset.id, null, idx);
       if (route() === "/rater") saveRater(); else saveCurrent();
       render();
       return;
     }
     if (action === "first-unanswered") { firstUnanswered(); return; }
     if (action === "export-assessment") { exportAssessment(); return; }
+    if (action === "export-csv") { exportCsv(); return; }
     if (action === "export-setup") { exportSetup(); return; }
     if (action === "export-rater") { exportRater(); return; }
     if (action === "clear-rater") {

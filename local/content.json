@@ -1,5 +1,5 @@
 {
- "contentVersion": "1.0",
+ "contentVersion": "2.0",
  "scale": [
   {
    "value": 1,
@@ -182,7 +182,12 @@
     "basis": "Al-Muqaddim & Al-Mu'akhkhir",
     "table52": null,
     "legacy_id": "3.7",
-    "source": "appendix_c_redesign_draft.md Section A item 11 (current appendix_c.txt 3.7); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section A item 11 (current appendix_c.txt 3.7); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A11",
+     "N60"
+    ],
+    "also_fills": "N60"
    },
    {
     "id": "A12",
@@ -237,7 +242,12 @@
     "basis": "Al-Muqsit",
     "table52": null,
     "legacy_id": "3.3",
-    "source": "appendix_c_redesign_draft.md Section A item 16 (current appendix_c.txt 3.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section A item 16 (current appendix_c.txt 3.3); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A16",
+     "N8"
+    ],
+    "also_fills": "N8"
    },
    {
     "id": "A17",
@@ -248,7 +258,12 @@
     "basis": "Al-Baqi",
     "table52": null,
     "legacy_id": "5.2",
-    "source": "appendix_c_redesign_draft.md Section A item 17 (current appendix_c.txt 5.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section A item 17 (current appendix_c.txt 5.2); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A17",
+     "N69"
+    ],
+    "also_fills": "N69"
    },
    {
     "id": "A18",
@@ -281,7 +296,12 @@
     "basis": "Al-Hasib",
     "table52": null,
     "legacy_id": "1.3",
-    "source": "appendix_c_redesign_draft.md Section A item 20 (current appendix_c.txt 1.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section A item 20 (current appendix_c.txt 1.3); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A20",
+     "N22"
+    ],
+    "also_fills": "N22"
    },
    {
     "id": "A21",
@@ -292,7 +312,12 @@
     "basis": "Al-Muhsi",
     "table52": null,
     "legacy_id": "3.4",
-    "source": "appendix_c_redesign_draft.md Section A item 21 (current appendix_c.txt 3.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section A item 21 (current appendix_c.txt 3.4); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A21",
+     "N23"
+    ],
+    "also_fills": "N23"
    },
    {
     "id": "A22",
@@ -303,7 +328,12 @@
     "basis": "Al-'Aliyy & Al-Muta'ali",
     "table52": null,
     "legacy_id": "5.5",
-    "source": "appendix_c_redesign_draft.md Section A item 22 (current appendix_c.txt 5.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section A item 22 (current appendix_c.txt 5.5); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A22",
+     "N73"
+    ],
+    "also_fills": "N73"
    },
    {
     "id": "A23",
@@ -314,7 +344,12 @@
     "basis": "At-Tawwab",
     "table52": null,
     "legacy_id": "4.4",
-    "source": "appendix_c_redesign_draft.md Section A item 23 (current appendix_c.txt 4.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section A item 23 (current appendix_c.txt 4.4); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A23",
+     "N38"
+    ],
+    "also_fills": "N38"
    },
    {
     "id": "W1",
@@ -338,7 +373,10 @@
     "basis": "As-Salam (safe from one's tongue)",
     "table52": [],
     "legacy_id": "2.6",
-    "source": "appendix_c_redesign_draft.md Section B item W2 (current appendix_c.txt 2.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section B item W2 (current appendix_c.txt 2.6); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "remedy": "When you are frustrated, wait until you can answer the issue rather than the person.",
+    "remedy_source": "ch6 #67 In practice; ch5 Table 5.1 #3; ch7 section 7",
+    "remedy_wording_status": "draft"
    },
    {
     "id": "W3",
@@ -390,7 +428,10 @@
     "basis": "Warning: leaning on position",
     "table52": [],
     "legacy_id": "1.6",
-    "source": "appendix_c_redesign_draft.md Section B item W6 (current appendix_c.txt 1.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section B item W6 (current appendix_c.txt 1.6); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "remedy": "Give your reasons instead of citing your title, and ask yourself: \"What will I be asked about?\"",
+    "remedy_source": "ch2 Level 1 ('The first question at this level is not \"What may I do?\" but \"What will I be asked about?\"')",
+    "remedy_wording_status": "draft"
    },
    {
     "id": "W7",
@@ -401,7 +442,10 @@
     "basis": "Warning: care confused with comfort (3:159)",
     "table52": [],
     "legacy_id": "2.5",
-    "source": "appendix_c_redesign_draft.md Section B item W7 (current appendix_c.txt 2.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+    "source": "appendix_c_redesign_draft.md Section B item W7 (current appendix_c.txt 2.5); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "remedy": "Hold the hard conversation you have been avoiding, in private, specifically and kindly.",
+    "remedy_source": "ch6 #30 In practice; ch2 Level 2 Warning",
+    "remedy_wording_status": "draft"
    },
    {
     "id": "W8",
@@ -738,9 +782,13 @@
     "names": "Al-Haqq",
     "test_question": "Do people believe what I say, including bad news?",
     "red_flag": "Spin; \"managing\" the truth",
-    "rater_question": null,
-    "todo_author": true,
-    "source": "ch7 Table 7.1 row 1"
+    "rater_question": "This leader tells us the truth plainly, including bad news.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 1",
+    "self_question": "I tell people the truth plainly, including bad news.",
+    "rateable_source": "Table 7.1 row 1 (Truthfulness; red flag: spin; \"managing\" the truth); ch7 section 1",
+    "wording_status": "draft",
+    "draft_note": "A10 (overlap)"
    },
    {
     "id": "E2",
@@ -748,9 +796,13 @@
     "names": "Al-Mu'min",
     "test_question": "Do people feel safe with me and with what they entrust to me?",
     "red_flag": "Broken promises; leaked confidences",
-    "rater_question": null,
-    "todo_author": true,
-    "source": "ch7 Table 7.1 row 2"
+    "rater_question": "This leader protects what people entrust to them, including confidences.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 2",
+    "self_question": "I protect what people entrust to me, including their confidences.",
+    "rateable_source": "Table 7.1 row 2 (Trustworthiness; red flags: broken promises; leaked confidences)",
+    "wording_status": "draft",
+    "draft_note": "A5 covers promises, so this draft takes the confidences half"
    },
    {
     "id": "E3",
@@ -758,10 +810,16 @@
     "names": "Al-'Adl, Al-Muqsit",
     "test_question": "Would I make the same decision if the person were a stranger, or my own child?",
     "red_flag": "Favoritism; double standards",
-    "rater_question": "Would this leader make the same decision for a stranger as for their own child?",
+    "rater_question": "This leader makes the same decision whether the person is a stranger or someone close to them.",
     "todo_author": false,
     "source": "ch7 Table 7.1 row 3",
-    "rater_question_note": "From claude_tool_review.md 3c (sample under D9); author to confirm."
+    "rater_question_note": "From claude_tool_review.md 3c (sample under D9); author to confirm.",
+    "self_question": "I make the same decision whether the person is a stranger or someone close to me.",
+    "replaced_rater_question": "Would this leader make the same decision for a stranger as for their own child?",
+    "replaced_rater_question_note": "Earlier tool-review sample, which cannot be rated Never to Always. Replaced by self_question / rater_question below; confirm or restore.",
+    "rateable_source": "Table 7.1 row 3 (Justice; red flags: favoritism; double standards)",
+    "wording_status": "draft",
+    "draft_note": "replaces the review's question form for E3, which cannot be rated Never to Always"
    },
    {
     "id": "E4",
@@ -769,9 +827,12 @@
     "names": "Ar-Rahman, Ar-Rahim",
     "test_question": "Do people feel cared for as people?",
     "red_flag": "Harshness; humiliation",
-    "rater_question": null,
-    "todo_author": true,
-    "source": "ch7 Table 7.1 row 4"
+    "rater_question": "This leader cares for people as people, not only as workers.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 4",
+    "self_question": "I care for people as people, not only as workers.",
+    "rateable_source": "Table 7.1 row 4 (Mercy; red flags: harshness; humiliation)",
+    "wording_status": "draft"
    },
    {
     "id": "E5",
@@ -779,9 +840,13 @@
     "names": "Al-Qawiyy",
     "test_question": "Can I actually do what the role requires, or will I learn it fast enough?",
     "red_flag": "Unearned confidence; blaming others",
-    "rater_question": null,
-    "todo_author": true,
-    "source": "ch7 Table 7.1 row 5"
+    "rater_question": "This leader has the skills to do what the role requires.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 5",
+    "self_question": "I have the skills to do what my role requires.",
+    "rateable_source": "Table 7.1 row 5 (Competence; red flags: unearned confidence; blaming others)",
+    "wording_status": "draft",
+    "draft_note": "the book's \"or will I learn it fast enough\" half is rated by N44 and N57; please confirm"
    },
    {
     "id": "E6",
@@ -789,9 +854,13 @@
     "names": "As-Sami'",
     "test_question": "Who told me something I did not want to hear this month?",
     "red_flag": "Surrounded by agreement",
-    "rater_question": null,
-    "todo_author": true,
-    "source": "ch7 Table 7.1 row 6"
+    "rater_question": "This leader listens when people tell them things they do not want to hear.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 6",
+    "self_question": "I listen when people tell me things I do not want to hear.",
+    "rateable_source": "Table 7.1 row 6 (Listening; red flag: surrounded by agreement)",
+    "wording_status": "draft",
+    "draft_note": "A8 and A3 (overlap)"
    },
    {
     "id": "E7",
@@ -799,9 +868,16 @@
     "names": "Al-Halim; warning of Al-Mutakabbir",
     "test_question": "How do I behave when I am angry, or when I am praised?",
     "red_flag": "Outbursts; contempt; self-glorification",
-    "rater_question": null,
-    "todo_author": true,
-    "source": "ch7 Table 7.1 row 7"
+    "rater_question": "This leader stays in control of their words and actions when angry.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 7",
+    "self_question": "I stay in control of my words and actions when I am angry.",
+    "rateable_source": "Table 7.1 row 7 (Self-control and humility; red flags: outbursts; contempt; self-glorification); ch7 section 7",
+    "wording_status": "draft",
+    "draft_note": "two-part essential: this draft rates the anger half. Option: add E7b \"When I am praised, I stay humble and give credit to others.\" (rater: \"When praised, this leader stays humble and gives credit to others.\"); humility is also in A22 and Table 5.2 #2",
+    "optional_E7b_self": "When I am praised, I stay humble and give credit to others.",
+    "optional_E7b_rater": "When praised, this leader stays humble and gives credit to others.",
+    "optional_E7b_note": "Draft option only. E7 currently rates the anger half of the two-part test question. Do not show E7b unless the author asks for it."
    }
   ],
   "clusters": [
@@ -859,7 +935,11 @@
     "todo_author": false,
     "id": "N1",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 1"
+    "source": "ch5 Table 5.1 row 1",
+    "plain_self": "I tell the truth even when it costs me.",
+    "plain_rater": "This leader tells the truth even when it costs them.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 2,
@@ -871,7 +951,11 @@
     "todo_author": false,
     "id": "N2",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 2"
+    "source": "ch5 Table 5.1 row 2",
+    "plain_self": "I act for the right reasons rather than for personal gain.",
+    "plain_rater": "This leader acts for the right reasons rather than for personal gain.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 3,
@@ -883,7 +967,11 @@
     "todo_author": false,
     "id": "N3",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 3"
+    "source": "ch5 Table 5.1 row 3",
+    "plain_self": "People are safe from my words and my actions.",
+    "plain_rater": "People are safe from this leader's words and actions.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 4,
@@ -892,10 +980,14 @@
     "label": "Trustworthiness; giving people security",
     "cluster": 1,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N4",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 4"
+    "source": "ch5 Table 5.1 row 4",
+    "plain_self": "People feel secure with me; they know I will not betray their trust.",
+    "plain_rater": "People feel secure with this leader; they know they will not be betrayed.",
+    "plain_source": "Table 5.1 #4 (\"giving people security\"); ch6 #4 (Tubman: \"people were safe with her\"); ch7 E2 red flag (leaked confidences)",
+    "wording_status": "draft"
    },
    {
     "n": 5,
@@ -907,7 +999,11 @@
     "todo_author": false,
     "id": "N5",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 5"
+    "source": "ch5 Table 5.1 row 5",
+    "plain_self": "I am open about facts, including facts that count against me.",
+    "plain_rater": "This leader is open about facts, including facts that count against them.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 6,
@@ -919,7 +1015,11 @@
     "todo_author": false,
     "id": "N6",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 6"
+    "source": "ch5 Table 5.1 row 6",
+    "plain_self": "My conduct in word and deed deserves respect.",
+    "plain_rater": "This leader's conduct in word and deed deserves respect.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 7,
@@ -931,7 +1031,11 @@
     "todo_author": false,
     "id": "N7",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 7"
+    "source": "ch5 Table 5.1 row 7",
+    "plain_self": "I apply the same rules to myself as to others.",
+    "plain_rater": "This leader applies the same rules to themselves as to others.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 8,
@@ -940,10 +1044,23 @@
     "label": "Equity; securing redress for the wronged",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N8",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 8"
+    "source": "ch5 Table 5.1 row 8",
+    "merged_with": "A16",
+    "maps_to": [
+     "A16",
+     "N8"
+    ],
+    "asked_as": "A16",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "When someone reports being wronged, I own the follow-up until it is put right.",
+    "unused_draft_rater": "When someone reports being wronged, this leader owns the follow-up until it is put right.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A16 is used instead.",
+    "plain_self": "When someone has been treated unfairly, I act to put it right.",
+    "plain_rater": "When someone has been treated unfairly, this leader acts to put it right."
    },
    {
     "n": 9,
@@ -952,10 +1069,14 @@
     "label": "Fair arbitration; sound policy for the common good",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N9",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 9"
+    "source": "ch5 Table 5.1 row 9",
+    "plain_self": "I settle disputes by a fair process that applies the same way to every side.",
+    "plain_rater": "This leader settles disputes by a fair process that applies the same way to every side.",
+    "plain_source": "Table 5.1 #9; ch6 #9 In practice (agree the process before a dispute; apply it to every party in the same way)",
+    "wording_status": "draft"
    },
    {
     "n": 10,
@@ -968,7 +1089,11 @@
     "todo_author": false,
     "id": "N10",
     "top_ten": true,
-    "source": "ch5 Table 5.1 row 10"
+    "source": "ch5 Table 5.1 row 10",
+    "plain_self": "In a crisis, I first ask how to protect those least able to protect themselves.",
+    "plain_rater": "In a crisis, this leader first asks how to protect those least able to protect themselves.",
+    "wording_status": "draft",
+    "voice_note": "Previously label-only on purpose (review: keep). Optional draft from ch6 #10 In practice."
    },
    {
     "n": 11,
@@ -977,10 +1102,14 @@
     "label": "Meeting the needs of those in want",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N11",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 11"
+    "source": "ch5 Table 5.1 row 11",
+    "plain_self": "I make it easy for people in need to ask me for help.",
+    "plain_rater": "This leader makes it easy for people in need to ask for help.",
+    "plain_source": "Table 5.1 #11; ch6 #11 In practice (make it easy to ask for help without shame)",
+    "wording_status": "draft"
    },
    {
     "n": 12,
@@ -989,10 +1118,14 @@
     "label": "Tender compassion",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N12",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 12"
+    "source": "ch5 Table 5.1 row 12",
+    "plain_self": "When someone on my team is hurting, I respond with real compassion.",
+    "plain_rater": "When someone on the team is hurting, this leader responds with real compassion.",
+    "plain_source": "Table 5.1 #12 (\"tender compassion\"); ch6 #12 (Feuerstein: workers \"people he was responsible for\"); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 13,
@@ -1001,10 +1134,14 @@
     "label": "Goodness and dutiful kindness",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N13",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 13"
+    "source": "ch5 Table 5.1 row 13",
+    "plain_self": "I still do the small acts of service I did before I held this role.",
+    "plain_rater": "This leader still does the small acts of service they did before holding this role.",
+    "plain_source": "Table 5.1 #13; ch6 #13 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 14,
@@ -1016,7 +1153,11 @@
     "todo_author": false,
     "id": "N14",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 14"
+    "source": "ch5 Table 5.1 row 14",
+    "plain_self": "I give generously, forgive when able and keep promises.",
+    "plain_rater": "This leader gives generously, forgives when able and keeps promises.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 15,
@@ -1025,10 +1166,14 @@
     "label": "Giving without seeking a return",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N15",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 15"
+    "source": "ch5 Table 5.1 row 15",
+    "plain_self": "I give my time and help to people who cannot repay me.",
+    "plain_rater": "This leader gives time and help to people who cannot repay them.",
+    "plain_source": "Table 5.1 #15 (\"giving without seeking a return\"); ch6 #15 ('Umar's endowment; Chouinard: beneficiaries who \"could never repay\"); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 16,
@@ -1037,10 +1182,14 @@
     "label": "Care for people's livelihood, trusting Allah as Provider",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N16",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 16"
+    "source": "ch5 Table 5.1 row 16",
+    "plain_self": "I treat decisions about pay, hours and job security as decisions about people's families.",
+    "plain_rater": "This leader treats decisions about pay, hours and job security as decisions about people's families.",
+    "plain_source": "Table 5.1 #16; ch6 #16 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 17,
@@ -1049,10 +1198,14 @@
     "label": "Helping others become capable and self-reliant",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N17",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 17"
+    "source": "ch5 Table 5.1 row 17",
+    "plain_self": "I help people build the skills to work without my constant help.",
+    "plain_rater": "This leader helps people build the skills to work without constant help.",
+    "plain_source": "Table 5.1 #17 (\"helping others become capable and self-reliant\"); ch6 #17 (Maathai: capability, not dependence; Blanchard: delegating as competence grows); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 18,
@@ -1061,10 +1214,14 @@
     "label": "Guiding others toward what is right",
     "cluster": 2,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N18",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 18"
+    "source": "ch5 Table 5.1 row 18",
+    "plain_self": "When someone is about to choose wrongly, I guide them toward what is right.",
+    "plain_rater": "When someone is about to choose wrongly, this leader guides them toward what is right.",
+    "plain_source": "Table 5.1 #18 (\"guiding others toward what is right\"); ch6 #18 (Moses: skills of guidance; Taguchi taught by working on real problems); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 19,
@@ -1076,7 +1233,11 @@
     "todo_author": false,
     "id": "N19",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 19"
+    "source": "ch5 Table 5.1 row 19",
+    "plain_self": "I protect what is entrusted to me and control my anger.",
+    "plain_rater": "This leader protects what is entrusted to them and controls their anger.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 20,
@@ -1085,10 +1246,14 @@
     "label": "Vigilant self-monitoring before Allah",
     "cluster": 3,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N20",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 20"
+    "source": "ch5 Table 5.1 row 20",
+    "plain_self": "I check my own conduct regularly, before others have to point out a problem.",
+    "plain_rater": "This leader corrects their own mistakes before others have to point them out.",
+    "plain_source": "Table 5.1 #20 (\"vigilant self-monitoring\"); ch6 #20 In practice (weekly private record of how you handled pressure; review it before anyone else points out a pattern)",
+    "wording_status": "draft"
    },
    {
     "n": 21,
@@ -1100,7 +1265,11 @@
     "todo_author": false,
     "id": "N21",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 21"
+    "source": "ch5 Table 5.1 row 21",
+    "plain_self": "I check my own motives before I check others'.",
+    "plain_rater": "This leader checks their own motives before checking others'.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 22,
@@ -1109,10 +1278,23 @@
     "label": "Self-reckoning and accountability",
     "cluster": 3,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N22",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 22"
+    "source": "ch5 Table 5.1 row 22",
+    "merged_with": "A20",
+    "maps_to": [
+     "A20",
+     "N22"
+    ],
+    "asked_as": "A20",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I review my own decisions on a regular schedule, as rigorously as my team's results.",
+    "unused_draft_rater": "This leader reviews their own decisions as rigorously as they review the team's results.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A20 is used instead.",
+    "plain_self": "I regularly review my own decisions and ask what I will be answerable for.",
+    "plain_rater": "This leader openly reviews their own decisions and owns their mistakes."
    },
    {
     "n": 23,
@@ -1121,10 +1303,23 @@
     "label": "Accurate measurement and honest records",
     "cluster": 3,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N23",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 23"
+    "source": "ch5 Table 5.1 row 23",
+    "merged_with": "A21",
+    "maps_to": [
+     "A21",
+     "N23"
+    ],
+    "asked_as": "A21",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "My records and measures are accurate, even when the numbers look bad for me.",
+    "unused_draft_rater": "This leader's records and measures are accurate, even when the numbers look bad for them.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A21 is used instead.",
+    "plain_self": "Our measures and reports show the real picture, including results that reflect badly on me.",
+    "plain_rater": "Our measures and reports show the real picture, including results that reflect badly on this leader."
    },
    {
     "n": 24,
@@ -1133,10 +1328,14 @@
     "label": "Dependable trusteeship, with reliance on Allah",
     "cluster": 3,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N24",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 24"
+    "source": "ch5 Table 5.1 row 24",
+    "plain_self": "I carry out the duties entrusted to me reliably, without needing to be chased.",
+    "plain_rater": "This leader carries out the duties entrusted to them reliably, without needing to be chased.",
+    "plain_source": "Table 5.1 #24 (\"dependable trusteeship\"); ch6 #24 (the Prophet returned every deposit before leaving Mecca); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 25,
@@ -1145,10 +1344,14 @@
     "label": "Providing what sustains people and work",
     "cluster": 3,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N25",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 25"
+    "source": "ch5 Table 5.1 row 25",
+    "plain_self": "Before I hold people to a target, I make sure they have what they need.",
+    "plain_rater": "Before holding people to a target, this leader makes sure they have the tools, information and time.",
+    "plain_source": "Table 5.1 #25; ch6 #25 In practice (tools, information and time)",
+    "wording_status": "draft"
    },
    {
     "n": 26,
@@ -1157,10 +1360,14 @@
     "label": "Responsible administration of affairs",
     "cluster": 3,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N26",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 26"
+    "source": "ch5 Table 5.1 row 26",
+    "plain_self": "I give every commitment I make for the team an owner, a deadline and a check.",
+    "plain_rater": "This leader gives every commitment made for the team an owner, a deadline and a check.",
+    "plain_source": "Table 5.1 #26; ch6 #26 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 27,
@@ -1169,10 +1376,14 @@
     "label": "Preparing successors; leaving a worthy legacy",
     "cluster": 3,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N27",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 27"
+    "source": "ch5 Table 5.1 row 27",
+    "plain_self": "I am preparing people who could do my job if I left.",
+    "plain_rater": "This leader is preparing people who could do their job if they left.",
+    "plain_source": "Table 5.1 #27; ch6 #27 In practice (name the people who could do your job; give them real responsibility now)",
+    "wording_status": "draft"
    },
    {
     "n": 28,
@@ -1184,7 +1395,11 @@
     "todo_author": false,
     "id": "N28",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 28"
+    "source": "ch5 Table 5.1 row 28",
+    "plain_self": "I bring people together and act consistently with what I say I believe.",
+    "plain_rater": "This leader brings people together and acts consistently with what they say they believe.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 29,
@@ -1196,7 +1411,11 @@
     "todo_author": false,
     "id": "N29",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 29"
+    "source": "ch5 Table 5.1 row 29",
+    "plain_self": "I want for others what I want for myself.",
+    "plain_rater": "This leader wants for others what they want for themselves.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 30,
@@ -1205,10 +1424,14 @@
     "label": "Gentle kindness and subtle care",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N30",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 30"
+    "source": "ch5 Table 5.1 row 30",
+    "plain_self": "I give hard feedback privately and kindly, so the person keeps their dignity.",
+    "plain_rater": "This leader gives hard feedback privately and kindly, so the person keeps their dignity.",
+    "plain_source": "Table 5.1 #30; ch6 #30 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 31,
@@ -1217,10 +1440,14 @@
     "label": "Listening",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N31",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 31"
+    "source": "ch5 Table 5.1 row 31",
+    "plain_self": "Before I decide, I say back what I have heard from the team.",
+    "plain_rater": "Before deciding, this leader says back what they have heard from the team.",
+    "plain_source": "Table 5.1 #31 (\"listening\"); ch6 #31 In practice (speak last; summarize what you heard before you decide)",
+    "wording_status": "draft"
    },
    {
     "n": 32,
@@ -1229,10 +1456,14 @@
     "label": "Seeing people and situations truly",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N32",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 32"
+    "source": "ch5 Table 5.1 row 32",
+    "plain_self": "I base my view of people and situations on what I have actually seen.",
+    "plain_rater": "This leader bases their view of people and situations on what they have actually seen.",
+    "plain_source": "Table 5.1 #32 (\"seeing people and situations truly\"); ch6 #32 (Taizong: Wei Zheng as a \"mirror\"); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 33,
@@ -1241,10 +1472,14 @@
     "label": "Responsiveness to those who ask",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N33",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 33"
+    "source": "ch5 Table 5.1 row 33",
+    "plain_self": "When someone asks me for help or an answer, I respond promptly.",
+    "plain_rater": "When someone asks this leader for help or an answer, they respond promptly.",
+    "plain_source": "Table 5.1 #33 (\"responsiveness to those who ask\"); ch6 #33 (the Prophet and the woman who needed something); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 34,
@@ -1253,10 +1488,14 @@
     "label": "Appreciation and recognition of others",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N34",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 34"
+    "source": "ch5 Table 5.1 row 34",
+    "plain_self": "I thank people sincerely for their specific contributions.",
+    "plain_rater": "This leader thanks people sincerely for their specific contributions.",
+    "plain_source": "Table 5.1 #34 (\"appreciation and recognition\"); ch6 #34 (the Prophet's recognition was specific, named the quality); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 35,
@@ -1265,10 +1504,14 @@
     "label": "Covering others' faults; forgiving again and again",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N35",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 35"
+    "source": "ch5 Table 5.1 row 35",
+    "plain_self": "I correct mistakes privately where I can, not in front of others.",
+    "plain_rater": "This leader corrects mistakes privately where possible, not in front of others.",
+    "plain_source": "Table 5.1 #35; ch6 #35 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 36,
@@ -1277,10 +1520,14 @@
     "label": "Readiness to forgive",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N36",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 36"
+    "source": "ch5 Table 5.1 row 36",
+    "plain_self": "When someone sincerely apologizes for a mistake, I forgive them readily.",
+    "plain_rater": "When someone sincerely apologizes for a mistake, this leader forgives them readily.",
+    "plain_source": "Table 5.1 #36 (\"readiness to forgive\"); ch6 #36 (Joseph and his brothers); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 37,
@@ -1289,10 +1536,14 @@
     "label": "Pardoning wrongs completely",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N37",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 37"
+    "source": "ch5 Table 5.1 row 37",
+    "plain_self": "Once I have forgiven a mistake, I do not raise it again.",
+    "plain_rater": "Once this leader has forgiven a mistake, they do not raise it again.",
+    "plain_source": "Table 5.1 #37; ch6 #37 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 38,
@@ -1301,10 +1552,23 @@
     "label": "Accepting people's return; giving second chances",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N38",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 38"
+    "source": "ch5 Table 5.1 row 38",
+    "merged_with": "A23",
+    "maps_to": [
+     "A23",
+     "N38"
+    ],
+    "asked_as": "A23",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "When someone owns a failure and wants to improve, I give them another chance.",
+    "unused_draft_rater": "When someone owns a failure and wants to improve, this leader gives them another chance.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A23 is used instead.",
+    "plain_self": "When someone fails, I give them another chance, with support, to try again.",
+    "plain_rater": "When someone fails, this leader gives them another chance, with support."
    },
    {
     "n": 39,
@@ -1313,10 +1577,14 @@
     "label": "Loyal ally and protector of the people of truth",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N39",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 39"
+    "source": "ch5 Table 5.1 row 39",
+    "plain_self": "I stand up for my people when they are criticized unfairly from above.",
+    "plain_rater": "This leader stands up for their people when they are criticized unfairly from above.",
+    "plain_source": "Table 5.1 #39; ch6 #39 In practice (and let them know you did)",
+    "wording_status": "draft"
    },
    {
     "n": 40,
@@ -1325,10 +1593,14 @@
     "label": "Honoring people; never using humiliation as a tool",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N40",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 40"
+    "source": "ch5 Table 5.1 row 40",
+    "plain_self": "I treat people with honor, even when I correct them or disagree.",
+    "plain_rater": "This leader treats people with honor, even when correcting them or disagreeing.",
+    "plain_source": "Table 5.1 #40 (\"honoring people; never using humiliation as a tool\"); ch6 #40 (the Bedouin in the mosque); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 41,
@@ -1337,10 +1609,14 @@
     "label": "Raising the truth and lowering falsehood",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N41",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 41"
+    "source": "ch5 Table 5.1 row 41",
+    "plain_self": "When I know something is false, I challenge it openly, even if it is popular.",
+    "plain_rater": "When this leader knows something is false, they challenge it openly, even if it is popular.",
+    "plain_source": "Table 5.1 #41 (\"raising the truth and lowering falsehood\"); ch6 #41 (al-Ghazali's share: raise truth, lower falsehood); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 42,
@@ -1349,10 +1625,14 @@
     "label": "Dignity joined to honoring others",
     "cluster": 4,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N42",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 42"
+    "source": "ch5 Table 5.1 row 42",
+    "plain_self": "I carry myself with dignity while honoring everyone I deal with.",
+    "plain_rater": "This leader carries themselves with dignity while honoring everyone they deal with.",
+    "plain_source": "Table 5.1 #42 (\"dignity joined to honoring others\"); ch6 #42 (the Prophet served his family and dug the trench alongside his Companions); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 43,
@@ -1361,10 +1641,14 @@
     "label": "Wisdom",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N43",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 43"
+    "source": "ch5 Table 5.1 row 43",
+    "plain_self": "I accept short-term pain when it clearly serves the long-term good.",
+    "plain_rater": "This leader accepts short-term pain when it clearly serves the long-term good.",
+    "plain_source": "Table 5.1 #43 (\"wisdom\"); ch6 #43 (Hudaybiyah terms; Walgreens giving up restaurants); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 44,
@@ -1373,10 +1657,14 @@
     "label": "Knowledge and a lifelong habit of learning",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N44",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 44"
+    "source": "ch5 Table 5.1 row 44",
+    "plain_self": "I regularly make time to learn what my role requires.",
+    "plain_rater": "This leader regularly makes time to learn what the role requires.",
+    "plain_source": "Table 5.1 #44 (\"knowledge and a lifelong habit of learning\"); ch6 #44 (Darwin Smith, night school); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 45,
@@ -1385,10 +1673,14 @@
     "label": "Awareness of what is really happening, including in oneself",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N45",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 45"
+    "source": "ch5 Table 5.1 row 45",
+    "plain_self": "I go and see for myself how things really are, not only through reports.",
+    "plain_rater": "This leader goes and sees for themselves how things really are, not only through reports.",
+    "plain_source": "Table 5.1 #45 (\"awareness of what is really happening, including in oneself\"); ch6 #45 ('Umar went out at night to see for himself); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 46,
@@ -1397,10 +1689,14 @@
     "label": "Sound judgement; guiding affairs to the right course",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N46",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 46"
+    "source": "ch5 Table 5.1 row 46",
+    "plain_self": "Before a major decision, I separate what I know from what I assume.",
+    "plain_rater": "Before a major decision, this leader separates what they know from what they assume.",
+    "plain_source": "Table 5.1 #46; ch6 #46 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 47,
@@ -1409,10 +1705,14 @@
     "label": "Clarity; being a source of light for others",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N47",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 47"
+    "source": "ch5 Table 5.1 row 47",
+    "plain_self": "I explain things clearly, so people understand what is happening and why.",
+    "plain_rater": "This leader explains things clearly, so people understand what is happening and why.",
+    "plain_source": "Table 5.1 #47 (\"clarity; being a source of light for others\"); ch6 #47 (Mus'ab: \"only clarity and patience\"); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 48,
@@ -1421,10 +1721,14 @@
     "label": "Opening ways; solving hard problems",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N48",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 48"
+    "source": "ch5 Table 5.1 row 48",
+    "plain_self": "When we are stuck, I test the assumptions everyone has accepted.",
+    "plain_rater": "When the team is stuck, this leader tests the assumptions everyone has accepted.",
+    "plain_source": "Table 5.1 #48; ch6 #48 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 49,
@@ -1433,10 +1737,14 @@
     "label": "Breadth of knowledge and of character",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N49",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 49"
+    "source": "ch5 Table 5.1 row 49",
+    "plain_self": "Before deciding a question that affects people unlike me, I ask for their views.",
+    "plain_rater": "Before deciding a question that affects people unlike them, this leader asks for their views.",
+    "plain_source": "Table 5.1 #49 (\"breadth of knowledge and of character\"); ch6 #49 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 50,
@@ -1445,10 +1753,14 @@
     "label": "An accurate picture of the whole",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N50",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 50"
+    "source": "ch5 Table 5.1 row 50",
+    "plain_self": "Before I plan, I get an accurate picture of the whole situation.",
+    "plain_rater": "Before planning, this leader gets an accurate picture of the whole situation.",
+    "plain_source": "Table 5.1 #50 (\"an accurate picture of the whole\"); ch6 #50 (the Prophet's count of the community; value-stream mapping); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 51,
@@ -1457,10 +1769,14 @@
     "label": "Beneficial innovation",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N51",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 51"
+    "source": "ch5 Table 5.1 row 51",
+    "plain_self": "I try new approaches that clearly benefit the people we serve.",
+    "plain_rater": "This leader tries new approaches that clearly benefit the people they serve.",
+    "plain_source": "Table 5.1 #51 (\"beneficial innovation\"); ch6 #51 (Maathai; 'Umar's new distribution system); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 52,
@@ -1469,10 +1785,14 @@
     "label": "Foresight: beginning with the end in view",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N52",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 52"
+    "source": "ch5 Table 5.1 row 52",
+    "plain_self": "For every plan, I describe the end result first and work back to the first step.",
+    "plain_rater": "For every plan, this leader describes the end result and works back to the first step.",
+    "plain_source": "Table 5.1 #52; ch6 #52 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 53,
@@ -1481,10 +1801,14 @@
     "label": "Reading both the visible and the hidden",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N53",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 53"
+    "source": "ch5 Table 5.1 row 53",
+    "plain_self": "When a problem appears, I keep asking why until I find the root cause.",
+    "plain_rater": "When a problem appears, this leader keeps asking why until they find the root cause.",
+    "plain_source": "Table 5.1 #53 (\"reading both the visible and the hidden\"); ch6 #53 (Ohno's five whys); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 54,
@@ -1493,10 +1817,14 @@
     "label": "Initiating and renewing; continuous improvement",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N54",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 54"
+    "source": "ch5 Table 5.1 row 54",
+    "plain_self": "I regularly start new improvements and renew old ones to keep improving.",
+    "plain_rater": "This leader regularly starts new improvements and renews old ones.",
+    "plain_source": "Table 5.1 #54 (\"initiating and renewing; continuous improvement\"); ch6 #54 ('Umar II's renewal); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 55,
@@ -1505,10 +1833,14 @@
     "label": "Reviving others through knowledge",
     "cluster": 5,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N55",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 55"
+    "source": "ch5 Table 5.1 row 55",
+    "plain_self": "I teach people what I know so they can grow.",
+    "plain_rater": "This leader teaches people what they know so they can grow.",
+    "plain_source": "Table 5.1 #55 (\"reviving others through knowledge\"); ch6 #55 (Badr captives teaching ten children each; al-Ghazali's share: reviving others from ignorance through teaching); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 56,
@@ -1521,7 +1853,11 @@
     "todo_author": false,
     "id": "N56",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 56"
+    "source": "ch5 Table 5.1 row 56",
+    "plain_self": "I help people develop potential they have not yet used.",
+    "plain_rater": "This leader helps people develop potential they have not yet used.",
+    "wording_status": "draft",
+    "voice_note": "Previously label-only on purpose (review: keep). Optional draft from Table 5.1 #56; no ch6 In practice line."
    },
    {
     "n": 57,
@@ -1530,10 +1866,14 @@
     "label": "Strength and capability for the task",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N57",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 57"
+    "source": "ch5 Table 5.1 row 57",
+    "plain_self": "I build the skills my role demands before I need them.",
+    "plain_rater": "This leader builds the skills the role demands before needing them.",
+    "plain_source": "Table 5.1 #57; ch6 #57 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 58,
@@ -1542,10 +1882,14 @@
     "label": "Firmness and steadiness",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N58",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 58"
+    "source": "ch5 Table 5.1 row 58",
+    "plain_self": "Under pressure, I stay steady and firm on what I know is right.",
+    "plain_rater": "Under pressure, this leader stays steady and firm on what they know is right.",
+    "plain_source": "Table 5.1 #58 (\"firmness and steadiness\"); ch6 #58 (Bilal: \"one truth held steady under pressure\"); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 59,
@@ -1554,10 +1898,14 @@
     "label": "Capability and the discipline of execution",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N59",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 59"
+    "source": "ch5 Table 5.1 row 59",
+    "plain_self": "I organize work step by step and see it through to completion.",
+    "plain_rater": "This leader organizes work step by step and sees it through to completion.",
+    "plain_source": "Table 5.1 #59 (\"capability and the discipline of execution\"); ch6 #59 (Dhul-Qarnayn organized the work step by step); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 60,
@@ -1566,10 +1914,23 @@
     "label": "Prioritization and timing",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N60",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 60"
+    "source": "ch5 Table 5.1 row 60",
+    "merged_with": "A11",
+    "maps_to": [
+     "A11",
+     "N60"
+    ],
+    "asked_as": "A11",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I choose the few things only I must do and defer the rest openly.",
+    "unused_draft_rater": "This leader chooses the few things only they must do and defers the rest openly.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A11 is used instead.",
+    "plain_self": "I set clear priorities and tell the team what will wait.",
+    "plain_rater": "This leader sets clear priorities and tells the team what will wait."
    },
    {
     "n": 61,
@@ -1578,10 +1939,14 @@
     "label": "Knowing when to restrain and when to expand",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N61",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 61"
+    "source": "ch5 Table 5.1 row 61",
+    "plain_self": "I judge when to hold back and when to expand, and I explain why.",
+    "plain_rater": "This leader judges when to hold back and when to expand, and explains why.",
+    "plain_source": "Table 5.1 #61 (\"knowing when to restrain and when to expand\"); ch6 #61 (the Prophet declined to fix prices: \"He did not reach for a power that was not his to use\"); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 62,
@@ -1593,7 +1958,11 @@
     "todo_author": false,
     "id": "N62",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 62"
+    "source": "ch5 Table 5.1 row 62",
+    "plain_self": "I make things better and prevent harm.",
+    "plain_rater": "This leader makes things better and prevents harm.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 63,
@@ -1602,10 +1971,14 @@
     "label": "Dignity and strength; being relied on for what matters",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N63",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 63"
+    "source": "ch5 Table 5.1 row 63",
+    "plain_self": "I tell the truth with dignity, even to people who have more power than I do.",
+    "plain_rater": "This leader tells the truth with dignity, even to people with more power.",
+    "plain_source": "Table 5.1 #63 (\"dignity and strength; being relied on for what matters\"); ch6 #63 (Ja'far before the Negus did not flatter the king); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 64,
@@ -1614,10 +1987,14 @@
     "label": "Resourcefulness",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N64",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 64"
+    "source": "ch5 Table 5.1 row 64",
+    "plain_self": "When resources are short, I start with what we already have.",
+    "plain_rater": "When resources are short, this leader starts with what the team already has.",
+    "plain_source": "Table 5.1 #64; ch6 #64 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 65,
@@ -1626,10 +2003,14 @@
     "label": "Nobility of deeds",
     "cluster": 6,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N65",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 65"
+    "source": "ch5 Table 5.1 row 65",
+    "plain_self": "I measure myself by what I have done for people who could not repay me.",
+    "plain_rater": "This leader measures themselves by what they have done for people who could not repay them.",
+    "plain_source": "Table 5.1 #65 (\"nobility of deeds\"); ch6 #65 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 66,
@@ -1638,10 +2019,14 @@
     "label": "Patience",
     "cluster": 7,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N66",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 66"
+    "source": "ch5 Table 5.1 row 66",
+    "plain_self": "I keep working toward my aim steadily, even when progress is slow.",
+    "plain_rater": "This leader keeps working toward their aim steadily, even when progress is slow.",
+    "plain_source": "Table 5.1 #66 (\"patience\"); ch6 #66 (\"holding your aim steady for longer than your anger lasts\"); no In practice line",
+    "wording_status": "draft"
    },
    {
     "n": 67,
@@ -1650,10 +2035,14 @@
     "label": "Forbearance",
     "cluster": 7,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N67",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 67"
+    "source": "ch5 Table 5.1 row 67",
+    "plain_self": "When provoked in public, I wait and answer the issue, not the person.",
+    "plain_rater": "When provoked in public, this leader waits and answers the issue, not the person.",
+    "plain_source": "Table 5.1 #67; ch6 #67 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 68,
@@ -1662,10 +2051,14 @@
     "label": "A living, awake heart",
     "cluster": 7,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N68",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 68"
+    "source": "ch5 Table 5.1 row 68",
+    "plain_self": "I keep a regular practice of reflection, even a small one.",
+    "plain_rater": "This leader keeps a regular practice of reflection, even a small one.",
+    "plain_source": "Table 5.1 #68 (\"a living, awake heart\"); ch6 #68 In practice (a small, regular practice of reflection)",
+    "wording_status": "draft"
    },
    {
     "n": 69,
@@ -1674,10 +2067,23 @@
     "label": "Steadfast work for what endures",
     "cluster": 7,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N69",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 69"
+    "source": "ch5 Table 5.1 row 69",
+    "merged_with": "A17",
+    "maps_to": [
+     "A17",
+     "N69"
+    ],
+    "asked_as": "A17",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I put part of my effort into systems, people and knowledge that will outlast me.",
+    "unused_draft_rater": "This leader puts part of their effort into systems, people and knowledge that will outlast them.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A17 is used instead.",
+    "plain_self": "I invest time in work whose benefit will outlast my time in the role: people, systems and standards.",
+    "plain_rater": "This leader invests in work whose benefit will outlast their time in the role."
    },
    {
     "n": 70,
@@ -1689,7 +2095,11 @@
     "todo_author": false,
     "id": "N70",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 70"
+    "source": "ch5 Table 5.1 row 70",
+    "plain_self": "Others can depend on me in difficulty.",
+    "plain_rater": "Others can depend on this leader in difficulty.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    },
    {
     "n": 71,
@@ -1698,10 +2108,14 @@
     "label": "Weight of character that earns respect",
     "cluster": 7,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N71",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 71"
+    "source": "ch5 Table 5.1 row 71",
+    "plain_self": "My conduct is so consistent that even people who disagree with me describe it accurately.",
+    "plain_rater": "This leader's conduct is so consistent that even those who disagree with them describe it accurately.",
+    "plain_source": "Table 5.1 #71 (\"weight of character that earns respect\"); ch6 #71 In practice",
+    "wording_status": "draft"
    },
    {
     "n": 72,
@@ -1710,10 +2124,17 @@
     "label": "Excellence that overflows to benefit others",
     "cluster": 7,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N72",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 72"
+    "source": "ch5 Table 5.1 row 72",
+    "plain_self": "I hold my own work to the quality I would expect as a customer.",
+    "plain_rater": "This leader holds their own work to the quality a customer would expect.",
+    "plain_source": "Table 5.1 #72 (\"excellence that overflows to benefit others\"); ch6 #72 In practice; ch2 Table 2.2 (a Level 4 Name)",
+    "wording_status": "draft",
+    "plan_behavior_self": "I hold my own work to the quality I would expect as a customer.",
+    "plan_behavior_rater": "This leader holds their own work to the quality a customer would expect.",
+    "plan_behavior_note": "Draft behavior line for the plan (Al-Kabir has no Appendix C item)."
    },
    {
     "n": 73,
@@ -1722,10 +2143,23 @@
     "label": "High aspiration with humility before the Most High",
     "cluster": 7,
     "plain": null,
-    "todo_author": true,
+    "todo_author": false,
     "id": "N73",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 73"
+    "source": "ch5 Table 5.1 row 73",
+    "merged_with": "A22",
+    "maps_to": [
+     "A22",
+     "N73"
+    ],
+    "asked_as": "A22",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I give the credit for our progress to the people who did the work.",
+    "unused_draft_rater": "This leader gives the credit for progress to the people who did the work.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A22 is used instead.",
+    "plain_self": "I aim high, with humility before people and before Allah, and I speak openly about my limits and about what others contributed.",
+    "plain_rater": "This leader aims high, with humility before people and before Allah, and speaks openly about their limits and about what others contributed."
    },
    {
     "n": 74,
@@ -1737,7 +2171,11 @@
     "todo_author": false,
     "id": "N74",
     "top_ten": false,
-    "source": "ch5 Table 5.1 row 74"
+    "source": "ch5 Table 5.1 row 74",
+    "plain_self": "My character is attractive to be around.",
+    "plain_rater": "This leader's character is attractive to be around.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
    }
   ],
   "warnings": [
@@ -1832,5 +2270,253 @@
     "source": "ch5 Table 5.2 row 10 (prompt = 'The failing: claiming it' column, verbatim)"
    }
   ]
+ },
+ "wordingNote": "Draft wording, pending author approval; a later change request may revise text only (no logic changes).",
+ "merges": {
+  "status": "approved 2026-12-04 12:22 PM ET [assess-merge-duplicates]; wording of unmerged Part B items remains draft",
+  "rule": "Asked once, using the approved Part A wording. The single raw rating (1-5) counts toward the Part A level average and toward the Part B Name and cluster profile. Export writes the same value under both IDs. The 360 rater flow uses the same merge: raters see the Part A wording once.",
+  "pairs": [
+   {
+    "maps_to": [
+     "A16",
+     "N8"
+    ],
+    "asked_as": "A16",
+    "fills": "N8",
+    "name": "Al-Muqsit",
+    "part_a_self": "When someone has been treated unfairly, I act to put it right.",
+    "part_a_rater": "When someone has been treated unfairly, this leader acts to put it right."
+   },
+   {
+    "maps_to": [
+     "A20",
+     "N22"
+    ],
+    "asked_as": "A20",
+    "fills": "N22",
+    "name": "Al-Hasib",
+    "part_a_self": "I regularly review my own decisions and ask what I will be answerable for.",
+    "part_a_rater": "This leader openly reviews their own decisions and owns their mistakes."
+   },
+   {
+    "maps_to": [
+     "A21",
+     "N23"
+    ],
+    "asked_as": "A21",
+    "fills": "N23",
+    "name": "Al-Muhsi",
+    "part_a_self": "Our measures and reports show the real picture, including results that reflect badly on me.",
+    "part_a_rater": "Our measures and reports show the real picture, including results that reflect badly on this leader."
+   },
+   {
+    "maps_to": [
+     "A23",
+     "N38"
+    ],
+    "asked_as": "A23",
+    "fills": "N38",
+    "name": "At-Tawwab",
+    "part_a_self": "When someone fails, I give them another chance, with support, to try again.",
+    "part_a_rater": "When someone fails, this leader gives them another chance, with support."
+   },
+   {
+    "maps_to": [
+     "A11",
+     "N60"
+    ],
+    "asked_as": "A11",
+    "fills": "N60",
+    "name": "Al-Muqaddim & Al-Mu'akhkhir",
+    "part_a_self": "I set clear priorities and tell the team what will wait.",
+    "part_a_rater": "This leader sets clear priorities and tells the team what will wait."
+   },
+   {
+    "maps_to": [
+     "A17",
+     "N69"
+    ],
+    "asked_as": "A17",
+    "fills": "N69",
+    "name": "Al-Baqi",
+    "part_a_self": "I invest time in work whose benefit will outlast my time in the role: people, systems and standards.",
+    "part_a_rater": "This leader invests in work whose benefit will outlast their time in the role."
+   },
+   {
+    "maps_to": [
+     "A22",
+     "N73"
+    ],
+    "asked_as": "A22",
+    "fills": "N73",
+    "name": "Al-'Aliyy & Al-Muta'ali",
+    "part_a_self": "I aim high, with humility before people and before Allah, and I speak openly about my limits and about what others contributed.",
+    "part_a_rater": "This leader aims high, with humility before people and before Allah, and speaks openly about their limits and about what others contributed."
+   }
+  ],
+  "related_not_merged": [
+   {
+    "maps_to": [
+     "A5",
+     "N4"
+    ],
+    "name": "Al-Mu'min",
+    "reason": "Trustworthiness / giving people security is broader than keeping a specific commitment, or telling the team early that you cannot."
+   },
+   {
+    "maps_to": [
+     "A10",
+     "N1"
+    ],
+    "name": "Al-Haqq",
+    "reason": "Telling the truth even when it costs you is not the same as telling the team plainly what you know and do not yet know."
+   },
+   {
+    "maps_to": [
+     "A8",
+     "N3"
+    ],
+    "name": "As-Salam",
+    "reason": "People being safe from one's words and actions is broader than people bringing bad news without fear."
+   },
+   {
+    "maps_to": [
+     "A13",
+     "N10"
+    ],
+    "name": "Ar-Rahman",
+    "reason": "Mercy toward all in one's care is broader than noticing a struggling person and adjusting what you ask of them. A13 is also shared with Ar-Rahim and Al-Latif."
+   },
+   {
+    "maps_to": [
+     "A13",
+     "N11"
+    ],
+    "name": "Ar-Rahim",
+    "reason": "Making it easy for people in need to ask for help is not the same as noticing struggle and adjusting the workload. A13 is shared with two other Names."
+   },
+   {
+    "maps_to": [
+     "A13",
+     "N30"
+    ],
+    "name": "Al-Latif",
+    "reason": "Giving hard feedback privately and kindly is a different act from noticing struggle and adjusting what you ask. A13 is shared with Ar-Rahman and Ar-Rahim."
+   },
+   {
+    "maps_to": [
+     "A3",
+     "N31"
+    ],
+    "name": "As-Sami'",
+    "reason": "Saying back what you heard before you decide is a paraphrase habit; A3 is listening fully in a one-to-one conversation before giving your view."
+   },
+   {
+    "maps_to": [
+     "A18",
+     "N29"
+    ],
+    "name": "Al-Wadud",
+    "reason": "Same golden-rule idea, but A18 requires acting on it (pay, opportunities, recognition). The approved N29 plain question is the wish only. Closest borderline; confirm if you would rather merge it too."
+   },
+   {
+    "maps_to": [
+     "A6",
+     "N7"
+    ],
+    "name": "Al-'Adl",
+    "reason": "Applying the same rules to yourself as to others is a different axis from applying the same standards to everyone, including favorites."
+   },
+   {
+    "maps_to": [
+     "A1",
+     "N57"
+    ],
+    "name": "Al-Qawiyy",
+    "reason": "Building the skills the role demands is not the same as the team delivering commitments on time."
+   },
+   {
+    "maps_to": [
+     "A4",
+     "N18"
+    ],
+    "name": "Al-Hadi",
+    "reason": "Guiding someone who is about to choose wrongly is moral guidance; A4 is regular coaching on a person's growth, not only their tasks. A4 is also shared with Al-Ba'ith."
+   },
+   {
+    "maps_to": [
+     "A14",
+     "N17"
+    ],
+    "name": "Al-Mughni",
+    "reason": "Helping people build the skills to work without constant help is skill-building; A14 is handing them real decisions and the outcome."
+   },
+   {
+    "maps_to": [
+     "A4",
+     "N55"
+    ],
+    "name": "Al-Ba'ith",
+    "reason": "Teaching people what you know is not the same as regular coaching on growth. A4 is also shared with Al-Hadi."
+   },
+   {
+    "maps_to": [
+     "A19",
+     "N56"
+    ],
+    "name": "Al-Muhyi & Al-Mumit",
+    "reason": "Bringing people's potential to life is broader than paying special attention to the least experienced or least visible, not only the stars."
+   },
+   {
+    "maps_to": [
+     "A9",
+     "N34"
+    ],
+    "name": "Ash-Shakur",
+    "reason": "Thanking people sincerely for specific contributions can be private; A9 requires recognizing them specifically and in front of others."
+   },
+   {
+    "maps_to": [
+     "A7",
+     "N27"
+    ],
+    "name": "Al-Warith",
+    "reason": "Preparing people who could do your job is developing successors; A7 is having a handover plan someone else could follow tomorrow."
+   },
+   {
+    "maps_to": [
+     "A2",
+     "N6"
+    ],
+    "name": "Al-Hamid",
+    "reason": "Praiseworthy conduct in word and deed is broader than private conduct matching public words. A2 is also shared with Al-Jalil."
+   },
+   {
+    "maps_to": [
+     "A2",
+     "N74"
+    ],
+    "name": "Al-Jalil",
+    "reason": "A character that is attractive to be around is not the same as private conduct matching public words. A2 is also shared with Al-Hamid."
+   },
+   {
+    "maps_to": [
+     "A12",
+     "N42"
+    ],
+    "name": "Dhul-Jalal wal-Ikram",
+    "reason": "Carrying yourself with dignity while honoring everyone is broader than honoring the dignity of people with less power, including when you disagree."
+   }
+  ],
+  "counts": {
+   "quick": 38,
+   "full": 115,
+   "full_was": 122,
+   "part_a": 31,
+   "essentials": 7,
+   "attributes_in_profile": 74,
+   "attributes_asked_separately": 67,
+   "table52_warnings": 10
+  }
  }
 }

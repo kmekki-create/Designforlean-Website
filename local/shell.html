@@ -7,15 +7,22 @@
 <title>The Trustee Leader Self-Assessment</title>
 <style>
 :root {
-  --bg: #f3efe6;
-  --paper: #fbf8f2;
+  --bg: #f4f0e6;
+  --paper: #fffdf8;
   --ink: #1c1915;
   --muted: #5c564c;
-  --line: #ddd6c8;
+  --line: #ddd4c4;
   --green: #1b4336;
-  --green-soft: #e4eee8;
+  --green-soft: #e5f0ea;
+  --cream: #f6f1e7;
+  --slate: #163544;
+  --slate-soft: #e5eef3;
+  --bronze: #4a3424;
+  --bronze-soft: #f4ece3;
+  --audit: #6b2d2d;
+  --audit-soft: #f8e8e4;
   --warn: #6b3a0c;
-  --warn-soft: #f6ead8;
+  --warn-soft: #f8ecd9;
   --blocked: #8a847a;
   --track: #e7e1d6;
   --focus: #1b4336;
@@ -38,9 +45,39 @@ h1, h2, h3, .mark {
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
-h1 { font-size: 1.8rem; margin: 0 0 0.4rem; }
-h2 { font-size: 1.25rem; margin: 1.4rem 0 0.5rem; }
-h3 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+h1 {
+  font-size: 2rem;
+  margin: 0 0 0.8rem;
+  color: var(--ink);
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--green);
+}
+h2 { font-size: 1.2rem; margin: 1.4rem 0 0.5rem; color: var(--ink); }
+h2.band {
+  display: block;
+  margin: 1.6rem 0 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border-left: 5px solid transparent;
+  font-size: 1.15rem;
+}
+h2.band-do { background: var(--green-soft); color: var(--green); border-left-color: var(--green); }
+h2.band-warn { background: var(--warn-soft); color: var(--warn); border-left-color: var(--warn); }
+h2.band-essential { background: var(--slate-soft); color: var(--slate); border-left-color: var(--slate); }
+h2.band-attr { background: var(--bronze-soft); color: var(--bronze); border-left-color: var(--bronze); }
+h2.band-audit { background: var(--audit-soft); color: var(--audit); border-left-color: var(--audit); }
+h2.band-gap { background: var(--warn-soft); color: var(--warn); border-left-color: var(--warn); }
+h2.band-plan { background: #eef3ea; color: #243028; border-left-color: #3d5c45; }
+h2.day-title {
+  font-size: 1.05rem;
+  color: var(--green);
+  margin: 0.9rem 0 0.25rem;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+h3 { font-size: 1.05rem; margin: 0 0 0.25rem; color: var(--green); }
+h3.warn-title { color: var(--warn); }
 p { margin: 0.4rem 0 0.7rem; }
 a { color: var(--green); }
 .skip {
@@ -53,9 +90,22 @@ a { color: var(--green); }
   z-index: 5;
 }
 .skip:focus { top: 8px; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 16px 16px 48px; }
-header.top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.mark { margin: 0; font-size: 1.15rem; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px 48px; }
+header.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -16px 22px;
+  padding: 16px 18px 14px;
+  background: var(--green);
+  color: var(--cream);
+  border-radius: 0 0 18px 18px;
+}
+.brand { min-width: 0; }
+.mark { margin: 0; font-size: 1.35rem; color: var(--cream); }
+.mark-sub { margin: 0; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: #d7e4dc; font-family: "Segoe UI", system-ui, sans-serif; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
 nav a, button, .choice, .file-btn {
   min-height: var(--tap);
@@ -64,12 +114,13 @@ nav a, button, .choice, .file-btn {
 nav a {
   display: inline-flex;
   align-items: center;
-  padding: 8px 10px;
-  color: var(--ink);
+  padding: 8px 12px;
+  color: var(--cream);
   text-decoration: none;
-  border-bottom: 2px solid transparent;
+  border-radius: 999px;
+  border: 1px solid transparent;
 }
-nav a[aria-current="page"] { border-color: var(--green); color: var(--green); }
+nav a[aria-current="page"] { background: var(--cream); color: var(--green); font-weight: 650; }
 button, .file-btn {
   font: inherit;
   color: var(--ink);
@@ -82,8 +133,48 @@ button, .file-btn {
 button.primary { background: var(--green); color: #f7f4ee; border-color: var(--green); }
 button.texty { background: transparent; border-color: transparent; color: var(--green); text-decoration: underline; padding-left: 0; }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
+.hero {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 16px 8px;
+  margin-bottom: 14px;
+}
+.hero h1 { margin-bottom: 0.5rem; }
 .roles { display: grid; gap: 10px; }
-.roles button { text-align: left; padding: 14px 16px; }
+.role {
+  text-align: left;
+  padding: 14px 16px 14px 18px;
+  border-left-width: 6px;
+  border-left-style: solid;
+  background: var(--paper);
+  font-size: 1.05rem;
+}
+.role-leader { border-left-color: var(--green); }
+.role-rater { border-left-color: var(--slate); }
+.role-fac { border-left-color: var(--warn); }
+button.primary.role-leader { background: var(--green); color: var(--cream); }
+.privacy {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.draft-note {
+  background: var(--bronze-soft);
+  color: var(--bronze);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+form { margin: 0; }
+.saved { list-style: none; padding: 0; }
+.saved li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 0 0 8px;
+}
 .banner, .guard, .note, .error {
   border-radius: 8px;
   padding: 10px 12px;
@@ -98,20 +189,45 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .k { font-weight: 650; }
 .scale-sticky {
   position: sticky;
-  top: 0;
+  top: 8px;
   z-index: 2;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  padding: 8px 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
   font-weight: 650;
+  box-shadow: 0 8px 18px rgba(28, 25, 21, 0.06);
 }
 fieldset.item, fieldset.setup {
-  border: 0;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
   margin: 0 0 12px;
-  padding: 8px 0 14px;
+  padding: 12px 14px 14px;
   min-width: 0;
+  background: var(--paper);
 }
+fieldset.setup { background: var(--paper); }
+details {
+  margin: 0 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 0 12px 4px;
+}
+details > summary {
+  cursor: pointer;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--bronze-soft);
+  color: var(--bronze);
+  font-weight: 650;
+}
+details[open] > summary { border-radius: 12px 12px 0 0; }
 legend { padding: 0; font-weight: 650; }
 .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -161,7 +277,11 @@ textarea { min-height: 88px; resize: vertical; }
   padding: 12px;
   break-inside: avoid;
 }
-.warn-card { border-color: #e2c7a4; }
+.warn-card { border-color: #e2c7a4; background: #fffaf4; }
+.focus-warn { border-top: 4px solid var(--warn); }
+.focus-do { border-top: 4px solid var(--green); }
+.focus-essential { border-top: 4px solid var(--slate); }
+.focus h2.band, .panel h2.band, .card h2.band { margin-top: 0; }
 .bar-row { margin: 0 0 14px; break-inside: avoid; }
 .track {
   position: relative;
@@ -203,7 +323,7 @@ textarea { min-height: 88px; resize: vertical; }
 .file-btn { position: relative; display: inline-flex; align-items: center; }
 .file-btn input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .file-btn:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-footer { margin-top: 28px; color: var(--muted); font-size: 0.9rem; }
+footer { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 .timeline { border-left: 3px solid var(--line); padding-left: 12px; }
 [lang="ar"] { font-size: 1.15em; }
 @media (max-width: 700px) {
@@ -234,6 +354,14 @@ a.button {
   .card, .bar-row, .focus, .warn-card, fieldset { break-inside: avoid; }
   button, nav, .no-print, .row-actions, .buttons, .skip { display: none !important; }
   a { color: inherit; text-decoration: none; }
+  h1 { border: none; color: #000; }
+  h2.band, h2.day-title, h3, h3.warn-title {
+    background: none !important;
+    color: #000 !important;
+    border-left: none;
+    padding: 0;
+  }
+  details > summary { background: none; color: #000; }
   body.print-card #print-card { font-size: 12px; line-height: 1.35; }
   body.print-card #print-card h1 { font-size: 18px; margin: 0 0 6px; }
   body.print-card #print-card h2 { font-size: 14px; margin: 8px 0 2px; }

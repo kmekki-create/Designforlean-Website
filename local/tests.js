@@ -82,7 +82,11 @@ check("counts", function () {
   assert.strictEqual(c.attributes, 74);
   assert.strictEqual(c.table52, 10);
   assert.strictEqual(c.quick, 38);
-  assert.strictEqual(c.full, 122);
+  assert.strictEqual(c.full, 115);
+  assert.strictEqual(content.contentVersion, "2.0");
+  assert.strictEqual(idx.askedIds.indexOf("N8"), -1);
+  assert.strictEqual(idx.askedIds.filter(function (id) { return id === "A16"; }).length, 1);
+  assert.ok(idx.askedIds.indexOf("N29") !== -1);
   assert.deepStrictEqual(c.levels, { 1: 6, 2: 6, 3: 7, 4: 6, 5: 6 });
   assert.deepStrictEqual(c.clusters, { 1: 6, 2: 12, 3: 10, 4: 14, 5: 14, 6: 9, 7: 9 });
 });
@@ -517,6 +521,115 @@ check("months and check-in window", function () {
   assert.strictEqual(TLA.fullMonths("2026-12-04", "2027-12-04"), 12);
 });
 
+check("T12 one rating feeds the Name, the export, and the plan", function () {
+  assert.strictEqual(idx.askedIds.length, 115);
+  assert.strictEqual(idx.quickIds.length, 38);
+  var answers = base();
+  answers.A1 = 1;
+  answers.A6 = 1;
+  answers.W3 = 5;
+  answers.W8 = 5;
+  TLA.setAnswer(answers, "A16", 4, idx);
+  assert.strictEqual(answers.N8, 4);
+  assert.strictEqual(TLA.attributeValue(answers, "N8", idx), 4);
+  var profile = TLA.profile(answers, null, idx);
+  var n8 = null;
+  profile.lowest.concat(profile.highest).forEach(function (item) { if (item.id === "N8") n8 = item; });
+  assert.ok(n8);
+  assert.strictEqual(n8.value, 4);
+  var stat = TLA.statFromAnswers(idx.partAIds, answers, idx);
+  stat.__mode = "self";
+  var plan = TLA.buildPlan(stat, answers, idx);
+  assert.strictEqual(plan.target, 3);
+  var names = plan.focuses.filter(function (focus) { return focus.type === "NAMES"; })[0];
+  assert.ok(names.groups.some(function (group) {
+    return group.names.some(function (name) { return name.id === "N8" && name.value === 4; });
+  }));
+  var csv = TLA.toCsv(answers, idx);
+  assert.ok(csv.indexOf("A16,4,A16|N8") !== -1);
+  assert.ok(csv.indexOf("N8,4,A16|N8") !== -1);
+  var n72 = idx.attributes.filter(function (item) { return item.id === "N72"; })[0];
+  assert.strictEqual(n72.plan_behavior_self, "I hold my own work to the quality I would expect as a customer.");
+  assert.strictEqual(idx.items.W6.remedy, "Give your reasons instead of citing your title, and ask yourself: \"What will I be asked about?\"");
+  assert.ok(!idx.items.E7b);
+});
+
+check("T13 a Name-card rating changes the Part A item and the level average", function () {
+  var answers = base();
+  TLA.setAnswer(answers, "A16", 4, idx);
+  var before = TLA.scoreLevels(TLA.statFromAnswers(idx.partAIds, answers, idx), "self", idx);
+  assert.strictEqual(TLA.trunc2(before.avg[3]), "4.85");
+  TLA.setAnswer(answers, "N8", 2, idx);
+  assert.strictEqual(answers.A16, 2);
+  assert.strictEqual(answers.N8, 2);
+  var after = TLA.scoreLevels(TLA.statFromAnswers(idx.partAIds, answers, idx), "self", idx);
+  assert.strictEqual(TLA.trunc2(after.avg[3]), "4.57");
+});
+
+check("T14 export and import keep both ids and reject a conflict", function () {
+  var id = "a1".repeat(16);
+  var filled = TLA.normalize({
+    kind: TLA.CONFIG.KIND_ASSESSMENT,
+    schemaVersion: 1,
+    assessmentId: id,
+    length: "full",
+    answers: { A16: 4 }
+  }, idx);
+  assert.strictEqual(filled.answers.A16, 4);
+  assert.strictEqual(filled.answers.N8, 4);
+  var round = TLA.validate(filled, TLA.CONFIG.KIND_ASSESSMENT, idx);
+  assert.strictEqual(round.ok, true);
+  assert.strictEqual(round.data.answers.A16, 4);
+  assert.strictEqual(round.data.answers.N8, 4);
+  var onlyName = TLA.normalize({
+    kind: TLA.CONFIG.KIND_ASSESSMENT,
+    assessmentId: id,
+    answers: { N8: 3 }
+  }, idx);
+  assert.strictEqual(onlyName.answers.A16, 3);
+  assert.strictEqual(onlyName.answers.N8, 3);
+  var conflict = TLA.validate({
+    kind: TLA.CONFIG.KIND_ASSESSMENT,
+    schemaVersion: 1,
+    assessmentId: id,
+    answers: { A16: 4, N8: 2 }
+  }, TLA.CONFIG.KIND_ASSESSMENT, idx);
+  assert.strictEqual(conflict.ok, false);
+  assert.strictEqual(conflict.message, "A16 and N8 are a merged pair and must have the same rating.");
+});
+
+check("T15 Quick stays 38 and Full reuses the seven answers", function () {
+  assert.strictEqual(idx.quickIds.length, 38);
+  var id = "b2".repeat(16);
+  var quick = TLA.normalize({
+    kind: TLA.CONFIG.KIND_ASSESSMENT,
+    schemaVersion: 1,
+    assessmentId: id,
+    length: "quick",
+    answers: { A16: 4, A20: 3 }
+  }, idx);
+  assert.strictEqual(quick.length, "quick");
+  quick.length = "full";
+  var full = TLA.normalize(quick, idx);
+  assert.strictEqual(full.length, "full");
+  assert.strictEqual(full.answers.N8, 4);
+  assert.strictEqual(full.answers.N22, 3);
+  assert.strictEqual(TLA.attributeValue(full.answers, "N8", idx), 4);
+  assert.strictEqual(TLA.counts(idx).full, 115);
+});
+
+check("T16 a 360 summary writes both ids and the rater saw the question once", function () {
+  assert.deepStrictEqual(idx.quickIds.filter(function (id) { return id === "A16" || id === "N8"; }), ["A16"]);
+  var id = "c3".repeat(16);
+  var summary = summaryFromLists(id, [raterBase(), raterBase({ A16: 4 }), raterBase({ A16: 5 })]);
+  assert.strictEqual(summary.items.A16.n, 3);
+  assert.strictEqual(summary.items.A16.sum, 14);
+  assert.deepStrictEqual(summary.items.N8, summary.items.A16);
+  var round = TLA.validate(summary, TLA.CONFIG.KIND_SUMMARY, idx);
+  assert.strictEqual(round.ok, true);
+  assert.deepStrictEqual(round.data.items.N8, { n: 3, sum: 14 });
+});
+
 check("built page contains the guardrails and no network", function () {
   var file = path.join(__dirname, "trustee-leader-assessment.html");
   if (!fs.existsSync(file)) {
@@ -533,6 +646,10 @@ check("built page contains the guardrails and no network", function () {
   assert.strictEqual(html.indexOf("http://"), -1);
   assert.strictEqual(html.indexOf("https://"), -1);
   assert.ok(html.indexOf("This page runs entirely in your browser.") !== -1);
+  assert.ok(html.indexOf("Draft wording, pending author approval; a later change request may revise text only (no logic changes).") !== -1);
+  assert.ok(html.indexOf('autocomplete="name"') !== -1);
+  assert.ok(html.indexOf("Already answered in Part A") !== -1);
+  assert.ok(html.indexOf("band-warn") !== -1);
 });
 
 if (failed) {
