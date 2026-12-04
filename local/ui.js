@@ -188,7 +188,8 @@
   }
 
   function header(current) {
-    var html = '<header class="top"><div class="brand"><p class="mark">The Trustee Leader</p><p class="mark-sub">Self-assessment</p></div><nav aria-label="Pages">';
+    var mark = '<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#16171b"/><rect x="9" y="20" width="6" height="10" rx="1.5" fill="#E8BE72"/><rect x="17" y="14" width="6" height="16" rx="1.5" fill="#E8BE72"/><rect x="25" y="7" width="6" height="23" rx="1.5" fill="#F3D189"/></svg>';
+    var html = '<header class="top"><div class="brand">' + mark + '<div><p class="mark-sub">Design for Lean</p><p class="mark">The Trustee Leader</p></div></div><nav aria-label="Pages">';
     function link(path, label) {
       html += '<a href="#' + path + '"' + (current === path ? ' aria-current="page"' : "") + ">" + label + "</a>";
     }
