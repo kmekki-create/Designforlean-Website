@@ -1,0 +1,2522 @@
+{
+ "contentVersion": "2.0",
+ "scale": [
+  {
+   "value": 1,
+   "label": "Never"
+  },
+  {
+   "value": 2,
+   "label": "Rarely"
+  },
+  {
+   "value": 3,
+   "label": "Sometimes"
+  },
+  {
+   "value": 4,
+   "label": "Often"
+  },
+  {
+   "value": 5,
+   "label": "Always"
+  }
+ ],
+ "dont_know": {
+  "id": "DK",
+  "label": "Don't know"
+ },
+ "part_a": {
+  "display_order_A": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9",
+   "A10",
+   "A11",
+   "A12",
+   "A13",
+   "A14",
+   "A15",
+   "A16",
+   "A17",
+   "A18",
+   "A19",
+   "A20",
+   "A21",
+   "A22",
+   "A23"
+  ],
+  "display_order_W": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W7",
+   "W8"
+  ],
+  "items": [
+   {
+    "id": "A1",
+    "level": 3,
+    "reverse": false,
+    "self": "My team and I deliver what we commit to, on time and to the agreed standard.",
+    "rater": "This leader and the team deliver what they commit to, on time and to the agreed standard.",
+    "basis": "Al-Qawiyy",
+    "table52": null,
+    "legacy_id": "3.1",
+    "source": "appendix_c_redesign_draft.md Section A item 1 (current appendix_c.txt 3.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A2",
+    "level": 5,
+    "reverse": false,
+    "self": "My conduct in private matches what I say in public.",
+    "rater": "This leader's conduct when unobserved matches what they say in public.",
+    "basis": "Al-Hamid, Al-Jalil",
+    "table52": null,
+    "legacy_id": "5.3",
+    "source": "appendix_c_redesign_draft.md Section A item 2 (current appendix_c.txt 5.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A3",
+    "level": 2,
+    "reverse": false,
+    "self": "In one-to-one conversations, I listen fully before I give my own view.",
+    "rater": "In one-to-one conversations, this leader listens fully before giving their own view.",
+    "basis": "As-Sami'",
+    "table52": null,
+    "legacy_id": "2.2",
+    "source": "appendix_c_redesign_draft.md Section A item 3 (current appendix_c.txt 2.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A4",
+    "level": 4,
+    "reverse": false,
+    "self": "I spend regular time coaching each person on their growth, not only on their tasks.",
+    "rater": "This leader spends regular time coaching me on my growth, not only on my tasks.",
+    "basis": "Al-Hadi, Al-Ba'ith",
+    "table52": null,
+    "legacy_id": "4.1",
+    "source": "appendix_c_redesign_draft.md Section A item 4 (current appendix_c.txt 4.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A5",
+    "level": 1,
+    "reverse": false,
+    "self": "When I make a commitment to my team, I keep it, or I tell them early that I cannot.",
+    "rater": "When this leader makes a commitment to the team, they keep it, or tell us early that they cannot.",
+    "basis": "Al-Mu'min",
+    "table52": null,
+    "legacy_id": "1.1",
+    "source": "appendix_c_redesign_draft.md Section A item 5 (current appendix_c.txt 1.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A6",
+    "level": 3,
+    "reverse": false,
+    "self": "I apply the same standards to everyone, including the people I like most.",
+    "rater": "This leader applies the same standards to everyone, including their favorites.",
+    "basis": "Al-'Adl",
+    "table52": null,
+    "legacy_id": "3.2",
+    "source": "appendix_c_redesign_draft.md Section A item 6 (current appendix_c.txt 3.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A7",
+    "level": 5,
+    "reverse": false,
+    "self": "I have a handover plan that someone else could follow if I left tomorrow.",
+    "rater": "If this leader left tomorrow, someone is ready, or being prepared, to carry on the work.",
+    "basis": "Al-Warith",
+    "table52": null,
+    "legacy_id": "5.1",
+    "source": "appendix_c_redesign_draft.md Section A item 7 (current appendix_c.txt 5.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A8",
+    "level": 2,
+    "reverse": false,
+    "self": "People on my team bring me bad news early, without fear of how I will react.",
+    "rater": "I can bring this leader bad news early without fear of how they will react.",
+    "basis": "As-Salam",
+    "table52": null,
+    "legacy_id": "2.1",
+    "source": "appendix_c_redesign_draft.md Section A item 8 (current appendix_c.txt 2.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A9",
+    "level": 4,
+    "reverse": false,
+    "self": "I recognize people's contributions specifically, and in front of others.",
+    "rater": "This leader recognizes people's contributions specifically, and in front of others.",
+    "basis": "Ash-Shakur",
+    "table52": null,
+    "legacy_id": "4.5",
+    "source": "appendix_c_redesign_draft.md Section A item 9 (current appendix_c.txt 4.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A10",
+    "level": 1,
+    "reverse": false,
+    "self": "I tell my team plainly what I know and what I do not yet know.",
+    "rater": "This leader tells us plainly what they know and what they do not yet know.",
+    "basis": "Al-Haqq",
+    "table52": null,
+    "legacy_id": "1.2",
+    "source": "appendix_c_redesign_draft.md Section A item 10 (current appendix_c.txt 1.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A11",
+    "level": 3,
+    "reverse": false,
+    "self": "I set clear priorities and tell the team what will wait.",
+    "rater": "This leader sets clear priorities and tells the team what will wait.",
+    "basis": "Al-Muqaddim & Al-Mu'akhkhir",
+    "table52": null,
+    "legacy_id": "3.7",
+    "source": "appendix_c_redesign_draft.md Section A item 11 (current appendix_c.txt 3.7); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A11",
+     "N60"
+    ],
+    "also_fills": "N60"
+   },
+   {
+    "id": "A12",
+    "level": 5,
+    "reverse": false,
+    "self": "I honor the dignity of people with less power than me, including when I disagree with them.",
+    "rater": "This leader honors the dignity of people with less power, including when they disagree.",
+    "basis": "Dhul-Jalal wal-Ikram",
+    "table52": null,
+    "legacy_id": "5.4",
+    "source": "appendix_c_redesign_draft.md Section A item 12 (current appendix_c.txt 5.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A13",
+    "level": 2,
+    "reverse": false,
+    "self": "When someone on my team is struggling, I notice, and I adjust what I ask of them.",
+    "rater": "When someone on the team is struggling, this leader notices and adjusts what they ask of them.",
+    "basis": "Ar-Rahman, Ar-Rahim, Al-Latif",
+    "table52": null,
+    "legacy_id": "2.3",
+    "source": "appendix_c_redesign_draft.md Section A item 13 (current appendix_c.txt 2.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A14",
+    "level": 4,
+    "reverse": false,
+    "self": "I hand real decisions to team members and let them own the outcome.",
+    "rater": "This leader hands real decisions to team members and lets them own the outcome.",
+    "basis": "Al-Mughni",
+    "table52": null,
+    "legacy_id": "4.2",
+    "source": "appendix_c_redesign_draft.md Section A item 14 (current appendix_c.txt 4.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A15",
+    "level": 1,
+    "reverse": false,
+    "self": "I can say clearly what my role makes me responsible for, not only what it entitles me to.",
+    "rater": "This leader talks about the duties of their role, not only its rights or privileges.",
+    "basis": "Trust as test (6:165)",
+    "table52": null,
+    "legacy_id": "1.4",
+    "source": "appendix_c_redesign_draft.md Section A item 15 (current appendix_c.txt 1.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A16",
+    "level": 3,
+    "reverse": false,
+    "self": "When someone has been treated unfairly, I act to put it right.",
+    "rater": "When someone has been treated unfairly, this leader acts to put it right.",
+    "basis": "Al-Muqsit",
+    "table52": null,
+    "legacy_id": "3.3",
+    "source": "appendix_c_redesign_draft.md Section A item 16 (current appendix_c.txt 3.3); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A16",
+     "N8"
+    ],
+    "also_fills": "N8"
+   },
+   {
+    "id": "A17",
+    "level": 5,
+    "reverse": false,
+    "self": "I invest time in work whose benefit will outlast my time in the role: people, systems and standards.",
+    "rater": "This leader invests in work whose benefit will outlast their time in the role.",
+    "basis": "Al-Baqi",
+    "table52": null,
+    "legacy_id": "5.2",
+    "source": "appendix_c_redesign_draft.md Section A item 17 (current appendix_c.txt 5.2); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A17",
+     "N69"
+    ],
+    "also_fills": "N69"
+   },
+   {
+    "id": "A18",
+    "level": 2,
+    "reverse": false,
+    "self": "I want for each person on my team what I would want for myself, and I act on it (for example, in pay, opportunities and recognition).",
+    "rater": "This leader wants for each of us what they would want for themselves, and acts on it.",
+    "basis": "Al-Wadud",
+    "table52": null,
+    "legacy_id": "2.4",
+    "source": "appendix_c_redesign_draft.md Section A item 18 (current appendix_c.txt 2.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A19",
+    "level": 4,
+    "reverse": false,
+    "self": "I pay attention to the growth of the least experienced or least visible people on my team, not only my stars.",
+    "rater": "This leader pays attention to the growth of the least experienced or least visible people, not only the stars.",
+    "basis": "Al-Muhyi & Al-Mumit",
+    "table52": null,
+    "legacy_id": "4.3",
+    "source": "appendix_c_redesign_draft.md Section A item 19 (current appendix_c.txt 4.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A20",
+    "level": 1,
+    "reverse": false,
+    "self": "I regularly review my own decisions and ask what I will be answerable for.",
+    "rater": "This leader openly reviews their own decisions and owns their mistakes.",
+    "basis": "Al-Hasib",
+    "table52": null,
+    "legacy_id": "1.3",
+    "source": "appendix_c_redesign_draft.md Section A item 20 (current appendix_c.txt 1.3); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A20",
+     "N22"
+    ],
+    "also_fills": "N22"
+   },
+   {
+    "id": "A21",
+    "level": 3,
+    "reverse": false,
+    "self": "Our measures and reports show the real picture, including results that reflect badly on me.",
+    "rater": "Our measures and reports show the real picture, including results that reflect badly on this leader.",
+    "basis": "Al-Muhsi",
+    "table52": null,
+    "legacy_id": "3.4",
+    "source": "appendix_c_redesign_draft.md Section A item 21 (current appendix_c.txt 3.4); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A21",
+     "N23"
+    ],
+    "also_fills": "N23"
+   },
+   {
+    "id": "A22",
+    "level": 5,
+    "reverse": false,
+    "self": "I aim high, with humility before people and before Allah, and I speak openly about my limits and about what others contributed.",
+    "rater": "This leader aims high, with humility before people and before Allah, and speaks openly about their limits and about what others contributed.",
+    "basis": "Al-'Aliyy & Al-Muta'ali",
+    "table52": null,
+    "legacy_id": "5.5",
+    "source": "appendix_c_redesign_draft.md Section A item 22 (current appendix_c.txt 5.5); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A22",
+     "N73"
+    ],
+    "also_fills": "N73"
+   },
+   {
+    "id": "A23",
+    "level": 4,
+    "reverse": false,
+    "self": "When someone fails, I give them another chance, with support, to try again.",
+    "rater": "When someone fails, this leader gives them another chance, with support.",
+    "basis": "At-Tawwab",
+    "table52": null,
+    "legacy_id": "4.4",
+    "source": "appendix_c_redesign_draft.md Section A item 23 (current appendix_c.txt 4.4); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "maps_to": [
+     "A23",
+     "N38"
+    ],
+    "also_fills": "N38"
+   },
+   {
+    "id": "W1",
+    "level": 1,
+    "reverse": true,
+    "self": "I treat the team, budget or resources as mine, and decide about them without explaining myself to anyone.",
+    "rater": "This leader treats the team, budget or resources as their own, and decides about them without explaining.",
+    "basis": "Warning: owning, not holding (al-Malik, Table 5.2)",
+    "table52": [
+     5
+    ],
+    "legacy_id": "1.5",
+    "source": "appendix_c_redesign_draft.md Section B item W1 (current appendix_c.txt 1.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W2",
+    "level": 2,
+    "reverse": true,
+    "self": "When I am frustrated, my words or tone leave someone feeling belittled.",
+    "rater": "When this leader is frustrated, their words or tone leave someone feeling belittled.",
+    "basis": "As-Salam (safe from one's tongue)",
+    "table52": [],
+    "legacy_id": "2.6",
+    "source": "appendix_c_redesign_draft.md Section B item W2 (current appendix_c.txt 2.6); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "remedy": "When you are frustrated, wait until you can answer the issue rather than the person.",
+    "remedy_source": "ch6 #67 In practice; ch5 Table 5.1 #3; ch7 section 7",
+    "remedy_wording_status": "draft"
+   },
+   {
+    "id": "W3",
+    "level": 3,
+    "reverse": true,
+    "self": "When the team succeeds, I let people believe the result was mainly mine.",
+    "rater": "When the team succeeds, this leader lets people believe the result was mainly theirs.",
+    "basis": "Warning: sole authorship (al-Khaliq, al-Bari', Table 5.2)",
+    "table52": [
+     6
+    ],
+    "legacy_id": "3.5",
+    "source": "appendix_c_redesign_draft.md Section B item W3 (current appendix_c.txt 3.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W4",
+    "level": 4,
+    "reverse": true,
+    "self": "Important work stalls when I am away, because only I can decide it or know how it is done.",
+    "rater": "Important work stalls when this leader is away, because only they can decide it or know how it is done.",
+    "basis": "Warning: indispensability (al-Qayyum, Table 5.2)",
+    "table52": [
+     8
+    ],
+    "legacy_id": "4.6",
+    "source": "appendix_c_redesign_draft.md Section B item W4 (current appendix_c.txt 4.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W5",
+    "level": 5,
+    "reverse": true,
+    "self": "I find it hard to imagine this organization doing well without me.",
+    "rater": "This leader seems to believe the organization could not do well without them.",
+    "basis": "Warning: the pinnacle temptation (al-Mutakabbir, al-Qayyum, al-Wahid)",
+    "table52": [
+     2,
+     8,
+     9
+    ],
+    "legacy_id": "5.6",
+    "source": "appendix_c_redesign_draft.md Section B item W5 (current appendix_c.txt 5.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W6",
+    "level": 1,
+    "reverse": true,
+    "self": "I use my title to end a discussion (\"because I said so\") instead of giving reasons.",
+    "rater": "This leader uses their title to end a discussion instead of giving reasons.",
+    "basis": "Warning: leaning on position",
+    "table52": [],
+    "legacy_id": "1.6",
+    "source": "appendix_c_redesign_draft.md Section B item W6 (current appendix_c.txt 1.6); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "remedy": "Give your reasons instead of citing your title, and ask yourself: \"What will I be asked about?\"",
+    "remedy_source": "ch2 Level 1 ('The first question at this level is not \"What may I do?\" but \"What will I be asked about?\"')",
+    "remedy_wording_status": "draft"
+   },
+   {
+    "id": "W7",
+    "level": 2,
+    "reverse": true,
+    "self": "I put off a necessary hard decision or difficult conversation in order to stay liked.",
+    "rater": "This leader puts off necessary hard decisions or difficult conversations in order to stay liked.",
+    "basis": "Warning: care confused with comfort (3:159)",
+    "table52": [],
+    "legacy_id": "2.5",
+    "source": "appendix_c_redesign_draft.md Section B item W7 (current appendix_c.txt 2.5); wording identical to appendix_c.txt apart from the removed (R) tag",
+    "remedy": "Hold the hard conversation you have been avoiding, in private, specifically and kindly.",
+    "remedy_source": "ch6 #30 In practice; ch2 Level 2 Warning",
+    "remedy_wording_status": "draft"
+   },
+   {
+    "id": "W8",
+    "level": 3,
+    "reverse": true,
+    "self": "When we fall behind, I push for the number in ways I would not want explained in full.",
+    "rater": "When we fall behind, this leader pushes for the number in ways they would not want explained in full.",
+    "basis": "Warning: results at any cost; domination (al-Qahhar, Table 5.2)",
+    "table52": [
+     4
+    ],
+    "legacy_id": "3.6",
+    "source": "appendix_c_redesign_draft.md Section B item W8 (current appendix_c.txt 3.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   }
+  ],
+  "levels": [
+   {
+    "level": 1,
+    "name": "Entrusted",
+    "arabic_gloss": "amanah",
+    "table22_label": "1. Entrusted (amanah)",
+    "why_people_follow": "They must; the role is held as a trust and a test",
+    "names_text": "Al-Mu'min, Al-Haqq, Al-Hasib",
+    "failure_mode": "Owning the role; seeking authority for its own sake",
+    "item_ids": [
+     "A5",
+     "A10",
+     "A20",
+     "A15",
+     "W1",
+     "W6"
+    ],
+    "reflection": [
+     "Did I seek this role, or was I given it? What does my answer suggest about where my help will come from?",
+     "If I were asked today how I am keeping this trust, what would I say, and what would I leave out?"
+    ],
+    "names": [
+     {
+      "label": "Al-Mu'min",
+      "attr": 4,
+      "item_ids": [
+       "A5"
+      ]
+     },
+     {
+      "label": "Al-Haqq",
+      "attr": 1,
+      "item_ids": [
+       "A10"
+      ]
+     },
+     {
+      "label": "Al-Hasib",
+      "attr": 22,
+      "item_ids": [
+       "A20"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 2,
+    "name": "Trusted",
+    "arabic_gloss": null,
+    "table22_label": "2. Trusted",
+    "why_people_follow": "They feel safe and cared for",
+    "names_text": "As-Salam, Ar-Rahman, Ar-Rahim, As-Sami', Al-Wadud, Al-Latif",
+    "failure_mode": "Care confused with comfort; avoiding hard decisions",
+    "item_ids": [
+     "A8",
+     "A3",
+     "A13",
+     "A18",
+     "W7",
+     "W2"
+    ],
+    "reflection": [
+     "Who on my team would feel safe bringing me bad news? Who would not, and why?",
+     "When did I last choose someone's real good over their comfort, or my own?"
+    ],
+    "names": [
+     {
+      "label": "As-Salam",
+      "attr": 3,
+      "item_ids": [
+       "A8"
+      ]
+     },
+     {
+      "label": "Ar-Rahman",
+      "attr": 10,
+      "item_ids": [
+       "A13"
+      ]
+     },
+     {
+      "label": "Ar-Rahim",
+      "attr": 11,
+      "item_ids": [
+       "A13"
+      ]
+     },
+     {
+      "label": "As-Sami'",
+      "attr": 31,
+      "item_ids": [
+       "A3"
+      ]
+     },
+     {
+      "label": "Al-Wadud",
+      "attr": 29,
+      "item_ids": [
+       "A18"
+      ]
+     },
+     {
+      "label": "Al-Latif",
+      "attr": 30,
+      "item_ids": [
+       "A13"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 3,
+    "name": "Strong and Just",
+    "arabic_gloss": null,
+    "table22_label": "3. Strong and Just",
+    "why_people_follow": "Results reached fairly and competently",
+    "names_text": "Al-'Adl, Al-Muqsit, Al-Qawiyy, Al-Muhsi, Al-Muqaddim & Al-Mu'akhkhir",
+    "failure_mode": "Results at any cost; domination; claiming sole credit",
+    "item_ids": [
+     "A1",
+     "A6",
+     "A16",
+     "A21",
+     "A11",
+     "W3",
+     "W8"
+    ],
+    "reflection": [
+     "Which of my team's recent results would I be uncomfortable explaining in full, including how they were reached?",
+     "Do my numbers measure honestly, or do they measure what makes me look good?",
+     "Is each person in the role that fits them, or in the role that suits me?"
+    ],
+    "names": [
+     {
+      "label": "Al-'Adl",
+      "attr": 7,
+      "item_ids": [
+       "A6"
+      ]
+     },
+     {
+      "label": "Al-Muqsit",
+      "attr": 8,
+      "item_ids": [
+       "A16"
+      ]
+     },
+     {
+      "label": "Al-Qawiyy",
+      "attr": 57,
+      "item_ids": [
+       "A1"
+      ]
+     },
+     {
+      "label": "Al-Muhsi",
+      "attr": 23,
+      "item_ids": [
+       "A21"
+      ]
+     },
+     {
+      "label": "Al-Muqaddim & Al-Mu'akhkhir",
+      "attr": 60,
+      "item_ids": [
+       "A11"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 4,
+    "name": "Shepherd",
+    "arabic_gloss": null,
+    "table22_label": "4. Shepherd",
+    "why_people_follow": "The leader has helped them grow",
+    "names_text": "Al-Hadi, Al-Mughni, Al-Ba'ith, Al-Muhyi & Al-Mumit, At-Tawwab, Ash-Shakur, Al-Kabir",
+    "failure_mode": "Building dependence; becoming indispensable",
+    "item_ids": [
+     "A4",
+     "A14",
+     "A19",
+     "A23",
+     "A9",
+     "W4"
+    ],
+    "reflection": [
+     "Name two people who could do my job within three years. If I cannot name them, what does that tell me?",
+     "Whom have I given a second chance this year? Whom have I quietly written off?"
+    ],
+    "names": [
+     {
+      "label": "Al-Hadi",
+      "attr": 18,
+      "item_ids": [
+       "A4"
+      ]
+     },
+     {
+      "label": "Al-Mughni",
+      "attr": 17,
+      "item_ids": [
+       "A14"
+      ]
+     },
+     {
+      "label": "Al-Ba'ith",
+      "attr": 55,
+      "item_ids": [
+       "A4"
+      ]
+     },
+     {
+      "label": "Al-Muhyi & Al-Mumit",
+      "attr": 56,
+      "item_ids": [
+       "A19"
+      ]
+     },
+     {
+      "label": "At-Tawwab",
+      "attr": 38,
+      "item_ids": [
+       "A23"
+      ]
+     },
+     {
+      "label": "Ash-Shakur",
+      "attr": 34,
+      "item_ids": [
+       "A9"
+      ]
+     },
+     {
+      "label": "Al-Kabir",
+      "attr": 72,
+      "item_ids": []
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 5,
+    "name": "Returning the Trust",
+    "arabic_gloss": "khalifah",
+    "table22_label": "5. Returning the Trust (khalifah)",
+    "why_people_follow": "The leader keeps the trust and prepares to hand it on and back",
+    "names_text": "Al-Warith, Al-Baqi, Al-Hamid, Al-Jalil, Dhul-Jalal wal-Ikram, Al-'Aliyy & Al-Muta'ali (humility before the Most High)",
+    "failure_mode": "The pinnacle temptation: greatness as one's own; indispensability; the only voice",
+    "item_ids": [
+     "A7",
+     "A17",
+     "A2",
+     "A12",
+     "A22",
+     "W5"
+    ],
+    "reflection": [
+     "If I left tomorrow, would this organization be stronger or weaker for my having been here?",
+     "What am I building that will still benefit people after my name is forgotten?",
+     "Where have I begun to enjoy being needed more than I enjoy seeing others grow?"
+    ],
+    "names": [
+     {
+      "label": "Al-Warith",
+      "attr": 27,
+      "item_ids": [
+       "A7"
+      ]
+     },
+     {
+      "label": "Al-Baqi",
+      "attr": 69,
+      "item_ids": [
+       "A17"
+      ]
+     },
+     {
+      "label": "Al-Hamid",
+      "attr": 6,
+      "item_ids": [
+       "A2"
+      ]
+     },
+     {
+      "label": "Al-Jalil",
+      "attr": 74,
+      "item_ids": [
+       "A2"
+      ]
+     },
+     {
+      "label": "Dhul-Jalal wal-Ikram",
+      "attr": 42,
+      "item_ids": [
+       "A12"
+      ]
+     },
+     {
+      "label": "Al-'Aliyy & Al-Muta'ali",
+      "attr": 73,
+      "item_ids": [
+       "A22"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   }
+  ]
+ },
+ "part_b": {
+  "essentials": [
+   {
+    "id": "E1",
+    "label": "Truthfulness",
+    "names": "Al-Haqq",
+    "test_question": "Do people believe what I say, including bad news?",
+    "red_flag": "Spin; \"managing\" the truth",
+    "rater_question": "This leader tells us the truth plainly, including bad news.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 1",
+    "self_question": "I tell people the truth plainly, including bad news.",
+    "rateable_source": "Table 7.1 row 1 (Truthfulness; red flag: spin; \"managing\" the truth); ch7 section 1",
+    "wording_status": "draft",
+    "draft_note": "A10 (overlap)"
+   },
+   {
+    "id": "E2",
+    "label": "Trustworthiness",
+    "names": "Al-Mu'min",
+    "test_question": "Do people feel safe with me and with what they entrust to me?",
+    "red_flag": "Broken promises; leaked confidences",
+    "rater_question": "This leader protects what people entrust to them, including confidences.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 2",
+    "self_question": "I protect what people entrust to me, including their confidences.",
+    "rateable_source": "Table 7.1 row 2 (Trustworthiness; red flags: broken promises; leaked confidences)",
+    "wording_status": "draft",
+    "draft_note": "A5 covers promises, so this draft takes the confidences half"
+   },
+   {
+    "id": "E3",
+    "label": "Justice",
+    "names": "Al-'Adl, Al-Muqsit",
+    "test_question": "Would I make the same decision if the person were a stranger, or my own child?",
+    "red_flag": "Favoritism; double standards",
+    "rater_question": "This leader makes the same decision whether the person is a stranger or someone close to them.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 3",
+    "rater_question_note": "From claude_tool_review.md 3c (sample under D9); author to confirm.",
+    "self_question": "I make the same decision whether the person is a stranger or someone close to me.",
+    "replaced_rater_question": "Would this leader make the same decision for a stranger as for their own child?",
+    "replaced_rater_question_note": "Earlier tool-review sample, which cannot be rated Never to Always. Replaced by self_question / rater_question below; confirm or restore.",
+    "rateable_source": "Table 7.1 row 3 (Justice; red flags: favoritism; double standards)",
+    "wording_status": "draft",
+    "draft_note": "replaces the review's question form for E3, which cannot be rated Never to Always"
+   },
+   {
+    "id": "E4",
+    "label": "Mercy",
+    "names": "Ar-Rahman, Ar-Rahim",
+    "test_question": "Do people feel cared for as people?",
+    "red_flag": "Harshness; humiliation",
+    "rater_question": "This leader cares for people as people, not only as workers.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 4",
+    "self_question": "I care for people as people, not only as workers.",
+    "rateable_source": "Table 7.1 row 4 (Mercy; red flags: harshness; humiliation)",
+    "wording_status": "draft"
+   },
+   {
+    "id": "E5",
+    "label": "Competence",
+    "names": "Al-Qawiyy",
+    "test_question": "Can I actually do what the role requires, or will I learn it fast enough?",
+    "red_flag": "Unearned confidence; blaming others",
+    "rater_question": "This leader has the skills to do what the role requires.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 5",
+    "self_question": "I have the skills to do what my role requires.",
+    "rateable_source": "Table 7.1 row 5 (Competence; red flags: unearned confidence; blaming others)",
+    "wording_status": "draft",
+    "draft_note": "the book's \"or will I learn it fast enough\" half is rated by N44 and N57; please confirm"
+   },
+   {
+    "id": "E6",
+    "label": "Listening",
+    "names": "As-Sami'",
+    "test_question": "Who told me something I did not want to hear this month?",
+    "red_flag": "Surrounded by agreement",
+    "rater_question": "This leader listens when people tell them things they do not want to hear.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 6",
+    "self_question": "I listen when people tell me things I do not want to hear.",
+    "rateable_source": "Table 7.1 row 6 (Listening; red flag: surrounded by agreement)",
+    "wording_status": "draft",
+    "draft_note": "A8 and A3 (overlap)"
+   },
+   {
+    "id": "E7",
+    "label": "Self-control and humility",
+    "names": "Al-Halim; warning of Al-Mutakabbir",
+    "test_question": "How do I behave when I am angry, or when I am praised?",
+    "red_flag": "Outbursts; contempt; self-glorification",
+    "rater_question": "This leader stays in control of their words and actions when angry.",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 7",
+    "self_question": "I stay in control of my words and actions when I am angry.",
+    "rateable_source": "Table 7.1 row 7 (Self-control and humility; red flags: outbursts; contempt; self-glorification); ch7 section 7",
+    "wording_status": "draft",
+    "draft_note": "two-part essential: this draft rates the anger half. Option: add E7b \"When I am praised, I stay humble and give credit to others.\" (rater: \"When praised, this leader stays humble and gives credit to others.\"); humility is also in A22 and Table 5.2 #2",
+    "optional_E7b_self": "When I am praised, I stay humble and give credit to others.",
+    "optional_E7b_rater": "When praised, this leader stays humble and gives credit to others.",
+    "optional_E7b_note": "Draft option only. E7 currently rates the anger half of the two-part test question. Do not show E7b unless the author asks for it."
+   }
+  ],
+  "clusters": [
+   {
+    "id": 1,
+    "name": "Character",
+    "description": "Truthfulness, purity of intention, integrity and trustworthiness.",
+    "source": "ch5 Character-First Trustee Framework, cluster 1"
+   },
+   {
+    "id": 2,
+    "name": "Servant and ethical leadership",
+    "description": "Justice, equity, mercy and generosity directed toward others.",
+    "source": "ch5 Character-First Trustee Framework, cluster 2"
+   },
+   {
+    "id": 3,
+    "name": "Stewardship and accountability",
+    "description": "Guarding resources, measuring honestly, reckoning with oneself and preparing successors.",
+    "source": "ch5 Character-First Trustee Framework, cluster 3"
+   },
+   {
+    "id": 4,
+    "name": "Relational",
+    "description": "Love, gentleness, listening, appreciation, forgiveness and loyalty.",
+    "source": "ch5 Character-First Trustee Framework, cluster 4"
+   },
+   {
+    "id": 5,
+    "name": "Vision and wisdom",
+    "description": "Knowledge, wisdom, foresight, awareness and creative problem-solving.",
+    "source": "ch5 Character-First Trustee Framework, cluster 5"
+   },
+   {
+    "id": 6,
+    "name": "Execution and competence",
+    "description": "Strength, capability, prioritization, timing and the discipline of getting things done.",
+    "source": "ch5 Character-First Trustee Framework, cluster 6"
+   },
+   {
+    "id": 7,
+    "name": "Self-mastery and resilience",
+    "description": "Patience, forbearance and steadiness under pressure.",
+    "source": "ch5 Character-First Trustee Framework, cluster 7"
+   }
+  ],
+  "attributes": [
+   {
+    "n": 1,
+    "arabic": "الحق",
+    "name": "Al-Haqq",
+    "label": "Truthfulness; standing for what is real, even at a cost",
+    "cluster": 1,
+    "plain": "Tells the truth even when it costs them.",
+    "todo_author": false,
+    "id": "N1",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 1",
+    "plain_self": "I tell the truth even when it costs me.",
+    "plain_rater": "This leader tells the truth even when it costs them.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 2,
+    "arabic": "القدوس",
+    "name": "Al-Quddus",
+    "label": "Purity of intention; freedom from corruption",
+    "cluster": 1,
+    "plain": "Acts for the right reasons rather than personal gain.",
+    "todo_author": false,
+    "id": "N2",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 2",
+    "plain_self": "I act for the right reasons rather than for personal gain.",
+    "plain_rater": "This leader acts for the right reasons rather than for personal gain.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 3,
+    "arabic": "السلام",
+    "name": "As-Salam",
+    "label": "Integrity of heart; people are safe from one's tongue and hand",
+    "cluster": 1,
+    "plain": "People are safe from their words and their actions.",
+    "todo_author": false,
+    "id": "N3",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 3",
+    "plain_self": "People are safe from my words and my actions.",
+    "plain_rater": "People are safe from this leader's words and actions.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 4,
+    "arabic": "المؤمن",
+    "name": "Al-Mu'min",
+    "label": "Trustworthiness; giving people security",
+    "cluster": 1,
+    "plain": null,
+    "todo_author": false,
+    "id": "N4",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 4",
+    "plain_self": "People feel secure with me; they know I will not betray their trust.",
+    "plain_rater": "People feel secure with this leader; they know they will not be betrayed.",
+    "plain_source": "Table 5.1 #4 (\"giving people security\"); ch6 #4 (Tubman: \"people were safe with her\"); ch7 E2 red flag (leaked confidences)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 5,
+    "arabic": "الشهيد",
+    "name": "Ash-Shahid",
+    "label": "Truthful witness and transparency, even against oneself",
+    "cluster": 1,
+    "plain": "Is open about facts, including facts that count against them.",
+    "todo_author": false,
+    "id": "N5",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 5",
+    "plain_self": "I am open about facts, including facts that count against me.",
+    "plain_rater": "This leader is open about facts, including facts that count against them.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 6,
+    "arabic": "الحميد",
+    "name": "Al-Hamid",
+    "label": "Praiseworthy conduct in belief, character, deed and word",
+    "cluster": 1,
+    "plain": "Conduct in word and deed deserves respect.",
+    "todo_author": false,
+    "id": "N6",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 6",
+    "plain_self": "My conduct in word and deed deserves respect.",
+    "plain_rater": "This leader's conduct in word and deed deserves respect.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 7,
+    "arabic": "العدل",
+    "name": "Al-'Adl",
+    "label": "Justice, beginning with oneself; each thing in its proper place",
+    "cluster": 2,
+    "plain": "Applies the same rules to themselves as to others.",
+    "todo_author": false,
+    "id": "N7",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 7",
+    "plain_self": "I apply the same rules to myself as to others.",
+    "plain_rater": "This leader applies the same rules to themselves as to others.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 8,
+    "arabic": "المقسط",
+    "name": "Al-Muqsit",
+    "label": "Equity; securing redress for the wronged",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N8",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 8",
+    "merged_with": "A16",
+    "maps_to": [
+     "A16",
+     "N8"
+    ],
+    "asked_as": "A16",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "When someone reports being wronged, I own the follow-up until it is put right.",
+    "unused_draft_rater": "When someone reports being wronged, this leader owns the follow-up until it is put right.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A16 is used instead.",
+    "plain_self": "When someone has been treated unfairly, I act to put it right.",
+    "plain_rater": "When someone has been treated unfairly, this leader acts to put it right."
+   },
+   {
+    "n": 9,
+    "arabic": "الحكم",
+    "name": "Al-Hakam",
+    "label": "Fair arbitration; sound policy for the common good",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N9",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 9",
+    "plain_self": "I settle disputes by a fair process that applies the same way to every side.",
+    "plain_rater": "This leader settles disputes by a fair process that applies the same way to every side.",
+    "plain_source": "Table 5.1 #9; ch6 #9 In practice (agree the process before a dispute; apply it to every party in the same way)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 10,
+    "arabic": "الرحمن",
+    "name": "Ar-Rahman",
+    "label": "Mercy toward all in one's care (all-embracing mercy is Allah's alone)",
+    "cluster": 2,
+    "plain": null,
+    "plain_note": "Review: label acceptable as is; show label only.",
+    "todo_author": false,
+    "id": "N10",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 10",
+    "plain_self": "In a crisis, I first ask how to protect those least able to protect themselves.",
+    "plain_rater": "In a crisis, this leader first asks how to protect those least able to protect themselves.",
+    "wording_status": "draft",
+    "voice_note": "Previously label-only on purpose (review: keep). Optional draft from ch6 #10 In practice."
+   },
+   {
+    "n": 11,
+    "arabic": "الرحيم",
+    "name": "Ar-Rahim",
+    "label": "Meeting the needs of those in want",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N11",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 11",
+    "plain_self": "I make it easy for people in need to ask me for help.",
+    "plain_rater": "This leader makes it easy for people in need to ask for help.",
+    "plain_source": "Table 5.1 #11; ch6 #11 In practice (make it easy to ask for help without shame)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 12,
+    "arabic": "الرؤوف",
+    "name": "Ar-Ra'uf",
+    "label": "Tender compassion",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N12",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 12",
+    "plain_self": "When someone on my team is hurting, I respond with real compassion.",
+    "plain_rater": "When someone on the team is hurting, this leader responds with real compassion.",
+    "plain_source": "Table 5.1 #12 (\"tender compassion\"); ch6 #12 (Feuerstein: workers \"people he was responsible for\"); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 13,
+    "arabic": "البر",
+    "name": "Al-Barr",
+    "label": "Goodness and dutiful kindness",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N13",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 13",
+    "plain_self": "I still do the small acts of service I did before I held this role.",
+    "plain_rater": "This leader still does the small acts of service they did before holding this role.",
+    "plain_source": "Table 5.1 #13; ch6 #13 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 14,
+    "arabic": "الكريم",
+    "name": "Al-Karim",
+    "label": "Generosity; pardoning when able, keeping promises",
+    "cluster": 2,
+    "plain": "Gives generously, forgives when able and keeps promises.",
+    "todo_author": false,
+    "id": "N14",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 14",
+    "plain_self": "I give generously, forgive when able and keep promises.",
+    "plain_rater": "This leader gives generously, forgives when able and keeps promises.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 15,
+    "arabic": "الوهاب",
+    "name": "Al-Wahhab",
+    "label": "Giving without seeking a return",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N15",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 15",
+    "plain_self": "I give my time and help to people who cannot repay me.",
+    "plain_rater": "This leader gives time and help to people who cannot repay them.",
+    "plain_source": "Table 5.1 #15 (\"giving without seeking a return\"); ch6 #15 ('Umar's endowment; Chouinard: beneficiaries who \"could never repay\"); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 16,
+    "arabic": "الرزاق",
+    "name": "Ar-Razzaq",
+    "label": "Care for people's livelihood, trusting Allah as Provider",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N16",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 16",
+    "plain_self": "I treat decisions about pay, hours and job security as decisions about people's families.",
+    "plain_rater": "This leader treats decisions about pay, hours and job security as decisions about people's families.",
+    "plain_source": "Table 5.1 #16; ch6 #16 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 17,
+    "arabic": "المغني",
+    "name": "Al-Mughni",
+    "label": "Helping others become capable and self-reliant",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N17",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 17",
+    "plain_self": "I help people build the skills to work without my constant help.",
+    "plain_rater": "This leader helps people build the skills to work without constant help.",
+    "plain_source": "Table 5.1 #17 (\"helping others become capable and self-reliant\"); ch6 #17 (Maathai: capability, not dependence; Blanchard: delegating as competence grows); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 18,
+    "arabic": "الهادي",
+    "name": "Al-Hadi",
+    "label": "Guiding others toward what is right",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": false,
+    "id": "N18",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 18",
+    "plain_self": "When someone is about to choose wrongly, I guide them toward what is right.",
+    "plain_rater": "When someone is about to choose wrongly, this leader guides them toward what is right.",
+    "plain_source": "Table 5.1 #18 (\"guiding others toward what is right\"); ch6 #18 (Moses: skills of guidance; Taguchi taught by working on real problems); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 19,
+    "arabic": "الحفيظ",
+    "name": "Al-Hafiz",
+    "label": "Guarding the trust, and oneself from anger and desire",
+    "cluster": 3,
+    "plain": "Protects what is entrusted to them and controls anger.",
+    "todo_author": false,
+    "id": "N19",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 19",
+    "plain_self": "I protect what is entrusted to me and control my anger.",
+    "plain_rater": "This leader protects what is entrusted to them and controls their anger.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 20,
+    "arabic": "الرقيب",
+    "name": "Ar-Raqib",
+    "label": "Vigilant self-monitoring before Allah",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": false,
+    "id": "N20",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 20",
+    "plain_self": "I check my own conduct regularly, before others have to point out a problem.",
+    "plain_rater": "This leader corrects their own mistakes before others have to point them out.",
+    "plain_source": "Table 5.1 #20 (\"vigilant self-monitoring\"); ch6 #20 In practice (weekly private record of how you handled pressure; review it before anyone else points out a pattern)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 21,
+    "arabic": "المهيمن",
+    "name": "Al-Muhaymin",
+    "label": "Protective oversight, beginning with one's own heart",
+    "cluster": 3,
+    "plain": "Checks their own motives before checking others'.",
+    "todo_author": false,
+    "id": "N21",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 21",
+    "plain_self": "I check my own motives before I check others'.",
+    "plain_rater": "This leader checks their own motives before checking others'.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 22,
+    "arabic": "الحسيب",
+    "name": "Al-Hasib",
+    "label": "Self-reckoning and accountability",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": false,
+    "id": "N22",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 22",
+    "merged_with": "A20",
+    "maps_to": [
+     "A20",
+     "N22"
+    ],
+    "asked_as": "A20",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I review my own decisions on a regular schedule, as rigorously as my team's results.",
+    "unused_draft_rater": "This leader reviews their own decisions as rigorously as they review the team's results.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A20 is used instead.",
+    "plain_self": "I regularly review my own decisions and ask what I will be answerable for.",
+    "plain_rater": "This leader openly reviews their own decisions and owns their mistakes."
+   },
+   {
+    "n": 23,
+    "arabic": "المحصي",
+    "name": "Al-Muhsi",
+    "label": "Accurate measurement and honest records",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": false,
+    "id": "N23",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 23",
+    "merged_with": "A21",
+    "maps_to": [
+     "A21",
+     "N23"
+    ],
+    "asked_as": "A21",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "My records and measures are accurate, even when the numbers look bad for me.",
+    "unused_draft_rater": "This leader's records and measures are accurate, even when the numbers look bad for them.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A21 is used instead.",
+    "plain_self": "Our measures and reports show the real picture, including results that reflect badly on me.",
+    "plain_rater": "Our measures and reports show the real picture, including results that reflect badly on this leader."
+   },
+   {
+    "n": 24,
+    "arabic": "الوكيل",
+    "name": "Al-Wakil",
+    "label": "Dependable trusteeship, with reliance on Allah",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": false,
+    "id": "N24",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 24",
+    "plain_self": "I carry out the duties entrusted to me reliably, without needing to be chased.",
+    "plain_rater": "This leader carries out the duties entrusted to them reliably, without needing to be chased.",
+    "plain_source": "Table 5.1 #24 (\"dependable trusteeship\"); ch6 #24 (the Prophet returned every deposit before leaving Mecca); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 25,
+    "arabic": "المقيت",
+    "name": "Al-Muqit",
+    "label": "Providing what sustains people and work",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": false,
+    "id": "N25",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 25",
+    "plain_self": "Before I hold people to a target, I make sure they have what they need.",
+    "plain_rater": "Before holding people to a target, this leader makes sure they have the tools, information and time.",
+    "plain_source": "Table 5.1 #25; ch6 #25 In practice (tools, information and time)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 26,
+    "arabic": "الوالي",
+    "name": "Al-Wali",
+    "label": "Responsible administration of affairs",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": false,
+    "id": "N26",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 26",
+    "plain_self": "I give every commitment I make for the team an owner, a deadline and a check.",
+    "plain_rater": "This leader gives every commitment made for the team an owner, a deadline and a check.",
+    "plain_source": "Table 5.1 #26; ch6 #26 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 27,
+    "arabic": "الوارث",
+    "name": "Al-Warith",
+    "label": "Preparing successors; leaving a worthy legacy",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": false,
+    "id": "N27",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 27",
+    "plain_self": "I am preparing people who could do my job if I left.",
+    "plain_rater": "This leader is preparing people who could do their job if they left.",
+    "plain_source": "Table 5.1 #27; ch6 #27 In practice (name the people who could do your job; give them real responsibility now)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 28,
+    "arabic": "الجامع",
+    "name": "Al-Jami'",
+    "label": "Uniting people; joining outward conduct to inner truth",
+    "cluster": 3,
+    "plain": "Brings people together and acts consistently with what they say they believe.",
+    "todo_author": false,
+    "id": "N28",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 28",
+    "plain_self": "I bring people together and act consistently with what I say I believe.",
+    "plain_rater": "This leader brings people together and acts consistently with what they say they believe.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 29,
+    "arabic": "الودود",
+    "name": "Al-Wadud",
+    "label": "Love for people; wanting for them what one wants for oneself",
+    "cluster": 4,
+    "plain": "Wants for others what they want for themselves.",
+    "todo_author": false,
+    "id": "N29",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 29",
+    "plain_self": "I want for others what I want for myself.",
+    "plain_rater": "This leader wants for others what they want for themselves.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 30,
+    "arabic": "اللطيف",
+    "name": "Al-Latif",
+    "label": "Gentle kindness and subtle care",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N30",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 30",
+    "plain_self": "I give hard feedback privately and kindly, so the person keeps their dignity.",
+    "plain_rater": "This leader gives hard feedback privately and kindly, so the person keeps their dignity.",
+    "plain_source": "Table 5.1 #30; ch6 #30 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 31,
+    "arabic": "السميع",
+    "name": "As-Sami'",
+    "label": "Listening",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N31",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 31",
+    "plain_self": "Before I decide, I say back what I have heard from the team.",
+    "plain_rater": "Before deciding, this leader says back what they have heard from the team.",
+    "plain_source": "Table 5.1 #31 (\"listening\"); ch6 #31 In practice (speak last; summarize what you heard before you decide)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 32,
+    "arabic": "البصير",
+    "name": "Al-Basir",
+    "label": "Seeing people and situations truly",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N32",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 32",
+    "plain_self": "I base my view of people and situations on what I have actually seen.",
+    "plain_rater": "This leader bases their view of people and situations on what they have actually seen.",
+    "plain_source": "Table 5.1 #32 (\"seeing people and situations truly\"); ch6 #32 (Taizong: Wei Zheng as a \"mirror\"); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 33,
+    "arabic": "المجيب",
+    "name": "Al-Mujib",
+    "label": "Responsiveness to those who ask",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N33",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 33",
+    "plain_self": "When someone asks me for help or an answer, I respond promptly.",
+    "plain_rater": "When someone asks this leader for help or an answer, they respond promptly.",
+    "plain_source": "Table 5.1 #33 (\"responsiveness to those who ask\"); ch6 #33 (the Prophet and the woman who needed something); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 34,
+    "arabic": "الشكور",
+    "name": "Ash-Shakur",
+    "label": "Appreciation and recognition of others",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N34",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 34",
+    "plain_self": "I thank people sincerely for their specific contributions.",
+    "plain_rater": "This leader thanks people sincerely for their specific contributions.",
+    "plain_source": "Table 5.1 #34 (\"appreciation and recognition\"); ch6 #34 (the Prophet's recognition was specific, named the quality); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 35,
+    "arabic": "الغفار",
+    "name": "Al-Ghaffar",
+    "label": "Covering others' faults; forgiving again and again",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N35",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 35",
+    "plain_self": "I correct mistakes privately where I can, not in front of others.",
+    "plain_rater": "This leader corrects mistakes privately where possible, not in front of others.",
+    "plain_source": "Table 5.1 #35; ch6 #35 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 36,
+    "arabic": "الغفور",
+    "name": "Al-Ghafur",
+    "label": "Readiness to forgive",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N36",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 36",
+    "plain_self": "When someone sincerely apologizes for a mistake, I forgive them readily.",
+    "plain_rater": "When someone sincerely apologizes for a mistake, this leader forgives them readily.",
+    "plain_source": "Table 5.1 #36 (\"readiness to forgive\"); ch6 #36 (Joseph and his brothers); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 37,
+    "arabic": "العفو",
+    "name": "Al-'Afuww",
+    "label": "Pardoning wrongs completely",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N37",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 37",
+    "plain_self": "Once I have forgiven a mistake, I do not raise it again.",
+    "plain_rater": "Once this leader has forgiven a mistake, they do not raise it again.",
+    "plain_source": "Table 5.1 #37; ch6 #37 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 38,
+    "arabic": "التواب",
+    "name": "At-Tawwab",
+    "label": "Accepting people's return; giving second chances",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N38",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 38",
+    "merged_with": "A23",
+    "maps_to": [
+     "A23",
+     "N38"
+    ],
+    "asked_as": "A23",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "When someone owns a failure and wants to improve, I give them another chance.",
+    "unused_draft_rater": "When someone owns a failure and wants to improve, this leader gives them another chance.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A23 is used instead.",
+    "plain_self": "When someone fails, I give them another chance, with support, to try again.",
+    "plain_rater": "When someone fails, this leader gives them another chance, with support."
+   },
+   {
+    "n": 39,
+    "arabic": "الولي",
+    "name": "Al-Waliyy",
+    "label": "Loyal ally and protector of the people of truth",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N39",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 39",
+    "plain_self": "I stand up for my people when they are criticized unfairly from above.",
+    "plain_rater": "This leader stands up for their people when they are criticized unfairly from above.",
+    "plain_source": "Table 5.1 #39; ch6 #39 In practice (and let them know you did)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 40,
+    "arabic": "المعز / المذل",
+    "name": "Al-Mu'izz & Al-Mudhill (paired)",
+    "label": "Honoring people; never using humiliation as a tool",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N40",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 40",
+    "plain_self": "I treat people with honor, even when I correct them or disagree.",
+    "plain_rater": "This leader treats people with honor, even when correcting them or disagreeing.",
+    "plain_source": "Table 5.1 #40 (\"honoring people; never using humiliation as a tool\"); ch6 #40 (the Bedouin in the mosque); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 41,
+    "arabic": "الخافض / الرافع",
+    "name": "Al-Khafid & Ar-Rafi' (paired)",
+    "label": "Raising the truth and lowering falsehood",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N41",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 41",
+    "plain_self": "When I know something is false, I challenge it openly, even if it is popular.",
+    "plain_rater": "When this leader knows something is false, they challenge it openly, even if it is popular.",
+    "plain_source": "Table 5.1 #41 (\"raising the truth and lowering falsehood\"); ch6 #41 (al-Ghazali's share: raise truth, lower falsehood); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 42,
+    "arabic": "ذو الجلال والإكرام",
+    "name": "Dhul-Jalal wal-Ikram",
+    "label": "Dignity joined to honoring others",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": false,
+    "id": "N42",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 42",
+    "plain_self": "I carry myself with dignity while honoring everyone I deal with.",
+    "plain_rater": "This leader carries themselves with dignity while honoring everyone they deal with.",
+    "plain_source": "Table 5.1 #42 (\"dignity joined to honoring others\"); ch6 #42 (the Prophet served his family and dug the trench alongside his Companions); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 43,
+    "arabic": "الحكيم",
+    "name": "Al-Hakim",
+    "label": "Wisdom",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N43",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 43",
+    "plain_self": "I accept short-term pain when it clearly serves the long-term good.",
+    "plain_rater": "This leader accepts short-term pain when it clearly serves the long-term good.",
+    "plain_source": "Table 5.1 #43 (\"wisdom\"); ch6 #43 (Hudaybiyah terms; Walgreens giving up restaurants); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 44,
+    "arabic": "العليم",
+    "name": "Al-'Alim",
+    "label": "Knowledge and a lifelong habit of learning",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N44",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 44",
+    "plain_self": "I regularly make time to learn what my role requires.",
+    "plain_rater": "This leader regularly makes time to learn what the role requires.",
+    "plain_source": "Table 5.1 #44 (\"knowledge and a lifelong habit of learning\"); ch6 #44 (Darwin Smith, night school); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 45,
+    "arabic": "الخبير",
+    "name": "Al-Khabir",
+    "label": "Awareness of what is really happening, including in oneself",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N45",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 45",
+    "plain_self": "I go and see for myself how things really are, not only through reports.",
+    "plain_rater": "This leader goes and sees for themselves how things really are, not only through reports.",
+    "plain_source": "Table 5.1 #45 (\"awareness of what is really happening, including in oneself\"); ch6 #45 ('Umar went out at night to see for himself); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 46,
+    "arabic": "الرشيد",
+    "name": "Ar-Rashid",
+    "label": "Sound judgement; guiding affairs to the right course",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N46",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 46",
+    "plain_self": "Before a major decision, I separate what I know from what I assume.",
+    "plain_rater": "Before a major decision, this leader separates what they know from what they assume.",
+    "plain_source": "Table 5.1 #46; ch6 #46 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 47,
+    "arabic": "النور",
+    "name": "An-Nur",
+    "label": "Clarity; being a source of light for others",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N47",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 47",
+    "plain_self": "I explain things clearly, so people understand what is happening and why.",
+    "plain_rater": "This leader explains things clearly, so people understand what is happening and why.",
+    "plain_source": "Table 5.1 #47 (\"clarity; being a source of light for others\"); ch6 #47 (Mus'ab: \"only clarity and patience\"); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 48,
+    "arabic": "الفتاح",
+    "name": "Al-Fattah",
+    "label": "Opening ways; solving hard problems",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N48",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 48",
+    "plain_self": "When we are stuck, I test the assumptions everyone has accepted.",
+    "plain_rater": "When the team is stuck, this leader tests the assumptions everyone has accepted.",
+    "plain_source": "Table 5.1 #48; ch6 #48 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 49,
+    "arabic": "الواسع",
+    "name": "Al-Wasi'",
+    "label": "Breadth of knowledge and of character",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N49",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 49",
+    "plain_self": "Before deciding a question that affects people unlike me, I ask for their views.",
+    "plain_rater": "Before deciding a question that affects people unlike them, this leader asks for their views.",
+    "plain_source": "Table 5.1 #49 (\"breadth of knowledge and of character\"); ch6 #49 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 50,
+    "arabic": "المصور",
+    "name": "Al-Musawwir",
+    "label": "An accurate picture of the whole",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N50",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 50",
+    "plain_self": "Before I plan, I get an accurate picture of the whole situation.",
+    "plain_rater": "Before planning, this leader gets an accurate picture of the whole situation.",
+    "plain_source": "Table 5.1 #50 (\"an accurate picture of the whole\"); ch6 #50 (the Prophet's count of the community; value-stream mapping); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 51,
+    "arabic": "البديع",
+    "name": "Al-Badi'",
+    "label": "Beneficial innovation",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N51",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 51",
+    "plain_self": "I try new approaches that clearly benefit the people we serve.",
+    "plain_rater": "This leader tries new approaches that clearly benefit the people they serve.",
+    "plain_source": "Table 5.1 #51 (\"beneficial innovation\"); ch6 #51 (Maathai; 'Umar's new distribution system); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 52,
+    "arabic": "الأول / الآخر",
+    "name": "Al-Awwal & Al-Akhir (paired)",
+    "label": "Foresight: beginning with the end in view",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N52",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 52",
+    "plain_self": "For every plan, I describe the end result first and work back to the first step.",
+    "plain_rater": "For every plan, this leader describes the end result and works back to the first step.",
+    "plain_source": "Table 5.1 #52; ch6 #52 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 53,
+    "arabic": "الظاهر / الباطن",
+    "name": "Az-Zahir & Al-Batin (paired)",
+    "label": "Reading both the visible and the hidden",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N53",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 53",
+    "plain_self": "When a problem appears, I keep asking why until I find the root cause.",
+    "plain_rater": "When a problem appears, this leader keeps asking why until they find the root cause.",
+    "plain_source": "Table 5.1 #53 (\"reading both the visible and the hidden\"); ch6 #53 (Ohno's five whys); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 54,
+    "arabic": "المبدئ / المعيد",
+    "name": "Al-Mubdi' & Al-Mu'id (paired)",
+    "label": "Initiating and renewing; continuous improvement",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N54",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 54",
+    "plain_self": "I regularly start new improvements and renew old ones to keep improving.",
+    "plain_rater": "This leader regularly starts new improvements and renews old ones.",
+    "plain_source": "Table 5.1 #54 (\"initiating and renewing; continuous improvement\"); ch6 #54 ('Umar II's renewal); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 55,
+    "arabic": "الباعث",
+    "name": "Al-Ba'ith",
+    "label": "Reviving others through knowledge",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": false,
+    "id": "N55",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 55",
+    "plain_self": "I teach people what I know so they can grow.",
+    "plain_rater": "This leader teaches people what they know so they can grow.",
+    "plain_source": "Table 5.1 #55 (\"reviving others through knowledge\"); ch6 #55 (Badr captives teaching ten children each; al-Ghazali's share: reviving others from ignorance through teaching); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 56,
+    "arabic": "المحيي / المميت",
+    "name": "Al-Muhyi & Al-Mumit (paired)",
+    "label": "Bringing people's potential to life (life and death are Allah's alone)",
+    "cluster": 5,
+    "plain": null,
+    "plain_note": "Review: label acceptable as is; show label only.",
+    "todo_author": false,
+    "id": "N56",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 56",
+    "plain_self": "I help people develop potential they have not yet used.",
+    "plain_rater": "This leader helps people develop potential they have not yet used.",
+    "wording_status": "draft",
+    "voice_note": "Previously label-only on purpose (review: keep). Optional draft from Table 5.1 #56; no ch6 In practice line."
+   },
+   {
+    "n": 57,
+    "arabic": "القوي",
+    "name": "Al-Qawiyy",
+    "label": "Strength and capability for the task",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N57",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 57",
+    "plain_self": "I build the skills my role demands before I need them.",
+    "plain_rater": "This leader builds the skills the role demands before needing them.",
+    "plain_source": "Table 5.1 #57; ch6 #57 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 58,
+    "arabic": "المتين",
+    "name": "Al-Matin",
+    "label": "Firmness and steadiness",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N58",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 58",
+    "plain_self": "Under pressure, I stay steady and firm on what I know is right.",
+    "plain_rater": "Under pressure, this leader stays steady and firm on what they know is right.",
+    "plain_source": "Table 5.1 #58 (\"firmness and steadiness\"); ch6 #58 (Bilal: \"one truth held steady under pressure\"); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 59,
+    "arabic": "القادر / المقتدر",
+    "name": "Al-Qadir & Al-Muqtadir",
+    "label": "Capability and the discipline of execution",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N59",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 59",
+    "plain_self": "I organize work step by step and see it through to completion.",
+    "plain_rater": "This leader organizes work step by step and sees it through to completion.",
+    "plain_source": "Table 5.1 #59 (\"capability and the discipline of execution\"); ch6 #59 (Dhul-Qarnayn organized the work step by step); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 60,
+    "arabic": "المقدم / المؤخر",
+    "name": "Al-Muqaddim & Al-Mu'akhkhir (paired)",
+    "label": "Prioritization and timing",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N60",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 60",
+    "merged_with": "A11",
+    "maps_to": [
+     "A11",
+     "N60"
+    ],
+    "asked_as": "A11",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I choose the few things only I must do and defer the rest openly.",
+    "unused_draft_rater": "This leader chooses the few things only they must do and defers the rest openly.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A11 is used instead.",
+    "plain_self": "I set clear priorities and tell the team what will wait.",
+    "plain_rater": "This leader sets clear priorities and tells the team what will wait."
+   },
+   {
+    "n": 61,
+    "arabic": "القابض / الباسط",
+    "name": "Al-Qabid & Al-Basit (paired)",
+    "label": "Knowing when to restrain and when to expand",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N61",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 61",
+    "plain_self": "I judge when to hold back and when to expand, and I explain why.",
+    "plain_rater": "This leader judges when to hold back and when to expand, and explains why.",
+    "plain_source": "Table 5.1 #61 (\"knowing when to restrain and when to expand\"); ch6 #61 (the Prophet declined to fix prices: \"He did not reach for a power that was not his to use\"); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 62,
+    "arabic": "النافع / الضار / المانع",
+    "name": "An-Nafi', with Ad-Darr & Al-Mani'",
+    "label": "Being of benefit and preventing harm (harm and withholding by decree are Allah's)",
+    "cluster": 6,
+    "plain": "Makes things better and prevents harm.",
+    "todo_author": false,
+    "id": "N62",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 62",
+    "plain_self": "I make things better and prevent harm.",
+    "plain_rater": "This leader makes things better and prevents harm.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 63,
+    "arabic": "العزيز",
+    "name": "Al-'Aziz",
+    "label": "Dignity and strength; being relied on for what matters",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N63",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 63",
+    "plain_self": "I tell the truth with dignity, even to people who have more power than I do.",
+    "plain_rater": "This leader tells the truth with dignity, even to people with more power.",
+    "plain_source": "Table 5.1 #63 (\"dignity and strength; being relied on for what matters\"); ch6 #63 (Ja'far before the Negus did not flatter the king); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 64,
+    "arabic": "الواجد",
+    "name": "Al-Wajid",
+    "label": "Resourcefulness",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N64",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 64",
+    "plain_self": "When resources are short, I start with what we already have.",
+    "plain_rater": "When resources are short, this leader starts with what the team already has.",
+    "plain_source": "Table 5.1 #64; ch6 #64 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 65,
+    "arabic": "الماجد / المجيد",
+    "name": "Al-Mājid & Al-Majīd",
+    "label": "Nobility of deeds",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": false,
+    "id": "N65",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 65",
+    "plain_self": "I measure myself by what I have done for people who could not repay me.",
+    "plain_rater": "This leader measures themselves by what they have done for people who could not repay them.",
+    "plain_source": "Table 5.1 #65 (\"nobility of deeds\"); ch6 #65 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 66,
+    "arabic": "الصبور",
+    "name": "As-Sabur",
+    "label": "Patience",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": false,
+    "id": "N66",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 66",
+    "plain_self": "I keep working toward my aim steadily, even when progress is slow.",
+    "plain_rater": "This leader keeps working toward their aim steadily, even when progress is slow.",
+    "plain_source": "Table 5.1 #66 (\"patience\"); ch6 #66 (\"holding your aim steady for longer than your anger lasts\"); no In practice line",
+    "wording_status": "draft"
+   },
+   {
+    "n": 67,
+    "arabic": "الحليم",
+    "name": "Al-Halim",
+    "label": "Forbearance",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": false,
+    "id": "N67",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 67",
+    "plain_self": "When provoked in public, I wait and answer the issue, not the person.",
+    "plain_rater": "When provoked in public, this leader waits and answers the issue, not the person.",
+    "plain_source": "Table 5.1 #67; ch6 #67 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 68,
+    "arabic": "الحي",
+    "name": "Al-Hayy",
+    "label": "A living, awake heart",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": false,
+    "id": "N68",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 68",
+    "plain_self": "I keep a regular practice of reflection, even a small one.",
+    "plain_rater": "This leader keeps a regular practice of reflection, even a small one.",
+    "plain_source": "Table 5.1 #68 (\"a living, awake heart\"); ch6 #68 In practice (a small, regular practice of reflection)",
+    "wording_status": "draft"
+   },
+   {
+    "n": 69,
+    "arabic": "الباقي",
+    "name": "Al-Baqi",
+    "label": "Steadfast work for what endures",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": false,
+    "id": "N69",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 69",
+    "merged_with": "A17",
+    "maps_to": [
+     "A17",
+     "N69"
+    ],
+    "asked_as": "A17",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I put part of my effort into systems, people and knowledge that will outlast me.",
+    "unused_draft_rater": "This leader puts part of their effort into systems, people and knowledge that will outlast them.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A17 is used instead.",
+    "plain_self": "I invest time in work whose benefit will outlast my time in the role: people, systems and standards.",
+    "plain_rater": "This leader invests in work whose benefit will outlast their time in the role."
+   },
+   {
+    "n": 70,
+    "arabic": "الصمد",
+    "name": "As-Samad",
+    "label": "Being a dependable refuge for others",
+    "cluster": 7,
+    "plain": "Others can depend on them in difficulty.",
+    "todo_author": false,
+    "id": "N70",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 70",
+    "plain_self": "Others can depend on me in difficulty.",
+    "plain_rater": "Others can depend on this leader in difficulty.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   },
+   {
+    "n": 71,
+    "arabic": "العظيم",
+    "name": "Al-'Azim",
+    "label": "Weight of character that earns respect",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": false,
+    "id": "N71",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 71",
+    "plain_self": "My conduct is so consistent that even people who disagree with me describe it accurately.",
+    "plain_rater": "This leader's conduct is so consistent that even those who disagree with them describe it accurately.",
+    "plain_source": "Table 5.1 #71 (\"weight of character that earns respect\"); ch6 #71 In practice",
+    "wording_status": "draft"
+   },
+   {
+    "n": 72,
+    "arabic": "الكبير",
+    "name": "Al-Kabir",
+    "label": "Excellence that overflows to benefit others",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": false,
+    "id": "N72",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 72",
+    "plain_self": "I hold my own work to the quality I would expect as a customer.",
+    "plain_rater": "This leader holds their own work to the quality a customer would expect.",
+    "plain_source": "Table 5.1 #72 (\"excellence that overflows to benefit others\"); ch6 #72 In practice; ch2 Table 2.2 (a Level 4 Name)",
+    "wording_status": "draft",
+    "plan_behavior_self": "I hold my own work to the quality I would expect as a customer.",
+    "plan_behavior_rater": "This leader holds their own work to the quality a customer would expect.",
+    "plan_behavior_note": "Draft behavior line for the plan (Al-Kabir has no Appendix C item)."
+   },
+   {
+    "n": 73,
+    "arabic": "العلي / المتعال",
+    "name": "Al-'Aliyy & Al-Muta'ali",
+    "label": "High aspiration with humility before the Most High",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": false,
+    "id": "N73",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 73",
+    "merged_with": "A22",
+    "maps_to": [
+     "A22",
+     "N73"
+    ],
+    "asked_as": "A22",
+    "asked_separately": false,
+    "wording_status": "merged",
+    "unused_draft_self": "I give the credit for our progress to the people who did the work.",
+    "unused_draft_rater": "This leader gives the credit for progress to the people who did the work.",
+    "unused_draft_note": "Not asked. The approved Part A wording of A22 is used instead.",
+    "plain_self": "I aim high, with humility before people and before Allah, and I speak openly about my limits and about what others contributed.",
+    "plain_rater": "This leader aims high, with humility before people and before Allah, and speaks openly about their limits and about what others contributed."
+   },
+   {
+    "n": 74,
+    "arabic": "الجليل",
+    "name": "Al-Jalil",
+    "label": "Inner beauty of character",
+    "cluster": 7,
+    "plain": "Their character is attractive to be around.",
+    "todo_author": false,
+    "id": "N74",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 74",
+    "plain_self": "My character is attractive to be around.",
+    "plain_rater": "This leader's character is attractive to be around.",
+    "wording_status": "draft",
+    "voice_note": "Draft first-person / rater conversion of the already-approved third-person plain question (kept in the plain field). Pending author confirmation of voice (TODO-AUTHOR-4)."
+   }
+  ],
+  "warnings": [
+   {
+    "id": "AW1",
+    "table52": 1,
+    "name": "Allah (الله)",
+    "prompt": "Treating oneself, an office or a cause as an object of ultimate devotion",
+    "allah_only": "The proper Name of the One worthy of worship; no share in its meaning",
+    "human_share": "Ta'alluh: becoming wholly devoted to Allah",
+    "source": "ch5 Table 5.2 row 1 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW2",
+    "table52": 2,
+    "name": "Al-Mutakabbir (المتكبر)",
+    "prompt": "Arrogance: disdaining truth and holding people in contempt",
+    "allah_only": "All greatness belongs to Allah alone",
+    "human_share": "Disdaining what distracts from Allah; humility before people",
+    "source": "ch5 Table 5.2 row 2 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW3",
+    "table52": 3,
+    "name": "Al-Jabbar (الجبار)",
+    "prompt": "Tyranny: forcing and breaking people to one's will",
+    "allah_only": "Compels all and is compelled by none",
+    "human_share": "Mending what is broken; drawing others by example, not force",
+    "source": "ch5 Table 5.2 row 3 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW4",
+    "table52": 4,
+    "name": "Al-Qahhar (القهار)",
+    "prompt": "Domination: crushing rivals and dissent",
+    "allah_only": "The Subduer of all; there is only one",
+    "human_share": "Subduing one's own ego and desires",
+    "source": "ch5 Table 5.2 row 4 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW5",
+    "table52": 5,
+    "name": "Al-Malik & Malik al-Mulk (الملك / مالك الملك)",
+    "prompt": "Acting as owner of people and institutions rather than trustee",
+    "allah_only": "Absolute sovereignty, needing nothing",
+    "human_share": "Mastery of one's own self; one's realm is oneself",
+    "source": "ch5 Table 5.2 row 5 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW6",
+    "table52": 6,
+    "name": "Al-Khaliq & Al-Bari' (الخالق / البارئ)",
+    "prompt": "Claiming sole authorship of all success",
+    "allah_only": "Creating from nothing",
+    "human_share": "Originating beneficial practices, in a remote sense only",
+    "source": "ch5 Table 5.2 row 6 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW7",
+    "table52": 7,
+    "name": "Al-Ghaniyy (الغني)",
+    "prompt": "Imagining one needs no one: no counsel, no team, not even Allah",
+    "allah_only": "Free of all need",
+    "human_share": "Contentment; needing nothing but Allah",
+    "source": "ch5 Table 5.2 row 7 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW8",
+    "table52": 8,
+    "name": "Al-Qayyum (القيوم)",
+    "prompt": "Making oneself indispensable; refusing to build successors",
+    "allah_only": "Self-subsisting; everything subsists through Him",
+    "human_share": "Independence from all but Allah",
+    "source": "ch5 Table 5.2 row 8 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW9",
+    "table52": 9,
+    "name": "Al-Wahid (الواحد)",
+    "prompt": "Demanding to be the only voice or center of power",
+    "allah_only": "Absolute Oneness, without peer",
+    "human_share": "Relative excellence among peers, never absolute",
+    "source": "ch5 Table 5.2 row 9 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW10",
+    "table52": 10,
+    "name": "Al-Muntaqim (caution) (المنتقم)",
+    "prompt": "Personal revenge dressed up as justice",
+    "allah_only": "Requites wrongdoers with perfect justice",
+    "human_share": "Directing 'vengeance' only at the ego and at Allah's enemies; the Prophet never took revenge for himself",
+    "source": "ch5 Table 5.2 row 10 (prompt = 'The failing: claiming it' column, verbatim)"
+   }
+  ]
+ },
+ "wordingNote": "Draft wording, pending author approval; a later change request may revise text only (no logic changes).",
+ "merges": {
+  "status": "approved 2026-12-04 12:22 PM ET [assess-merge-duplicates]; wording of unmerged Part B items remains draft",
+  "rule": "Asked once, using the approved Part A wording. The single raw rating (1-5) counts toward the Part A level average and toward the Part B Name and cluster profile. Export writes the same value under both IDs. The 360 rater flow uses the same merge: raters see the Part A wording once.",
+  "pairs": [
+   {
+    "maps_to": [
+     "A16",
+     "N8"
+    ],
+    "asked_as": "A16",
+    "fills": "N8",
+    "name": "Al-Muqsit",
+    "part_a_self": "When someone has been treated unfairly, I act to put it right.",
+    "part_a_rater": "When someone has been treated unfairly, this leader acts to put it right."
+   },
+   {
+    "maps_to": [
+     "A20",
+     "N22"
+    ],
+    "asked_as": "A20",
+    "fills": "N22",
+    "name": "Al-Hasib",
+    "part_a_self": "I regularly review my own decisions and ask what I will be answerable for.",
+    "part_a_rater": "This leader openly reviews their own decisions and owns their mistakes."
+   },
+   {
+    "maps_to": [
+     "A21",
+     "N23"
+    ],
+    "asked_as": "A21",
+    "fills": "N23",
+    "name": "Al-Muhsi",
+    "part_a_self": "Our measures and reports show the real picture, including results that reflect badly on me.",
+    "part_a_rater": "Our measures and reports show the real picture, including results that reflect badly on this leader."
+   },
+   {
+    "maps_to": [
+     "A23",
+     "N38"
+    ],
+    "asked_as": "A23",
+    "fills": "N38",
+    "name": "At-Tawwab",
+    "part_a_self": "When someone fails, I give them another chance, with support, to try again.",
+    "part_a_rater": "When someone fails, this leader gives them another chance, with support."
+   },
+   {
+    "maps_to": [
+     "A11",
+     "N60"
+    ],
+    "asked_as": "A11",
+    "fills": "N60",
+    "name": "Al-Muqaddim & Al-Mu'akhkhir",
+    "part_a_self": "I set clear priorities and tell the team what will wait.",
+    "part_a_rater": "This leader sets clear priorities and tells the team what will wait."
+   },
+   {
+    "maps_to": [
+     "A17",
+     "N69"
+    ],
+    "asked_as": "A17",
+    "fills": "N69",
+    "name": "Al-Baqi",
+    "part_a_self": "I invest time in work whose benefit will outlast my time in the role: people, systems and standards.",
+    "part_a_rater": "This leader invests in work whose benefit will outlast their time in the role."
+   },
+   {
+    "maps_to": [
+     "A22",
+     "N73"
+    ],
+    "asked_as": "A22",
+    "fills": "N73",
+    "name": "Al-'Aliyy & Al-Muta'ali",
+    "part_a_self": "I aim high, with humility before people and before Allah, and I speak openly about my limits and about what others contributed.",
+    "part_a_rater": "This leader aims high, with humility before people and before Allah, and speaks openly about their limits and about what others contributed."
+   }
+  ],
+  "related_not_merged": [
+   {
+    "maps_to": [
+     "A5",
+     "N4"
+    ],
+    "name": "Al-Mu'min",
+    "reason": "Trustworthiness / giving people security is broader than keeping a specific commitment, or telling the team early that you cannot."
+   },
+   {
+    "maps_to": [
+     "A10",
+     "N1"
+    ],
+    "name": "Al-Haqq",
+    "reason": "Telling the truth even when it costs you is not the same as telling the team plainly what you know and do not yet know."
+   },
+   {
+    "maps_to": [
+     "A8",
+     "N3"
+    ],
+    "name": "As-Salam",
+    "reason": "People being safe from one's words and actions is broader than people bringing bad news without fear."
+   },
+   {
+    "maps_to": [
+     "A13",
+     "N10"
+    ],
+    "name": "Ar-Rahman",
+    "reason": "Mercy toward all in one's care is broader than noticing a struggling person and adjusting what you ask of them. A13 is also shared with Ar-Rahim and Al-Latif."
+   },
+   {
+    "maps_to": [
+     "A13",
+     "N11"
+    ],
+    "name": "Ar-Rahim",
+    "reason": "Making it easy for people in need to ask for help is not the same as noticing struggle and adjusting the workload. A13 is shared with two other Names."
+   },
+   {
+    "maps_to": [
+     "A13",
+     "N30"
+    ],
+    "name": "Al-Latif",
+    "reason": "Giving hard feedback privately and kindly is a different act from noticing struggle and adjusting what you ask. A13 is shared with Ar-Rahman and Ar-Rahim."
+   },
+   {
+    "maps_to": [
+     "A3",
+     "N31"
+    ],
+    "name": "As-Sami'",
+    "reason": "Saying back what you heard before you decide is a paraphrase habit; A3 is listening fully in a one-to-one conversation before giving your view."
+   },
+   {
+    "maps_to": [
+     "A18",
+     "N29"
+    ],
+    "name": "Al-Wadud",
+    "reason": "Same golden-rule idea, but A18 requires acting on it (pay, opportunities, recognition). The approved N29 plain question is the wish only. Closest borderline; confirm if you would rather merge it too."
+   },
+   {
+    "maps_to": [
+     "A6",
+     "N7"
+    ],
+    "name": "Al-'Adl",
+    "reason": "Applying the same rules to yourself as to others is a different axis from applying the same standards to everyone, including favorites."
+   },
+   {
+    "maps_to": [
+     "A1",
+     "N57"
+    ],
+    "name": "Al-Qawiyy",
+    "reason": "Building the skills the role demands is not the same as the team delivering commitments on time."
+   },
+   {
+    "maps_to": [
+     "A4",
+     "N18"
+    ],
+    "name": "Al-Hadi",
+    "reason": "Guiding someone who is about to choose wrongly is moral guidance; A4 is regular coaching on a person's growth, not only their tasks. A4 is also shared with Al-Ba'ith."
+   },
+   {
+    "maps_to": [
+     "A14",
+     "N17"
+    ],
+    "name": "Al-Mughni",
+    "reason": "Helping people build the skills to work without constant help is skill-building; A14 is handing them real decisions and the outcome."
+   },
+   {
+    "maps_to": [
+     "A4",
+     "N55"
+    ],
+    "name": "Al-Ba'ith",
+    "reason": "Teaching people what you know is not the same as regular coaching on growth. A4 is also shared with Al-Hadi."
+   },
+   {
+    "maps_to": [
+     "A19",
+     "N56"
+    ],
+    "name": "Al-Muhyi & Al-Mumit",
+    "reason": "Bringing people's potential to life is broader than paying special attention to the least experienced or least visible, not only the stars."
+   },
+   {
+    "maps_to": [
+     "A9",
+     "N34"
+    ],
+    "name": "Ash-Shakur",
+    "reason": "Thanking people sincerely for specific contributions can be private; A9 requires recognizing them specifically and in front of others."
+   },
+   {
+    "maps_to": [
+     "A7",
+     "N27"
+    ],
+    "name": "Al-Warith",
+    "reason": "Preparing people who could do your job is developing successors; A7 is having a handover plan someone else could follow tomorrow."
+   },
+   {
+    "maps_to": [
+     "A2",
+     "N6"
+    ],
+    "name": "Al-Hamid",
+    "reason": "Praiseworthy conduct in word and deed is broader than private conduct matching public words. A2 is also shared with Al-Jalil."
+   },
+   {
+    "maps_to": [
+     "A2",
+     "N74"
+    ],
+    "name": "Al-Jalil",
+    "reason": "A character that is attractive to be around is not the same as private conduct matching public words. A2 is also shared with Al-Hamid."
+   },
+   {
+    "maps_to": [
+     "A12",
+     "N42"
+    ],
+    "name": "Dhul-Jalal wal-Ikram",
+    "reason": "Carrying yourself with dignity while honoring everyone is broader than honoring the dignity of people with less power, including when you disagree."
+   }
+  ],
+  "counts": {
+   "quick": 38,
+   "full": 115,
+   "full_was": 122,
+   "part_a": 31,
+   "essentials": 7,
+   "attributes_in_profile": 74,
+   "attributes_asked_separately": 67,
+   "table52_warnings": 10
+  }
+ }
+}
