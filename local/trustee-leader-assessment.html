@@ -1,0 +1,4546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>The Trustee Leader Self-Assessment</title>
+<style>
+:root {
+  --bg: #f3efe6;
+  --paper: #fbf8f2;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #ddd6c8;
+  --green: #1b4336;
+  --green-soft: #e4eee8;
+  --warn: #6b3a0c;
+  --warn-soft: #f6ead8;
+  --blocked: #8a847a;
+  --track: #e7e1d6;
+  --focus: #1b4336;
+  --max: 920px;
+  --tap: 44px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+h1, h2, h3, .mark {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 1.8rem; margin: 0 0 0.4rem; }
+h2 { font-size: 1.25rem; margin: 1.4rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+p { margin: 0.4rem 0 0.7rem; }
+a { color: var(--green); }
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  z-index: 5;
+}
+.skip:focus { top: 8px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 16px 16px 48px; }
+header.top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.mark { margin: 0; font-size: 1.15rem; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav a, button, .choice, .file-btn {
+  min-height: var(--tap);
+  min-width: var(--tap);
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+nav a[aria-current="page"] { border-color: var(--green); color: var(--green); }
+button, .file-btn {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button.primary { background: var(--green); color: #f7f4ee; border-color: var(--green); }
+button.texty { background: transparent; border-color: transparent; color: var(--green); text-decoration: underline; padding-left: 0; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.roles { display: grid; gap: 10px; }
+.roles button { text-align: left; padding: 14px 16px; }
+.banner, .guard, .note, .error {
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+}
+.banner { background: var(--warn-soft); color: var(--ink); }
+.guard { background: var(--paper); border: 1px solid var(--line); }
+.note { background: var(--green-soft); }
+.error { background: var(--warn-soft); color: var(--warn); }
+.muted, .small { color: var(--muted); }
+.small { font-size: 0.92rem; }
+.k { font-weight: 650; }
+.scale-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  font-weight: 650;
+}
+fieldset.item, fieldset.setup {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 12px;
+  padding: 8px 0 14px;
+  min-width: 0;
+}
+legend { padding: 0; font-weight: 650; }
+.num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice:has(input:checked) { border: 2px solid var(--green); background: var(--green-soft); }
+.choice:has(input:checked) span::after { content: " · Selected"; }
+.choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+label.field { display: block; font-weight: 650; margin-top: 12px; }
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: var(--tap);
+}
+textarea { min-height: 88px; resize: vertical; }
+.row-actions, .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.pill {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  vertical-align: middle;
+}
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.panel, .card, .focus, .warn-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  break-inside: avoid;
+}
+.warn-card { border-color: #e2c7a4; }
+.bar-row { margin: 0 0 14px; break-inside: avoid; }
+.track {
+  position: relative;
+  height: 18px;
+  background: var(--track);
+  border-radius: 999px;
+  margin: 6px 0;
+}
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--green); }
+.fill.not_established { background: #8d5a2b; }
+.fill.blocked, .fill.unscored { background: var(--blocked); }
+.fill.established_with_warning { background: #8d5a2b; }
+.marker, .self-marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--ink);
+}
+.self-marker { background: var(--green); width: 3px; }
+.marker-label, .self-label { font-size: 0.75rem; color: var(--muted); }
+.status-established { color: var(--green); font-weight: 650; }
+.status-not_established, .status-established_with_warning { color: var(--warn); font-weight: 650; }
+.status-blocked, .status-unscored { color: var(--ink); font-weight: 650; }
+.neutral .fill { background: #5f6f68; }
+.suggested { font-style: italic; }
+.book { font-family: Georgia, "Iowan Old Style", Palatino, serif; }
+.dialog-back {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 25, 21, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 4;
+}
+.dialog { background: var(--paper); color: var(--ink); max-width: 520px; border-radius: 12px; padding: 16px; }
+.file-btn { position: relative; display: inline-flex; align-items: center; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.file-btn:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 0.9rem; }
+.timeline { border-left: 3px solid var(--line); padding-left: 12px; }
+[lang="ar"] { font-size: 1.15em; }
+@media (max-width: 700px) {
+  .panels { grid-template-columns: 1fr; }
+  h1 { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+a.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+#print-full, #print-card { display: none; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .wrap, header.top, footer, #app { display: none !important; }
+  #print-full, #print-card { display: none; }
+  body.print-card #print-card, body:not(.print-card) #print-full { display: block !important; max-width: none; }
+  .card, .bar-row, .focus, .warn-card, fieldset { break-inside: avoid; }
+  button, nav, .no-print, .row-actions, .buttons, .skip { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  body.print-card #print-card { font-size: 12px; line-height: 1.35; }
+  body.print-card #print-card h1 { font-size: 18px; margin: 0 0 6px; }
+  body.print-card #print-card h2 { font-size: 14px; margin: 8px 0 2px; }
+  body.print-card #print-card p { margin: 2px 0; }
+  @page { margin: 12mm; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div class="wrap" id="app" role="main" tabindex="-1"></div>
+<div id="print-full"></div>
+<div id="print-card"></div>
+<script type="application/json" id="content">{
+ "contentVersion": "1.0",
+ "scale": [
+  {
+   "value": 1,
+   "label": "Never"
+  },
+  {
+   "value": 2,
+   "label": "Rarely"
+  },
+  {
+   "value": 3,
+   "label": "Sometimes"
+  },
+  {
+   "value": 4,
+   "label": "Often"
+  },
+  {
+   "value": 5,
+   "label": "Always"
+  }
+ ],
+ "dont_know": {
+  "id": "DK",
+  "label": "Don't know"
+ },
+ "part_a": {
+  "display_order_A": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9",
+   "A10",
+   "A11",
+   "A12",
+   "A13",
+   "A14",
+   "A15",
+   "A16",
+   "A17",
+   "A18",
+   "A19",
+   "A20",
+   "A21",
+   "A22",
+   "A23"
+  ],
+  "display_order_W": [
+   "W1",
+   "W2",
+   "W3",
+   "W4",
+   "W5",
+   "W6",
+   "W7",
+   "W8"
+  ],
+  "items": [
+   {
+    "id": "A1",
+    "level": 3,
+    "reverse": false,
+    "self": "My team and I deliver what we commit to, on time and to the agreed standard.",
+    "rater": "This leader and the team deliver what they commit to, on time and to the agreed standard.",
+    "basis": "Al-Qawiyy",
+    "table52": null,
+    "legacy_id": "3.1",
+    "source": "appendix_c_redesign_draft.md Section A item 1 (current appendix_c.txt 3.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A2",
+    "level": 5,
+    "reverse": false,
+    "self": "My conduct in private matches what I say in public.",
+    "rater": "This leader's conduct when unobserved matches what they say in public.",
+    "basis": "Al-Hamid, Al-Jalil",
+    "table52": null,
+    "legacy_id": "5.3",
+    "source": "appendix_c_redesign_draft.md Section A item 2 (current appendix_c.txt 5.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A3",
+    "level": 2,
+    "reverse": false,
+    "self": "In one-to-one conversations, I listen fully before I give my own view.",
+    "rater": "In one-to-one conversations, this leader listens fully before giving their own view.",
+    "basis": "As-Sami'",
+    "table52": null,
+    "legacy_id": "2.2",
+    "source": "appendix_c_redesign_draft.md Section A item 3 (current appendix_c.txt 2.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A4",
+    "level": 4,
+    "reverse": false,
+    "self": "I spend regular time coaching each person on their growth, not only on their tasks.",
+    "rater": "This leader spends regular time coaching me on my growth, not only on my tasks.",
+    "basis": "Al-Hadi, Al-Ba'ith",
+    "table52": null,
+    "legacy_id": "4.1",
+    "source": "appendix_c_redesign_draft.md Section A item 4 (current appendix_c.txt 4.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A5",
+    "level": 1,
+    "reverse": false,
+    "self": "When I make a commitment to my team, I keep it, or I tell them early that I cannot.",
+    "rater": "When this leader makes a commitment to the team, they keep it, or tell us early that they cannot.",
+    "basis": "Al-Mu'min",
+    "table52": null,
+    "legacy_id": "1.1",
+    "source": "appendix_c_redesign_draft.md Section A item 5 (current appendix_c.txt 1.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A6",
+    "level": 3,
+    "reverse": false,
+    "self": "I apply the same standards to everyone, including the people I like most.",
+    "rater": "This leader applies the same standards to everyone, including their favorites.",
+    "basis": "Al-'Adl",
+    "table52": null,
+    "legacy_id": "3.2",
+    "source": "appendix_c_redesign_draft.md Section A item 6 (current appendix_c.txt 3.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A7",
+    "level": 5,
+    "reverse": false,
+    "self": "I have a handover plan that someone else could follow if I left tomorrow.",
+    "rater": "If this leader left tomorrow, someone is ready, or being prepared, to carry on the work.",
+    "basis": "Al-Warith",
+    "table52": null,
+    "legacy_id": "5.1",
+    "source": "appendix_c_redesign_draft.md Section A item 7 (current appendix_c.txt 5.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A8",
+    "level": 2,
+    "reverse": false,
+    "self": "People on my team bring me bad news early, without fear of how I will react.",
+    "rater": "I can bring this leader bad news early without fear of how they will react.",
+    "basis": "As-Salam",
+    "table52": null,
+    "legacy_id": "2.1",
+    "source": "appendix_c_redesign_draft.md Section A item 8 (current appendix_c.txt 2.1); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A9",
+    "level": 4,
+    "reverse": false,
+    "self": "I recognize people's contributions specifically, and in front of others.",
+    "rater": "This leader recognizes people's contributions specifically, and in front of others.",
+    "basis": "Ash-Shakur",
+    "table52": null,
+    "legacy_id": "4.5",
+    "source": "appendix_c_redesign_draft.md Section A item 9 (current appendix_c.txt 4.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A10",
+    "level": 1,
+    "reverse": false,
+    "self": "I tell my team plainly what I know and what I do not yet know.",
+    "rater": "This leader tells us plainly what they know and what they do not yet know.",
+    "basis": "Al-Haqq",
+    "table52": null,
+    "legacy_id": "1.2",
+    "source": "appendix_c_redesign_draft.md Section A item 10 (current appendix_c.txt 1.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A11",
+    "level": 3,
+    "reverse": false,
+    "self": "I set clear priorities and tell the team what will wait.",
+    "rater": "This leader sets clear priorities and tells the team what will wait.",
+    "basis": "Al-Muqaddim & Al-Mu'akhkhir",
+    "table52": null,
+    "legacy_id": "3.7",
+    "source": "appendix_c_redesign_draft.md Section A item 11 (current appendix_c.txt 3.7); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A12",
+    "level": 5,
+    "reverse": false,
+    "self": "I honor the dignity of people with less power than me, including when I disagree with them.",
+    "rater": "This leader honors the dignity of people with less power, including when they disagree.",
+    "basis": "Dhul-Jalal wal-Ikram",
+    "table52": null,
+    "legacy_id": "5.4",
+    "source": "appendix_c_redesign_draft.md Section A item 12 (current appendix_c.txt 5.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A13",
+    "level": 2,
+    "reverse": false,
+    "self": "When someone on my team is struggling, I notice, and I adjust what I ask of them.",
+    "rater": "When someone on the team is struggling, this leader notices and adjusts what they ask of them.",
+    "basis": "Ar-Rahman, Ar-Rahim, Al-Latif",
+    "table52": null,
+    "legacy_id": "2.3",
+    "source": "appendix_c_redesign_draft.md Section A item 13 (current appendix_c.txt 2.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A14",
+    "level": 4,
+    "reverse": false,
+    "self": "I hand real decisions to team members and let them own the outcome.",
+    "rater": "This leader hands real decisions to team members and lets them own the outcome.",
+    "basis": "Al-Mughni",
+    "table52": null,
+    "legacy_id": "4.2",
+    "source": "appendix_c_redesign_draft.md Section A item 14 (current appendix_c.txt 4.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A15",
+    "level": 1,
+    "reverse": false,
+    "self": "I can say clearly what my role makes me responsible for, not only what it entitles me to.",
+    "rater": "This leader talks about the duties of their role, not only its rights or privileges.",
+    "basis": "Trust as test (6:165)",
+    "table52": null,
+    "legacy_id": "1.4",
+    "source": "appendix_c_redesign_draft.md Section A item 15 (current appendix_c.txt 1.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A16",
+    "level": 3,
+    "reverse": false,
+    "self": "When someone has been treated unfairly, I act to put it right.",
+    "rater": "When someone has been treated unfairly, this leader acts to put it right.",
+    "basis": "Al-Muqsit",
+    "table52": null,
+    "legacy_id": "3.3",
+    "source": "appendix_c_redesign_draft.md Section A item 16 (current appendix_c.txt 3.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A17",
+    "level": 5,
+    "reverse": false,
+    "self": "I invest time in work whose benefit will outlast my time in the role: people, systems and standards.",
+    "rater": "This leader invests in work whose benefit will outlast their time in the role.",
+    "basis": "Al-Baqi",
+    "table52": null,
+    "legacy_id": "5.2",
+    "source": "appendix_c_redesign_draft.md Section A item 17 (current appendix_c.txt 5.2); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A18",
+    "level": 2,
+    "reverse": false,
+    "self": "I want for each person on my team what I would want for myself, and I act on it (for example, in pay, opportunities and recognition).",
+    "rater": "This leader wants for each of us what they would want for themselves, and acts on it.",
+    "basis": "Al-Wadud",
+    "table52": null,
+    "legacy_id": "2.4",
+    "source": "appendix_c_redesign_draft.md Section A item 18 (current appendix_c.txt 2.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A19",
+    "level": 4,
+    "reverse": false,
+    "self": "I pay attention to the growth of the least experienced or least visible people on my team, not only my stars.",
+    "rater": "This leader pays attention to the growth of the least experienced or least visible people, not only the stars.",
+    "basis": "Al-Muhyi & Al-Mumit",
+    "table52": null,
+    "legacy_id": "4.3",
+    "source": "appendix_c_redesign_draft.md Section A item 19 (current appendix_c.txt 4.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A20",
+    "level": 1,
+    "reverse": false,
+    "self": "I regularly review my own decisions and ask what I will be answerable for.",
+    "rater": "This leader openly reviews their own decisions and owns their mistakes.",
+    "basis": "Al-Hasib",
+    "table52": null,
+    "legacy_id": "1.3",
+    "source": "appendix_c_redesign_draft.md Section A item 20 (current appendix_c.txt 1.3); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A21",
+    "level": 3,
+    "reverse": false,
+    "self": "Our measures and reports show the real picture, including results that reflect badly on me.",
+    "rater": "Our measures and reports show the real picture, including results that reflect badly on this leader.",
+    "basis": "Al-Muhsi",
+    "table52": null,
+    "legacy_id": "3.4",
+    "source": "appendix_c_redesign_draft.md Section A item 21 (current appendix_c.txt 3.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A22",
+    "level": 5,
+    "reverse": false,
+    "self": "I aim high, with humility before people and before Allah, and I speak openly about my limits and about what others contributed.",
+    "rater": "This leader aims high, with humility before people and before Allah, and speaks openly about their limits and about what others contributed.",
+    "basis": "Al-'Aliyy & Al-Muta'ali",
+    "table52": null,
+    "legacy_id": "5.5",
+    "source": "appendix_c_redesign_draft.md Section A item 22 (current appendix_c.txt 5.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "A23",
+    "level": 4,
+    "reverse": false,
+    "self": "When someone fails, I give them another chance, with support, to try again.",
+    "rater": "When someone fails, this leader gives them another chance, with support.",
+    "basis": "At-Tawwab",
+    "table52": null,
+    "legacy_id": "4.4",
+    "source": "appendix_c_redesign_draft.md Section A item 23 (current appendix_c.txt 4.4); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W1",
+    "level": 1,
+    "reverse": true,
+    "self": "I treat the team, budget or resources as mine, and decide about them without explaining myself to anyone.",
+    "rater": "This leader treats the team, budget or resources as their own, and decides about them without explaining.",
+    "basis": "Warning: owning, not holding (al-Malik, Table 5.2)",
+    "table52": [
+     5
+    ],
+    "legacy_id": "1.5",
+    "source": "appendix_c_redesign_draft.md Section B item W1 (current appendix_c.txt 1.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W2",
+    "level": 2,
+    "reverse": true,
+    "self": "When I am frustrated, my words or tone leave someone feeling belittled.",
+    "rater": "When this leader is frustrated, their words or tone leave someone feeling belittled.",
+    "basis": "As-Salam (safe from one's tongue)",
+    "table52": [],
+    "legacy_id": "2.6",
+    "source": "appendix_c_redesign_draft.md Section B item W2 (current appendix_c.txt 2.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W3",
+    "level": 3,
+    "reverse": true,
+    "self": "When the team succeeds, I let people believe the result was mainly mine.",
+    "rater": "When the team succeeds, this leader lets people believe the result was mainly theirs.",
+    "basis": "Warning: sole authorship (al-Khaliq, al-Bari', Table 5.2)",
+    "table52": [
+     6
+    ],
+    "legacy_id": "3.5",
+    "source": "appendix_c_redesign_draft.md Section B item W3 (current appendix_c.txt 3.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W4",
+    "level": 4,
+    "reverse": true,
+    "self": "Important work stalls when I am away, because only I can decide it or know how it is done.",
+    "rater": "Important work stalls when this leader is away, because only they can decide it or know how it is done.",
+    "basis": "Warning: indispensability (al-Qayyum, Table 5.2)",
+    "table52": [
+     8
+    ],
+    "legacy_id": "4.6",
+    "source": "appendix_c_redesign_draft.md Section B item W4 (current appendix_c.txt 4.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W5",
+    "level": 5,
+    "reverse": true,
+    "self": "I find it hard to imagine this organization doing well without me.",
+    "rater": "This leader seems to believe the organization could not do well without them.",
+    "basis": "Warning: the pinnacle temptation (al-Mutakabbir, al-Qayyum, al-Wahid)",
+    "table52": [
+     2,
+     8,
+     9
+    ],
+    "legacy_id": "5.6",
+    "source": "appendix_c_redesign_draft.md Section B item W5 (current appendix_c.txt 5.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W6",
+    "level": 1,
+    "reverse": true,
+    "self": "I use my title to end a discussion (\"because I said so\") instead of giving reasons.",
+    "rater": "This leader uses their title to end a discussion instead of giving reasons.",
+    "basis": "Warning: leaning on position",
+    "table52": [],
+    "legacy_id": "1.6",
+    "source": "appendix_c_redesign_draft.md Section B item W6 (current appendix_c.txt 1.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W7",
+    "level": 2,
+    "reverse": true,
+    "self": "I put off a necessary hard decision or difficult conversation in order to stay liked.",
+    "rater": "This leader puts off necessary hard decisions or difficult conversations in order to stay liked.",
+    "basis": "Warning: care confused with comfort (3:159)",
+    "table52": [],
+    "legacy_id": "2.5",
+    "source": "appendix_c_redesign_draft.md Section B item W7 (current appendix_c.txt 2.5); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W8",
+    "level": 3,
+    "reverse": true,
+    "self": "When we fall behind, I push for the number in ways I would not want explained in full.",
+    "rater": "When we fall behind, this leader pushes for the number in ways they would not want explained in full.",
+    "basis": "Warning: results at any cost; domination (al-Qahhar, Table 5.2)",
+    "table52": [
+     4
+    ],
+    "legacy_id": "3.6",
+    "source": "appendix_c_redesign_draft.md Section B item W8 (current appendix_c.txt 3.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   }
+  ],
+  "levels": [
+   {
+    "level": 1,
+    "name": "Entrusted",
+    "arabic_gloss": "amanah",
+    "table22_label": "1. Entrusted (amanah)",
+    "why_people_follow": "They must; the role is held as a trust and a test",
+    "names_text": "Al-Mu'min, Al-Haqq, Al-Hasib",
+    "failure_mode": "Owning the role; seeking authority for its own sake",
+    "item_ids": [
+     "A5",
+     "A10",
+     "A20",
+     "A15",
+     "W1",
+     "W6"
+    ],
+    "reflection": [
+     "Did I seek this role, or was I given it? What does my answer suggest about where my help will come from?",
+     "If I were asked today how I am keeping this trust, what would I say, and what would I leave out?"
+    ],
+    "names": [
+     {
+      "label": "Al-Mu'min",
+      "attr": 4,
+      "item_ids": [
+       "A5"
+      ]
+     },
+     {
+      "label": "Al-Haqq",
+      "attr": 1,
+      "item_ids": [
+       "A10"
+      ]
+     },
+     {
+      "label": "Al-Hasib",
+      "attr": 22,
+      "item_ids": [
+       "A20"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 2,
+    "name": "Trusted",
+    "arabic_gloss": null,
+    "table22_label": "2. Trusted",
+    "why_people_follow": "They feel safe and cared for",
+    "names_text": "As-Salam, Ar-Rahman, Ar-Rahim, As-Sami', Al-Wadud, Al-Latif",
+    "failure_mode": "Care confused with comfort; avoiding hard decisions",
+    "item_ids": [
+     "A8",
+     "A3",
+     "A13",
+     "A18",
+     "W7",
+     "W2"
+    ],
+    "reflection": [
+     "Who on my team would feel safe bringing me bad news? Who would not, and why?",
+     "When did I last choose someone's real good over their comfort, or my own?"
+    ],
+    "names": [
+     {
+      "label": "As-Salam",
+      "attr": 3,
+      "item_ids": [
+       "A8"
+      ]
+     },
+     {
+      "label": "Ar-Rahman",
+      "attr": 10,
+      "item_ids": [
+       "A13"
+      ]
+     },
+     {
+      "label": "Ar-Rahim",
+      "attr": 11,
+      "item_ids": [
+       "A13"
+      ]
+     },
+     {
+      "label": "As-Sami'",
+      "attr": 31,
+      "item_ids": [
+       "A3"
+      ]
+     },
+     {
+      "label": "Al-Wadud",
+      "attr": 29,
+      "item_ids": [
+       "A18"
+      ]
+     },
+     {
+      "label": "Al-Latif",
+      "attr": 30,
+      "item_ids": [
+       "A13"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 3,
+    "name": "Strong and Just",
+    "arabic_gloss": null,
+    "table22_label": "3. Strong and Just",
+    "why_people_follow": "Results reached fairly and competently",
+    "names_text": "Al-'Adl, Al-Muqsit, Al-Qawiyy, Al-Muhsi, Al-Muqaddim & Al-Mu'akhkhir",
+    "failure_mode": "Results at any cost; domination; claiming sole credit",
+    "item_ids": [
+     "A1",
+     "A6",
+     "A16",
+     "A21",
+     "A11",
+     "W3",
+     "W8"
+    ],
+    "reflection": [
+     "Which of my team's recent results would I be uncomfortable explaining in full, including how they were reached?",
+     "Do my numbers measure honestly, or do they measure what makes me look good?",
+     "Is each person in the role that fits them, or in the role that suits me?"
+    ],
+    "names": [
+     {
+      "label": "Al-'Adl",
+      "attr": 7,
+      "item_ids": [
+       "A6"
+      ]
+     },
+     {
+      "label": "Al-Muqsit",
+      "attr": 8,
+      "item_ids": [
+       "A16"
+      ]
+     },
+     {
+      "label": "Al-Qawiyy",
+      "attr": 57,
+      "item_ids": [
+       "A1"
+      ]
+     },
+     {
+      "label": "Al-Muhsi",
+      "attr": 23,
+      "item_ids": [
+       "A21"
+      ]
+     },
+     {
+      "label": "Al-Muqaddim & Al-Mu'akhkhir",
+      "attr": 60,
+      "item_ids": [
+       "A11"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 4,
+    "name": "Shepherd",
+    "arabic_gloss": null,
+    "table22_label": "4. Shepherd",
+    "why_people_follow": "The leader has helped them grow",
+    "names_text": "Al-Hadi, Al-Mughni, Al-Ba'ith, Al-Muhyi & Al-Mumit, At-Tawwab, Ash-Shakur, Al-Kabir",
+    "failure_mode": "Building dependence; becoming indispensable",
+    "item_ids": [
+     "A4",
+     "A14",
+     "A19",
+     "A23",
+     "A9",
+     "W4"
+    ],
+    "reflection": [
+     "Name two people who could do my job within three years. If I cannot name them, what does that tell me?",
+     "Whom have I given a second chance this year? Whom have I quietly written off?"
+    ],
+    "names": [
+     {
+      "label": "Al-Hadi",
+      "attr": 18,
+      "item_ids": [
+       "A4"
+      ]
+     },
+     {
+      "label": "Al-Mughni",
+      "attr": 17,
+      "item_ids": [
+       "A14"
+      ]
+     },
+     {
+      "label": "Al-Ba'ith",
+      "attr": 55,
+      "item_ids": [
+       "A4"
+      ]
+     },
+     {
+      "label": "Al-Muhyi & Al-Mumit",
+      "attr": 56,
+      "item_ids": [
+       "A19"
+      ]
+     },
+     {
+      "label": "At-Tawwab",
+      "attr": 38,
+      "item_ids": [
+       "A23"
+      ]
+     },
+     {
+      "label": "Ash-Shakur",
+      "attr": 34,
+      "item_ids": [
+       "A9"
+      ]
+     },
+     {
+      "label": "Al-Kabir",
+      "attr": 72,
+      "item_ids": []
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   },
+   {
+    "level": 5,
+    "name": "Returning the Trust",
+    "arabic_gloss": "khalifah",
+    "table22_label": "5. Returning the Trust (khalifah)",
+    "why_people_follow": "The leader keeps the trust and prepares to hand it on and back",
+    "names_text": "Al-Warith, Al-Baqi, Al-Hamid, Al-Jalil, Dhul-Jalal wal-Ikram, Al-'Aliyy & Al-Muta'ali (humility before the Most High)",
+    "failure_mode": "The pinnacle temptation: greatness as one's own; indispensability; the only voice",
+    "item_ids": [
+     "A7",
+     "A17",
+     "A2",
+     "A12",
+     "A22",
+     "W5"
+    ],
+    "reflection": [
+     "If I left tomorrow, would this organization be stronger or weaker for my having been here?",
+     "What am I building that will still benefit people after my name is forgotten?",
+     "Where have I begun to enjoy being needed more than I enjoy seeing others grow?"
+    ],
+    "names": [
+     {
+      "label": "Al-Warith",
+      "attr": 27,
+      "item_ids": [
+       "A7"
+      ]
+     },
+     {
+      "label": "Al-Baqi",
+      "attr": 69,
+      "item_ids": [
+       "A17"
+      ]
+     },
+     {
+      "label": "Al-Hamid",
+      "attr": 6,
+      "item_ids": [
+       "A2"
+      ]
+     },
+     {
+      "label": "Al-Jalil",
+      "attr": 74,
+      "item_ids": [
+       "A2"
+      ]
+     },
+     {
+      "label": "Dhul-Jalal wal-Ikram",
+      "attr": 42,
+      "item_ids": [
+       "A12"
+      ]
+     },
+     {
+      "label": "Al-'Aliyy & Al-Muta'ali",
+      "attr": 73,
+      "item_ids": [
+       "A22"
+      ]
+     }
+    ],
+    "source": "ch2 Table 2.2 and Level sections"
+   }
+  ]
+ },
+ "part_b": {
+  "essentials": [
+   {
+    "id": "E1",
+    "label": "Truthfulness",
+    "names": "Al-Haqq",
+    "test_question": "Do people believe what I say, including bad news?",
+    "red_flag": "Spin; \"managing\" the truth",
+    "rater_question": null,
+    "todo_author": true,
+    "source": "ch7 Table 7.1 row 1"
+   },
+   {
+    "id": "E2",
+    "label": "Trustworthiness",
+    "names": "Al-Mu'min",
+    "test_question": "Do people feel safe with me and with what they entrust to me?",
+    "red_flag": "Broken promises; leaked confidences",
+    "rater_question": null,
+    "todo_author": true,
+    "source": "ch7 Table 7.1 row 2"
+   },
+   {
+    "id": "E3",
+    "label": "Justice",
+    "names": "Al-'Adl, Al-Muqsit",
+    "test_question": "Would I make the same decision if the person were a stranger, or my own child?",
+    "red_flag": "Favoritism; double standards",
+    "rater_question": "Would this leader make the same decision for a stranger as for their own child?",
+    "todo_author": false,
+    "source": "ch7 Table 7.1 row 3",
+    "rater_question_note": "From claude_tool_review.md 3c (sample under D9); author to confirm."
+   },
+   {
+    "id": "E4",
+    "label": "Mercy",
+    "names": "Ar-Rahman, Ar-Rahim",
+    "test_question": "Do people feel cared for as people?",
+    "red_flag": "Harshness; humiliation",
+    "rater_question": null,
+    "todo_author": true,
+    "source": "ch7 Table 7.1 row 4"
+   },
+   {
+    "id": "E5",
+    "label": "Competence",
+    "names": "Al-Qawiyy",
+    "test_question": "Can I actually do what the role requires, or will I learn it fast enough?",
+    "red_flag": "Unearned confidence; blaming others",
+    "rater_question": null,
+    "todo_author": true,
+    "source": "ch7 Table 7.1 row 5"
+   },
+   {
+    "id": "E6",
+    "label": "Listening",
+    "names": "As-Sami'",
+    "test_question": "Who told me something I did not want to hear this month?",
+    "red_flag": "Surrounded by agreement",
+    "rater_question": null,
+    "todo_author": true,
+    "source": "ch7 Table 7.1 row 6"
+   },
+   {
+    "id": "E7",
+    "label": "Self-control and humility",
+    "names": "Al-Halim; warning of Al-Mutakabbir",
+    "test_question": "How do I behave when I am angry, or when I am praised?",
+    "red_flag": "Outbursts; contempt; self-glorification",
+    "rater_question": null,
+    "todo_author": true,
+    "source": "ch7 Table 7.1 row 7"
+   }
+  ],
+  "clusters": [
+   {
+    "id": 1,
+    "name": "Character",
+    "description": "Truthfulness, purity of intention, integrity and trustworthiness.",
+    "source": "ch5 Character-First Trustee Framework, cluster 1"
+   },
+   {
+    "id": 2,
+    "name": "Servant and ethical leadership",
+    "description": "Justice, equity, mercy and generosity directed toward others.",
+    "source": "ch5 Character-First Trustee Framework, cluster 2"
+   },
+   {
+    "id": 3,
+    "name": "Stewardship and accountability",
+    "description": "Guarding resources, measuring honestly, reckoning with oneself and preparing successors.",
+    "source": "ch5 Character-First Trustee Framework, cluster 3"
+   },
+   {
+    "id": 4,
+    "name": "Relational",
+    "description": "Love, gentleness, listening, appreciation, forgiveness and loyalty.",
+    "source": "ch5 Character-First Trustee Framework, cluster 4"
+   },
+   {
+    "id": 5,
+    "name": "Vision and wisdom",
+    "description": "Knowledge, wisdom, foresight, awareness and creative problem-solving.",
+    "source": "ch5 Character-First Trustee Framework, cluster 5"
+   },
+   {
+    "id": 6,
+    "name": "Execution and competence",
+    "description": "Strength, capability, prioritization, timing and the discipline of getting things done.",
+    "source": "ch5 Character-First Trustee Framework, cluster 6"
+   },
+   {
+    "id": 7,
+    "name": "Self-mastery and resilience",
+    "description": "Patience, forbearance and steadiness under pressure.",
+    "source": "ch5 Character-First Trustee Framework, cluster 7"
+   }
+  ],
+  "attributes": [
+   {
+    "n": 1,
+    "arabic": "الحق",
+    "name": "Al-Haqq",
+    "label": "Truthfulness; standing for what is real, even at a cost",
+    "cluster": 1,
+    "plain": "Tells the truth even when it costs them.",
+    "todo_author": false,
+    "id": "N1",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 1"
+   },
+   {
+    "n": 2,
+    "arabic": "القدوس",
+    "name": "Al-Quddus",
+    "label": "Purity of intention; freedom from corruption",
+    "cluster": 1,
+    "plain": "Acts for the right reasons rather than personal gain.",
+    "todo_author": false,
+    "id": "N2",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 2"
+   },
+   {
+    "n": 3,
+    "arabic": "السلام",
+    "name": "As-Salam",
+    "label": "Integrity of heart; people are safe from one's tongue and hand",
+    "cluster": 1,
+    "plain": "People are safe from their words and their actions.",
+    "todo_author": false,
+    "id": "N3",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 3"
+   },
+   {
+    "n": 4,
+    "arabic": "المؤمن",
+    "name": "Al-Mu'min",
+    "label": "Trustworthiness; giving people security",
+    "cluster": 1,
+    "plain": null,
+    "todo_author": true,
+    "id": "N4",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 4"
+   },
+   {
+    "n": 5,
+    "arabic": "الشهيد",
+    "name": "Ash-Shahid",
+    "label": "Truthful witness and transparency, even against oneself",
+    "cluster": 1,
+    "plain": "Is open about facts, including facts that count against them.",
+    "todo_author": false,
+    "id": "N5",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 5"
+   },
+   {
+    "n": 6,
+    "arabic": "الحميد",
+    "name": "Al-Hamid",
+    "label": "Praiseworthy conduct in belief, character, deed and word",
+    "cluster": 1,
+    "plain": "Conduct in word and deed deserves respect.",
+    "todo_author": false,
+    "id": "N6",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 6"
+   },
+   {
+    "n": 7,
+    "arabic": "العدل",
+    "name": "Al-'Adl",
+    "label": "Justice, beginning with oneself; each thing in its proper place",
+    "cluster": 2,
+    "plain": "Applies the same rules to themselves as to others.",
+    "todo_author": false,
+    "id": "N7",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 7"
+   },
+   {
+    "n": 8,
+    "arabic": "المقسط",
+    "name": "Al-Muqsit",
+    "label": "Equity; securing redress for the wronged",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N8",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 8"
+   },
+   {
+    "n": 9,
+    "arabic": "الحكم",
+    "name": "Al-Hakam",
+    "label": "Fair arbitration; sound policy for the common good",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N9",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 9"
+   },
+   {
+    "n": 10,
+    "arabic": "الرحمن",
+    "name": "Ar-Rahman",
+    "label": "Mercy toward all in one's care (all-embracing mercy is Allah's alone)",
+    "cluster": 2,
+    "plain": null,
+    "plain_note": "Review: label acceptable as is; show label only.",
+    "todo_author": false,
+    "id": "N10",
+    "top_ten": true,
+    "source": "ch5 Table 5.1 row 10"
+   },
+   {
+    "n": 11,
+    "arabic": "الرحيم",
+    "name": "Ar-Rahim",
+    "label": "Meeting the needs of those in want",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N11",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 11"
+   },
+   {
+    "n": 12,
+    "arabic": "الرؤوف",
+    "name": "Ar-Ra'uf",
+    "label": "Tender compassion",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N12",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 12"
+   },
+   {
+    "n": 13,
+    "arabic": "البر",
+    "name": "Al-Barr",
+    "label": "Goodness and dutiful kindness",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N13",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 13"
+   },
+   {
+    "n": 14,
+    "arabic": "الكريم",
+    "name": "Al-Karim",
+    "label": "Generosity; pardoning when able, keeping promises",
+    "cluster": 2,
+    "plain": "Gives generously, forgives when able and keeps promises.",
+    "todo_author": false,
+    "id": "N14",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 14"
+   },
+   {
+    "n": 15,
+    "arabic": "الوهاب",
+    "name": "Al-Wahhab",
+    "label": "Giving without seeking a return",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N15",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 15"
+   },
+   {
+    "n": 16,
+    "arabic": "الرزاق",
+    "name": "Ar-Razzaq",
+    "label": "Care for people's livelihood, trusting Allah as Provider",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N16",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 16"
+   },
+   {
+    "n": 17,
+    "arabic": "المغني",
+    "name": "Al-Mughni",
+    "label": "Helping others become capable and self-reliant",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N17",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 17"
+   },
+   {
+    "n": 18,
+    "arabic": "الهادي",
+    "name": "Al-Hadi",
+    "label": "Guiding others toward what is right",
+    "cluster": 2,
+    "plain": null,
+    "todo_author": true,
+    "id": "N18",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 18"
+   },
+   {
+    "n": 19,
+    "arabic": "الحفيظ",
+    "name": "Al-Hafiz",
+    "label": "Guarding the trust, and oneself from anger and desire",
+    "cluster": 3,
+    "plain": "Protects what is entrusted to them and controls anger.",
+    "todo_author": false,
+    "id": "N19",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 19"
+   },
+   {
+    "n": 20,
+    "arabic": "الرقيب",
+    "name": "Ar-Raqib",
+    "label": "Vigilant self-monitoring before Allah",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": true,
+    "id": "N20",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 20"
+   },
+   {
+    "n": 21,
+    "arabic": "المهيمن",
+    "name": "Al-Muhaymin",
+    "label": "Protective oversight, beginning with one's own heart",
+    "cluster": 3,
+    "plain": "Checks their own motives before checking others'.",
+    "todo_author": false,
+    "id": "N21",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 21"
+   },
+   {
+    "n": 22,
+    "arabic": "الحسيب",
+    "name": "Al-Hasib",
+    "label": "Self-reckoning and accountability",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": true,
+    "id": "N22",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 22"
+   },
+   {
+    "n": 23,
+    "arabic": "المحصي",
+    "name": "Al-Muhsi",
+    "label": "Accurate measurement and honest records",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": true,
+    "id": "N23",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 23"
+   },
+   {
+    "n": 24,
+    "arabic": "الوكيل",
+    "name": "Al-Wakil",
+    "label": "Dependable trusteeship, with reliance on Allah",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": true,
+    "id": "N24",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 24"
+   },
+   {
+    "n": 25,
+    "arabic": "المقيت",
+    "name": "Al-Muqit",
+    "label": "Providing what sustains people and work",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": true,
+    "id": "N25",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 25"
+   },
+   {
+    "n": 26,
+    "arabic": "الوالي",
+    "name": "Al-Wali",
+    "label": "Responsible administration of affairs",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": true,
+    "id": "N26",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 26"
+   },
+   {
+    "n": 27,
+    "arabic": "الوارث",
+    "name": "Al-Warith",
+    "label": "Preparing successors; leaving a worthy legacy",
+    "cluster": 3,
+    "plain": null,
+    "todo_author": true,
+    "id": "N27",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 27"
+   },
+   {
+    "n": 28,
+    "arabic": "الجامع",
+    "name": "Al-Jami'",
+    "label": "Uniting people; joining outward conduct to inner truth",
+    "cluster": 3,
+    "plain": "Brings people together and acts consistently with what they say they believe.",
+    "todo_author": false,
+    "id": "N28",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 28"
+   },
+   {
+    "n": 29,
+    "arabic": "الودود",
+    "name": "Al-Wadud",
+    "label": "Love for people; wanting for them what one wants for oneself",
+    "cluster": 4,
+    "plain": "Wants for others what they want for themselves.",
+    "todo_author": false,
+    "id": "N29",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 29"
+   },
+   {
+    "n": 30,
+    "arabic": "اللطيف",
+    "name": "Al-Latif",
+    "label": "Gentle kindness and subtle care",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N30",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 30"
+   },
+   {
+    "n": 31,
+    "arabic": "السميع",
+    "name": "As-Sami'",
+    "label": "Listening",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N31",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 31"
+   },
+   {
+    "n": 32,
+    "arabic": "البصير",
+    "name": "Al-Basir",
+    "label": "Seeing people and situations truly",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N32",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 32"
+   },
+   {
+    "n": 33,
+    "arabic": "المجيب",
+    "name": "Al-Mujib",
+    "label": "Responsiveness to those who ask",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N33",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 33"
+   },
+   {
+    "n": 34,
+    "arabic": "الشكور",
+    "name": "Ash-Shakur",
+    "label": "Appreciation and recognition of others",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N34",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 34"
+   },
+   {
+    "n": 35,
+    "arabic": "الغفار",
+    "name": "Al-Ghaffar",
+    "label": "Covering others' faults; forgiving again and again",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N35",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 35"
+   },
+   {
+    "n": 36,
+    "arabic": "الغفور",
+    "name": "Al-Ghafur",
+    "label": "Readiness to forgive",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N36",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 36"
+   },
+   {
+    "n": 37,
+    "arabic": "العفو",
+    "name": "Al-'Afuww",
+    "label": "Pardoning wrongs completely",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N37",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 37"
+   },
+   {
+    "n": 38,
+    "arabic": "التواب",
+    "name": "At-Tawwab",
+    "label": "Accepting people's return; giving second chances",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N38",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 38"
+   },
+   {
+    "n": 39,
+    "arabic": "الولي",
+    "name": "Al-Waliyy",
+    "label": "Loyal ally and protector of the people of truth",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N39",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 39"
+   },
+   {
+    "n": 40,
+    "arabic": "المعز / المذل",
+    "name": "Al-Mu'izz & Al-Mudhill (paired)",
+    "label": "Honoring people; never using humiliation as a tool",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N40",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 40"
+   },
+   {
+    "n": 41,
+    "arabic": "الخافض / الرافع",
+    "name": "Al-Khafid & Ar-Rafi' (paired)",
+    "label": "Raising the truth and lowering falsehood",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N41",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 41"
+   },
+   {
+    "n": 42,
+    "arabic": "ذو الجلال والإكرام",
+    "name": "Dhul-Jalal wal-Ikram",
+    "label": "Dignity joined to honoring others",
+    "cluster": 4,
+    "plain": null,
+    "todo_author": true,
+    "id": "N42",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 42"
+   },
+   {
+    "n": 43,
+    "arabic": "الحكيم",
+    "name": "Al-Hakim",
+    "label": "Wisdom",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N43",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 43"
+   },
+   {
+    "n": 44,
+    "arabic": "العليم",
+    "name": "Al-'Alim",
+    "label": "Knowledge and a lifelong habit of learning",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N44",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 44"
+   },
+   {
+    "n": 45,
+    "arabic": "الخبير",
+    "name": "Al-Khabir",
+    "label": "Awareness of what is really happening, including in oneself",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N45",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 45"
+   },
+   {
+    "n": 46,
+    "arabic": "الرشيد",
+    "name": "Ar-Rashid",
+    "label": "Sound judgement; guiding affairs to the right course",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N46",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 46"
+   },
+   {
+    "n": 47,
+    "arabic": "النور",
+    "name": "An-Nur",
+    "label": "Clarity; being a source of light for others",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N47",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 47"
+   },
+   {
+    "n": 48,
+    "arabic": "الفتاح",
+    "name": "Al-Fattah",
+    "label": "Opening ways; solving hard problems",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N48",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 48"
+   },
+   {
+    "n": 49,
+    "arabic": "الواسع",
+    "name": "Al-Wasi'",
+    "label": "Breadth of knowledge and of character",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N49",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 49"
+   },
+   {
+    "n": 50,
+    "arabic": "المصور",
+    "name": "Al-Musawwir",
+    "label": "An accurate picture of the whole",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N50",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 50"
+   },
+   {
+    "n": 51,
+    "arabic": "البديع",
+    "name": "Al-Badi'",
+    "label": "Beneficial innovation",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N51",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 51"
+   },
+   {
+    "n": 52,
+    "arabic": "الأول / الآخر",
+    "name": "Al-Awwal & Al-Akhir (paired)",
+    "label": "Foresight: beginning with the end in view",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N52",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 52"
+   },
+   {
+    "n": 53,
+    "arabic": "الظاهر / الباطن",
+    "name": "Az-Zahir & Al-Batin (paired)",
+    "label": "Reading both the visible and the hidden",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N53",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 53"
+   },
+   {
+    "n": 54,
+    "arabic": "المبدئ / المعيد",
+    "name": "Al-Mubdi' & Al-Mu'id (paired)",
+    "label": "Initiating and renewing; continuous improvement",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N54",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 54"
+   },
+   {
+    "n": 55,
+    "arabic": "الباعث",
+    "name": "Al-Ba'ith",
+    "label": "Reviving others through knowledge",
+    "cluster": 5,
+    "plain": null,
+    "todo_author": true,
+    "id": "N55",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 55"
+   },
+   {
+    "n": 56,
+    "arabic": "المحيي / المميت",
+    "name": "Al-Muhyi & Al-Mumit (paired)",
+    "label": "Bringing people's potential to life (life and death are Allah's alone)",
+    "cluster": 5,
+    "plain": null,
+    "plain_note": "Review: label acceptable as is; show label only.",
+    "todo_author": false,
+    "id": "N56",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 56"
+   },
+   {
+    "n": 57,
+    "arabic": "القوي",
+    "name": "Al-Qawiyy",
+    "label": "Strength and capability for the task",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N57",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 57"
+   },
+   {
+    "n": 58,
+    "arabic": "المتين",
+    "name": "Al-Matin",
+    "label": "Firmness and steadiness",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N58",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 58"
+   },
+   {
+    "n": 59,
+    "arabic": "القادر / المقتدر",
+    "name": "Al-Qadir & Al-Muqtadir",
+    "label": "Capability and the discipline of execution",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N59",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 59"
+   },
+   {
+    "n": 60,
+    "arabic": "المقدم / المؤخر",
+    "name": "Al-Muqaddim & Al-Mu'akhkhir (paired)",
+    "label": "Prioritization and timing",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N60",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 60"
+   },
+   {
+    "n": 61,
+    "arabic": "القابض / الباسط",
+    "name": "Al-Qabid & Al-Basit (paired)",
+    "label": "Knowing when to restrain and when to expand",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N61",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 61"
+   },
+   {
+    "n": 62,
+    "arabic": "النافع / الضار / المانع",
+    "name": "An-Nafi', with Ad-Darr & Al-Mani'",
+    "label": "Being of benefit and preventing harm (harm and withholding by decree are Allah's)",
+    "cluster": 6,
+    "plain": "Makes things better and prevents harm.",
+    "todo_author": false,
+    "id": "N62",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 62"
+   },
+   {
+    "n": 63,
+    "arabic": "العزيز",
+    "name": "Al-'Aziz",
+    "label": "Dignity and strength; being relied on for what matters",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N63",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 63"
+   },
+   {
+    "n": 64,
+    "arabic": "الواجد",
+    "name": "Al-Wajid",
+    "label": "Resourcefulness",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N64",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 64"
+   },
+   {
+    "n": 65,
+    "arabic": "الماجد / المجيد",
+    "name": "Al-Mājid & Al-Majīd",
+    "label": "Nobility of deeds",
+    "cluster": 6,
+    "plain": null,
+    "todo_author": true,
+    "id": "N65",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 65"
+   },
+   {
+    "n": 66,
+    "arabic": "الصبور",
+    "name": "As-Sabur",
+    "label": "Patience",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": true,
+    "id": "N66",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 66"
+   },
+   {
+    "n": 67,
+    "arabic": "الحليم",
+    "name": "Al-Halim",
+    "label": "Forbearance",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": true,
+    "id": "N67",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 67"
+   },
+   {
+    "n": 68,
+    "arabic": "الحي",
+    "name": "Al-Hayy",
+    "label": "A living, awake heart",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": true,
+    "id": "N68",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 68"
+   },
+   {
+    "n": 69,
+    "arabic": "الباقي",
+    "name": "Al-Baqi",
+    "label": "Steadfast work for what endures",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": true,
+    "id": "N69",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 69"
+   },
+   {
+    "n": 70,
+    "arabic": "الصمد",
+    "name": "As-Samad",
+    "label": "Being a dependable refuge for others",
+    "cluster": 7,
+    "plain": "Others can depend on them in difficulty.",
+    "todo_author": false,
+    "id": "N70",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 70"
+   },
+   {
+    "n": 71,
+    "arabic": "العظيم",
+    "name": "Al-'Azim",
+    "label": "Weight of character that earns respect",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": true,
+    "id": "N71",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 71"
+   },
+   {
+    "n": 72,
+    "arabic": "الكبير",
+    "name": "Al-Kabir",
+    "label": "Excellence that overflows to benefit others",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": true,
+    "id": "N72",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 72"
+   },
+   {
+    "n": 73,
+    "arabic": "العلي / المتعال",
+    "name": "Al-'Aliyy & Al-Muta'ali",
+    "label": "High aspiration with humility before the Most High",
+    "cluster": 7,
+    "plain": null,
+    "todo_author": true,
+    "id": "N73",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 73"
+   },
+   {
+    "n": 74,
+    "arabic": "الجليل",
+    "name": "Al-Jalil",
+    "label": "Inner beauty of character",
+    "cluster": 7,
+    "plain": "Their character is attractive to be around.",
+    "todo_author": false,
+    "id": "N74",
+    "top_ten": false,
+    "source": "ch5 Table 5.1 row 74"
+   }
+  ],
+  "warnings": [
+   {
+    "id": "AW1",
+    "table52": 1,
+    "name": "Allah (الله)",
+    "prompt": "Treating oneself, an office or a cause as an object of ultimate devotion",
+    "allah_only": "The proper Name of the One worthy of worship; no share in its meaning",
+    "human_share": "Ta'alluh: becoming wholly devoted to Allah",
+    "source": "ch5 Table 5.2 row 1 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW2",
+    "table52": 2,
+    "name": "Al-Mutakabbir (المتكبر)",
+    "prompt": "Arrogance: disdaining truth and holding people in contempt",
+    "allah_only": "All greatness belongs to Allah alone",
+    "human_share": "Disdaining what distracts from Allah; humility before people",
+    "source": "ch5 Table 5.2 row 2 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW3",
+    "table52": 3,
+    "name": "Al-Jabbar (الجبار)",
+    "prompt": "Tyranny: forcing and breaking people to one's will",
+    "allah_only": "Compels all and is compelled by none",
+    "human_share": "Mending what is broken; drawing others by example, not force",
+    "source": "ch5 Table 5.2 row 3 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW4",
+    "table52": 4,
+    "name": "Al-Qahhar (القهار)",
+    "prompt": "Domination: crushing rivals and dissent",
+    "allah_only": "The Subduer of all; there is only one",
+    "human_share": "Subduing one's own ego and desires",
+    "source": "ch5 Table 5.2 row 4 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW5",
+    "table52": 5,
+    "name": "Al-Malik & Malik al-Mulk (الملك / مالك الملك)",
+    "prompt": "Acting as owner of people and institutions rather than trustee",
+    "allah_only": "Absolute sovereignty, needing nothing",
+    "human_share": "Mastery of one's own self; one's realm is oneself",
+    "source": "ch5 Table 5.2 row 5 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW6",
+    "table52": 6,
+    "name": "Al-Khaliq & Al-Bari' (الخالق / البارئ)",
+    "prompt": "Claiming sole authorship of all success",
+    "allah_only": "Creating from nothing",
+    "human_share": "Originating beneficial practices, in a remote sense only",
+    "source": "ch5 Table 5.2 row 6 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW7",
+    "table52": 7,
+    "name": "Al-Ghaniyy (الغني)",
+    "prompt": "Imagining one needs no one: no counsel, no team, not even Allah",
+    "allah_only": "Free of all need",
+    "human_share": "Contentment; needing nothing but Allah",
+    "source": "ch5 Table 5.2 row 7 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW8",
+    "table52": 8,
+    "name": "Al-Qayyum (القيوم)",
+    "prompt": "Making oneself indispensable; refusing to build successors",
+    "allah_only": "Self-subsisting; everything subsists through Him",
+    "human_share": "Independence from all but Allah",
+    "source": "ch5 Table 5.2 row 8 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW9",
+    "table52": 9,
+    "name": "Al-Wahid (الواحد)",
+    "prompt": "Demanding to be the only voice or center of power",
+    "allah_only": "Absolute Oneness, without peer",
+    "human_share": "Relative excellence among peers, never absolute",
+    "source": "ch5 Table 5.2 row 9 (prompt = 'The failing: claiming it' column, verbatim)"
+   },
+   {
+    "id": "AW10",
+    "table52": 10,
+    "name": "Al-Muntaqim (caution) (المنتقم)",
+    "prompt": "Personal revenge dressed up as justice",
+    "allah_only": "Requites wrongdoers with perfect justice",
+    "human_share": "Directing 'vengeance' only at the ego and at Allah's enemies; the Prophet never took revenge for himself",
+    "source": "ch5 Table 5.2 row 10 (prompt = 'The failing: claiming it' column, verbatim)"
+   }
+  ]
+ }
+}</script>
+<script>/* The Trustee Leader assessment — pure scoring, dates, files. No DOM. */
+(function (root, factory) {
+  "use strict";
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.TLA = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  var CONFIG = {
+    EPS: 1e-9,
+    BAR: 4.5,
+    SCHEMA_VERSION: 1,
+    CONTENT_VERSION: "1.0",
+    KIND_ASSESSMENT: "trustee-leader-assessment/assessment",
+    KIND_SETUP: "trustee-leader-assessment/setup",
+    KIND_RESPONSE: "trustee-leader-assessment/response",
+    KIND_SUMMARY: "trustee-leader-assessment/summary",
+    MIN_RATERS: 3,
+    BLIND_GAP: 1,
+    MAJOR_GAP: 2,
+    PRIORITY_SELF_MAX: 2,
+    PRIORITY_TEAM_MIN: 4,
+    LIVE_RAW: 4,
+    MAX_BLIND: 5,
+    MAX_HIDDEN: 4,
+    MAX_SNAPSHOTS: 3,
+    MAX_STRENGTHS: 3,
+    MAX_GAPS: 3,
+    MAX_NAMES: 3,
+    TOP_TEN_MIN: 5,
+    TEAM_NEED_OF_6: 4,
+    TEAM_NEED_OF_7: 5,
+    SCALE_MIN: 1,
+    SCALE_MAX: 5,
+    INDEX_KEY: "tla.v1.index",
+    CURRENT_KEY: "tla.v1.current",
+    ASSESSMENT_PREFIX: "tla.v1.assessment.",
+    RATER_PREFIX: "tla.v1.rater.",
+    RETAKE_MONTHS_MIN: 6,
+    RETAKE_MONTHS_MAX: 12,
+    CHECKIN_DAYS: [30, 60, 90]
+  };
+
+  function trunc2(x) {
+    return (Math.floor(x * 100 + CONFIG.EPS) / 100).toFixed(2);
+  }
+
+  function meets(x, threshold) {
+    return x >= threshold - CONFIG.EPS;
+  }
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function localISODate(d) {
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  function todayISO() {
+    return localISODate(new Date());
+  }
+
+  function parseISODate(iso) {
+    if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    var y = Number(iso.slice(0, 4));
+    var m = Number(iso.slice(5, 7));
+    var d = Number(iso.slice(8, 10));
+    var dt = new Date(y, m - 1, d, 12, 0, 0, 0);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function isISODate(iso) {
+    return parseISODate(iso) !== null;
+  }
+
+  function addDays(iso, n) {
+    var dt = parseISODate(iso);
+    if (!dt) return "";
+    return localISODate(new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n, 12, 0, 0, 0));
+  }
+
+  function addMonths(iso, n) {
+    var dt = parseISODate(iso);
+    if (!dt) return "";
+    var total = dt.getMonth() + n;
+    var ty = dt.getFullYear() + Math.floor(total / 12);
+    var tm = ((total % 12) + 12) % 12;
+    var dim = new Date(ty, tm + 1, 0, 12, 0, 0, 0).getDate();
+    var day = Math.min(dt.getDate(), dim);
+    return localISODate(new Date(ty, tm, day, 12, 0, 0, 0));
+  }
+
+  function fullMonths(fromIso, toIso) {
+    if (!isISODate(fromIso) || !isISODate(toIso) || toIso < fromIso) return 0;
+    var n = 0;
+    while (n < 2400 && addMonths(fromIso, n + 1) <= toIso) n += 1;
+    return n;
+  }
+
+  function randomId() {
+    var arr = new Uint8Array(16);
+    var c = typeof globalThis !== "undefined" ? globalThis.crypto : null;
+    if (c && c.getRandomValues) c.getRandomValues(arr);
+    else require("crypto").randomFillSync(arr);
+    var s = "";
+    for (var i = 0; i < arr.length; i += 1) {
+      var hex = arr[i].toString(16);
+      s += hex.length < 2 ? "0" + hex : hex;
+    }
+    return s;
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isHexId(value) {
+    return typeof value === "string" && /^[0-9a-fA-F]{32}$/.test(value);
+  }
+
+  function isScale(value) {
+    return typeof value === "number" && Number.isInteger(value) &&
+      value >= CONFIG.SCALE_MIN && value <= CONFIG.SCALE_MAX;
+  }
+
+  function asString(value, max) {
+    if (typeof value !== "string") return "";
+    return value.slice(0, max || 2000);
+  }
+
+  function indexContent(content) {
+    var items = Object.create(null);
+    content.part_a.items.forEach(function (item) { items[item.id] = item; });
+    var essentials = content.part_b.essentials.slice();
+    essentials.forEach(function (item) {
+      items[item.id] = {
+        id: item.id,
+        reverse: false,
+        self: item.label,
+        rater: item.rater_question || item.label,
+        level: null,
+        table52: null,
+        essential: item
+      };
+    });
+    var attributes = content.part_b.attributes.slice();
+    attributes.forEach(function (item) { items[item.id] = item; });
+    var warnings = content.part_b.warnings.slice();
+    warnings.forEach(function (item) { items[item.id] = item; });
+    var levels = Object.create(null);
+    content.part_a.levels.forEach(function (level) { levels[level.level] = level; });
+    var orderA = content.part_a.display_order_A.slice();
+    var orderW = content.part_a.display_order_W.slice();
+    var partAIds = orderA.concat(orderW);
+    var quickIds = partAIds.concat(essentials.map(function (item) { return item.id; }));
+    var fullIds = quickIds.concat(attributes.map(function (item) { return item.id; }), warnings.map(function (item) { return item.id; }));
+    var allow = Object.create(null);
+    fullIds.forEach(function (id) { allow[id] = true; });
+    var quickSet = Object.create(null);
+    quickIds.forEach(function (id) { quickSet[id] = true; });
+    var awByTable = Object.create(null);
+    warnings.forEach(function (item) { awByTable[item.table52] = item; });
+    return {
+      content: content,
+      items: items,
+      levels: levels,
+      orderA: orderA,
+      orderW: orderW,
+      partAIds: partAIds,
+      essentials: essentials,
+      attributes: attributes,
+      warnings: warnings,
+      clusters: content.part_b.clusters.slice(),
+      quickIds: quickIds,
+      fullIds: fullIds,
+      allow: allow,
+      quickSet: quickSet,
+      awByTable: awByTable
+    };
+  }
+
+  function effective(item, raw) {
+    if (raw == null || raw === "DK") return null;
+    return item && item.reverse ? (CONFIG.SCALE_MAX + CONFIG.SCALE_MIN) - raw : raw;
+  }
+
+  function levelNeed(mode, count) {
+    if (mode === "self") return count;
+    return count === 7 ? CONFIG.TEAM_NEED_OF_7 : CONFIG.TEAM_NEED_OF_6;
+  }
+
+  function scoreLevels(stat, mode, idx) {
+    var established = 0;
+    var blocked = false;
+    var status = {};
+    var avg = {};
+    var scoredCount = {};
+    var liveIds = {};
+    for (var L = 1; L <= 5; L += 1) {
+      var ids = idx.levels[L].item_ids;
+      var m = ids.length;
+      var scored = [];
+      var live = [];
+      for (var i = 0; i < ids.length; i += 1) {
+        var id = ids[i];
+        var cell = stat[id];
+        var item = idx.items[id];
+        if (cell && cell.mean != null) {
+          scored.push(id);
+          if (item.reverse && meets(cell.mean, CONFIG.LIVE_RAW)) live.push(id);
+        }
+      }
+      var need = levelNeed(mode, m);
+      scoredCount[L] = { n: scored.length, m: m, need: need };
+      liveIds[L] = live;
+      if (scored.length < need) {
+        status[L] = "unscored";
+        avg[L] = null;
+        blocked = true;
+      } else {
+        var sum = 0;
+        for (var j = 0; j < scored.length; j += 1) {
+          sum += effective(idx.items[scored[j]], stat[scored[j]].mean);
+        }
+        avg[L] = sum / scored.length;
+        if (meets(avg[L], CONFIG.BAR)) {
+          if (blocked) status[L] = "blocked";
+          else if (live.length) {
+            status[L] = "established_with_warning";
+            established = L;
+          } else {
+            status[L] = "established";
+            established = L;
+          }
+        } else {
+          status[L] = "not_established";
+          blocked = true;
+        }
+      }
+    }
+    return { established: established, status: status, avg: avg, scoredCount: scoredCount, liveIds: liveIds };
+  }
+
+  function statFromAnswers(ids, answers, idx) {
+    var stat = Object.create(null);
+    ids.forEach(function (id) {
+      var value = answers ? answers[id] : undefined;
+      if (isScale(value)) stat[id] = { mean: value, n: 1 };
+      else stat[id] = { mean: null, n: 0 };
+    });
+    return stat;
+  }
+
+  function statFromSummary(ids, summary) {
+    var stat = Object.create(null);
+    ids.forEach(function (id) {
+      var cell = summary && summary.items ? summary.items[id] : null;
+      if (cell && isScaleCount(cell) && cell.n >= CONFIG.MIN_RATERS) {
+        stat[id] = { mean: cell.sum / cell.n, n: cell.n, sum: cell.sum };
+      } else {
+        stat[id] = { mean: null, n: cell && isScaleCount(cell) ? cell.n : 0, sum: cell && isScaleCount(cell) ? cell.sum : 0 };
+      }
+    });
+    return stat;
+  }
+
+  function isScaleCount(cell) {
+    return cell && typeof cell.n === "number" && Number.isInteger(cell.n) &&
+      typeof cell.sum === "number" && Number.isInteger(cell.sum);
+  }
+
+  function missingPartA(answers, idx) {
+    return idx.partAIds.filter(function (id) { return !isScale(answers && answers[id]); });
+  }
+
+  function partANumber(id, idx) {
+    var a = idx.orderA.indexOf(id);
+    if (a >= 0) return String(a + 1);
+    return id;
+  }
+
+  function liveWarnings(stat, idx) {
+    var list = [];
+    idx.orderW.forEach(function (id) {
+      var cell = stat[id];
+      var item = idx.items[id];
+      if (cell && cell.mean != null && meets(cell.mean, CONFIG.LIVE_RAW)) {
+        list.push({
+          id: id,
+          level: item.level,
+          raw: cell.mean,
+          statement: item.self,
+          item: item
+        });
+      }
+    });
+    return list;
+  }
+
+  function sortLive(list) {
+    return list.slice().sort(function (a, b) {
+      if (Math.abs(a.raw - b.raw) > CONFIG.EPS) return b.raw - a.raw;
+      if (a.level !== b.level) return a.level - b.level;
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return 0;
+    });
+  }
+
+  function warningOnOrBelow(live, established) {
+    if (established < 1) return false;
+    for (var i = 0; i < live.length; i += 1) {
+      if (live[i].level <= established) return true;
+    }
+    return false;
+  }
+
+  function headlines(scored, live, idx, voice) {
+    var lines = [];
+    var N = scored.established;
+    if (N >= 1) {
+      var name = idx.levels[N].name;
+      var line = voice === "team"
+        ? "Your team's view: Level " + N + ", " + name
+        : "Your established level: Level " + N + ", " + name;
+      if (warningOnOrBelow(live, N)) line += " (established, with a warning)";
+      lines.push(line);
+      if (N < 5) {
+        lines.push("Next: Level " + (N + 1) + ", " + idx.levels[N + 1].name + ".");
+        if (scored.status[N + 1] === "unscored") {
+          lines.push("Level " + (N + 1) + " could not be scored: not enough answers.");
+        }
+      } else {
+        lines.push("Level 5 is preparation, not achievement. Its questions ask whether you are ready to hand the trust on.");
+      }
+    } else if (scored.status[1] === "unscored") {
+      var c = scored.scoredCount[1];
+      lines.push("Not enough answers to score Level 1 (" + c.n + " of " + c.m + " items scored; " + c.need + " needed).");
+    } else {
+      lines.push("You are working toward Level 1, which is where every leader begins.");
+    }
+    return lines;
+  }
+
+  function firstBlockingLevel(scored) {
+    for (var L = 1; L <= 5; L += 1) {
+      var s = scored.status[L];
+      if (s !== "established" && s !== "established_with_warning") return L;
+    }
+    return null;
+  }
+
+  function blockedNote(scored) {
+    var k = firstBlockingLevel(scored);
+    var j = null;
+    for (var L = 1; L <= 5; L += 1) {
+      if (scored.status[L] === "blocked") { j = L; break; }
+    }
+    if (j == null || k == null) return "";
+    return "A high Level " + j + " average sitting on an unestablished Level " + k + " is not Level " + j + ". It means Level " + k + " is where the work is.";
+  }
+
+  function barText(scored, level) {
+    var s = scored.status[level];
+    var c = scored.scoredCount[level];
+    if (s === "established") return "Established";
+    if (s === "established_with_warning") return "Established, with a warning";
+    if (s === "not_established") {
+      return "Not yet. Average " + trunc2(scored.avg[level]) + "; a level is established at 4.50 or higher.";
+    }
+    if (s === "blocked") {
+      return "Not counted yet: Level " + firstBlockingLevel(scored) + " is not established.";
+    }
+    return "Not enough answers to score this level (" + c.n + " of " + c.m + " items scored; " + c.need + " needed).";
+  }
+
+  function basedOnText(scored, level) {
+    var c = scored.scoredCount[level];
+    if (scored.status[level] === "unscored") return "";
+    if (c.n < c.m) return "based on " + c.n + " of " + c.m + " items";
+    return "";
+  }
+
+  function scaleWord(raw, scale) {
+    if (raw == null) return "";
+    for (var i = 0; i < scale.length; i += 1) {
+      if (Math.abs(raw - scale[i].value) <= CONFIG.EPS) return scale[i].label;
+    }
+    return trunc2(raw);
+  }
+
+  function strengthsAndGaps(stat, idx) {
+    var rows = [];
+    idx.orderA.forEach(function (id, index) {
+      var cell = stat[id];
+      if (!cell || cell.mean == null) return;
+      rows.push({
+        id: id,
+        display: index + 1,
+        eff: effective(idx.items[id], cell.mean),
+        statement: idx.items[id].self,
+        raw: cell.mean
+      });
+    });
+    function tie(a, b) {
+      if (Math.abs(a.eff - b.eff) <= CONFIG.EPS) return a.display - b.display;
+      return 0;
+    }
+    var strengths = rows.filter(function (row) { return meets(row.eff, CONFIG.BAR); })
+      .sort(function (a, b) {
+        var t = tie(a, b);
+        if (t) return t;
+        return b.eff - a.eff;
+      })
+      .slice(0, CONFIG.MAX_STRENGTHS);
+    var gaps = rows.filter(function (row) { return !meets(row.eff, CONFIG.BAR); })
+      .sort(function (a, b) {
+        var t = tie(a, b);
+        if (t) return t;
+        return a.eff - b.eff;
+      })
+      .slice(0, CONFIG.MAX_GAPS);
+    return { strengths: strengths, gaps: gaps };
+  }
+
+  function gapLabel(entry) {
+    if (entry.priority) return "Priority blind spot";
+    if (meets(entry.gap, CONFIG.MAJOR_GAP)) return "Major blind spot (2 or more points)";
+    if (meets(entry.gap, CONFIG.BLIND_GAP)) return "Blind spot worth discussing (1 point or more)";
+    return "Hidden strength";
+  }
+
+  function analyzeGaps(selfStat, teamStat, idx) {
+    var ids = idx.partAIds.concat(idx.essentials.map(function (item) { return item.id; }));
+    var blind = [];
+    var hidden = [];
+    ids.forEach(function (id) {
+      var selfCell = selfStat[id];
+      var teamCell = teamStat[id];
+      if (!selfCell || !teamCell || selfCell.mean == null || teamCell.mean == null) return;
+      var item = idx.items[id];
+      var gap = effective(item, selfCell.mean) - effective(item, teamCell.mean);
+      var priority = !!(item.reverse && selfCell.mean <= CONFIG.PRIORITY_SELF_MAX + CONFIG.EPS && meets(teamCell.mean, CONFIG.PRIORITY_TEAM_MIN));
+      var entry = {
+        id: id,
+        gap: gap,
+        abs: Math.abs(gap),
+        priority: priority,
+        selfRaw: selfCell.mean,
+        teamRaw: teamCell.mean,
+        level: item.level,
+        statement: item.self
+      };
+      if (meets(gap, CONFIG.BLIND_GAP)) blind.push(entry);
+      else if (gap <= -CONFIG.BLIND_GAP + CONFIG.EPS) hidden.push(entry);
+    });
+    function byAbsThenId(a, b) {
+      if (Math.abs(a.abs - b.abs) > CONFIG.EPS) return b.abs - a.abs;
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return 0;
+    }
+    blind.sort(function (a, b) {
+      if (a.priority !== b.priority) return a.priority ? -1 : 1;
+      return byAbsThenId(a, b);
+    });
+    hidden.sort(byAbsThenId);
+    return {
+      blind: blind.slice(0, CONFIG.MAX_BLIND),
+      hidden: hidden.slice(0, CONFIG.MAX_HIDDEN)
+    };
+  }
+
+  function ratedValue(answers, id) {
+    var value = answers ? answers[id] : undefined;
+    return isScale(value) ? value : null;
+  }
+
+  function profile(answers, teamStat, idx) {
+    var essentials = idx.essentials.map(function (item) {
+      var teamCell = teamStat ? teamStat[item.id] : null;
+      return {
+        id: item.id,
+        label: item.label,
+        names: item.names,
+        red_flag: item.red_flag,
+        self: ratedValue(answers, item.id),
+        team: teamCell && teamCell.mean != null ? teamCell.mean : null
+      };
+    });
+    var essentialsSorted = essentials.slice().sort(function (a, b) {
+      var av = a.self == null ? 99 : a.self;
+      var bv = b.self == null ? 99 : b.self;
+      if (av !== bv) return av - bv;
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return 0;
+    });
+    var clusters = idx.clusters.map(function (cluster) {
+      var attrs = idx.attributes.filter(function (item) { return item.cluster === cluster.id; });
+      var vals = [];
+      attrs.forEach(function (item) {
+        var value = ratedValue(answers, item.id);
+        if (value != null) vals.push(value);
+      });
+      var need = Math.ceil(attrs.length / 2);
+      var avg = vals.length >= need ? vals.reduce(function (sum, value) { return sum + value; }, 0) / vals.length : null;
+      return {
+        id: cluster.id,
+        name: cluster.name,
+        description: cluster.description,
+        size: attrs.length,
+        rated: vals.length,
+        need: need,
+        avg: avg
+      };
+    });
+    var topAttrs = idx.attributes.filter(function (item) { return item.top_ten; });
+    var topVals = [];
+    topAttrs.forEach(function (item) {
+      var value = ratedValue(answers, item.id);
+      if (value != null) topVals.push(value);
+    });
+    var topTen = topVals.length >= CONFIG.TOP_TEN_MIN
+      ? topVals.reduce(function (sum, value) { return sum + value; }, 0) / topVals.length
+      : null;
+    var ratedAttrs = [];
+    idx.attributes.forEach(function (item) {
+      var value = ratedValue(answers, item.id);
+      if (value != null) ratedAttrs.push({ id: item.id, n: item.n, name: item.name, label: item.label, value: value });
+    });
+    var lowest = ratedAttrs.slice().sort(function (a, b) { return a.value - b.value || a.n - b.n; }).slice(0, 5);
+    var highest = ratedAttrs.slice().sort(function (a, b) { return b.value - a.value || a.n - b.n; }).slice(0, 5);
+    var audit = idx.warnings.map(function (item) {
+      var raw = ratedValue(answers, item.id);
+      return {
+        id: item.id,
+        name: item.name,
+        prompt: item.prompt,
+        human_share: item.human_share,
+        raw: raw,
+        live: raw != null && meets(raw, CONFIG.LIVE_RAW)
+      };
+    });
+    return {
+      essentials: essentials,
+      essentialsSorted: essentialsSorted,
+      clusters: clusters,
+      topTen: topTen,
+      topTenRated: topVals.length,
+      lowest: lowest,
+      highest: highest,
+      warnings: audit,
+      anyEssential: essentials.some(function (item) { return item.self != null || item.team != null; }),
+      anyAttribute: ratedAttrs.length > 0,
+      anyAudit: audit.some(function (item) { return item.raw != null; })
+    };
+  }
+
+  function humanShareFor(item, idx) {
+    if (!item || !item.table52 || !item.table52.length) return null;
+    var row = idx.awByTable[item.table52[0]];
+    return row ? row.human_share : null;
+  }
+
+  function betterFocus(cand, best) {
+    if (!best) return true;
+    if (cand.eff < best.eff - CONFIG.EPS) return true;
+    if (best.eff < cand.eff - CONFIG.EPS) return false;
+    if (best.item.reverse && !cand.item.reverse) return true;
+    return false;
+  }
+
+  function buildPlan(stat, answers, idx) {
+    var scored = scoreLevels(stat, stat.__mode || "self", idx);
+    var live = sortLive(liveWarnings(stat, idx));
+    var target = Math.min(scored.established + 1, 5);
+    var focuses = [];
+    if (live.length) {
+      var first = live[0];
+      focuses.push({
+        type: "STOP",
+        itemId: first.id,
+        statement: first.statement,
+        why: "Live warning sign to work on first (Level " + first.level + ").",
+        humanShare: humanShareFor(first.item, idx),
+        level: first.level,
+        raw: first.raw
+      });
+    }
+    var ids = idx.levels[target].item_ids;
+    var best = null;
+    var skip = focuses.length ? focuses[0].itemId : "";
+    for (var i = 0; i < ids.length; i += 1) {
+      var id = ids[i];
+      if (id === skip) continue;
+      var cell = stat[id];
+      if (!cell || cell.mean == null) continue;
+      var eff = effective(idx.items[id], cell.mean);
+      if (meets(eff, CONFIG.SCALE_MAX)) continue;
+      var cand = { id: id, eff: eff, item: idx.items[id] };
+      if (betterFocus(cand, best)) best = cand;
+    }
+    if (best) {
+      var isStop = !!best.item.reverse;
+      var avg = scored.avg[target];
+      var why = "Lowest-scoring behavior on Level " + target;
+      if (avg != null) why += " (average " + trunc2(avg) + " so far).";
+      else why += ".";
+      focuses.push({
+        type: isStop ? "STOP" : "PRACTICE",
+        itemId: best.id,
+        statement: best.item.self,
+        why: why,
+        humanShare: isStop ? humanShareFor(best.item, idx) : null,
+        level: best.item.level,
+        raw: stat[best.id].mean,
+        eff: best.eff
+      });
+    }
+    var namesBlock = namesFocus(target, answers, focuses, idx);
+    if (namesBlock) focuses.push(namesBlock);
+    var used = Object.create(null);
+    focuses.forEach(function (focus) {
+      if (focus.itemId) used[focus.itemId] = true;
+    });
+    var also = live.filter(function (item) { return !used[item.id]; });
+    return {
+      established: scored.established,
+      target: target,
+      scored: scored,
+      live: live,
+      focuses: focuses,
+      also: also,
+      reflections: idx.levels[target].reflection.slice()
+    };
+  }
+
+  function namesFocus(target, answers, focuses, idx) {
+    var level = idx.levels[target];
+    var practice = null;
+    for (var p = 0; p < focuses.length; p += 1) {
+      if (focuses[p].type === "PRACTICE" || (p > 0 && focuses[p].statement)) practice = focuses[p];
+    }
+    var practiceStatement = "";
+    for (var q = 0; q < focuses.length; q += 1) {
+      if (focuses[q].type === "PRACTICE") practiceStatement = focuses[q].statement;
+    }
+    var rated = [];
+    var any = false;
+    level.names.forEach(function (name) {
+      var id = "N" + name.attr;
+      var value = ratedValue(answers, id);
+      if (value != null) any = true;
+      if (value != null && value < CONFIG.SCALE_MAX) {
+        rated.push({ label: name.label, attr: name.attr, id: id, value: value, item_ids: name.item_ids.slice() });
+      }
+    });
+    if (!any) {
+      return {
+        type: "NAMES",
+        mode: "unrated",
+        why: "No Part B rating yet for the Names on Level " + target + ".",
+        labels: level.names.map(function (name) { return name.label; }),
+        groups: []
+      };
+    }
+    rated.sort(function (a, b) { return a.value - b.value || a.attr - b.attr; });
+    var top = rated.slice(0, CONFIG.MAX_NAMES);
+    if (!top.length) return null;
+    var groups = [];
+    top.forEach(function (name) {
+      var key = name.item_ids.join("|");
+      var found = null;
+      for (var i = 0; i < groups.length; i += 1) {
+        if (groups[i].key === key) found = groups[i];
+      }
+      if (found) found.names.push(name);
+      else groups.push({ key: key, names: [name], item_ids: name.item_ids.slice() });
+    });
+    var practiceStep = 0;
+    for (var s = 0; s < focuses.length; s += 1) {
+      if (focuses[s].statement === practiceStatement && practiceStatement) practiceStep = s + 1;
+    }
+    return {
+      type: "NAMES",
+      mode: "rated",
+      why: "Lowest-rated Names on Level " + target + ".",
+      labels: [],
+      groups: groups.map(function (group) {
+        var statements = group.item_ids.map(function (id) { return idx.items[id] ? idx.items[id].self : ""; }).filter(Boolean);
+        var same = statements.length === 1 && statements[0] === practiceStatement && practiceStatement !== "";
+        return {
+          labels: group.names.map(function (name) { return name.label; }),
+          names: group.names,
+          statements: statements,
+          sameAs: same ? practiceStep : 0,
+          empty: group.item_ids.length === 0
+        };
+      })
+    };
+  }
+
+  function baseSelfAnswers(idx) {
+    var answers = Object.create(null);
+    idx.orderA.forEach(function (id) { answers[id] = 5; });
+    idx.orderW.forEach(function (id) { answers[id] = 1; });
+    return answers;
+  }
+
+  function copyAnswers(answers, allow) {
+    var out = Object.create(null);
+    if (!answers || typeof answers !== "object") return out;
+    Object.keys(answers).forEach(function (id) {
+      if (!allow[id]) return;
+      if (isScale(answers[id])) out[id] = answers[id];
+    });
+    return out;
+  }
+
+  function normalizePlan(plan) {
+    var src = plan && typeof plan === "object" ? plan : {};
+    var edits = Object.create(null);
+    if (src.behaviorEdits && typeof src.behaviorEdits === "object") {
+      Object.keys(src.behaviorEdits).forEach(function (id) {
+        if (typeof src.behaviorEdits[id] === "string") edits[id] = src.behaviorEdits[id].slice(0, 2000);
+      });
+    }
+    function checkin(node) {
+      if (typeof node === "string") return { did: node.slice(0, 2000), notice: "" };
+      var srcNode = node && typeof node === "object" ? node : {};
+      return { did: asString(srcNode.did), notice: asString(srcNode.notice) };
+    }
+    var checkins = src.checkins && typeof src.checkins === "object" ? src.checkins : {};
+    var rerate = Object.create(null);
+    if (src.rerate && typeof src.rerate === "object") {
+      Object.keys(src.rerate).forEach(function (id) {
+        if (isScale(src.rerate[id])) rerate[id] = src.rerate[id];
+      });
+    }
+    function scaleMap(map) {
+      var out = Object.create(null);
+      if (!map || typeof map !== "object") return out;
+      Object.keys(map).forEach(function (id) {
+        if (isScale(map[id])) out[id] = map[id];
+      });
+      return out;
+    }
+    var lastRerate = null;
+    if (src.lastRerate && typeof src.lastRerate === "object" && isISODate(src.lastRerate.date)) {
+      lastRerate = {
+        date: src.lastRerate.date,
+        before: scaleMap(src.lastRerate.before),
+        after: scaleMap(src.lastRerate.after)
+      };
+    }
+    return {
+      behaviorEdits: edits,
+      commitments: asString(src.commitments, 4000),
+      mentor: asString(src.mentor, 500),
+      checkins: {
+        d30: checkin(checkins.d30),
+        d60: checkin(checkins.d60),
+        d90: checkin(checkins.d90)
+      },
+      chosen: asString(src.chosen, 80),
+      rerate: rerate,
+      lastRerate: lastRerate
+    };
+  }
+
+  function normalizeSnapshots(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    list.forEach(function (snap) {
+      if (!snap || typeof snap !== "object") return;
+      if (!isISODate(snap.date)) return;
+      if (typeof snap.level !== "number" || !Number.isInteger(snap.level) || snap.level < 0 || snap.level > 5) return;
+      var avgs = {};
+      for (var L = 1; L <= 5; L += 1) {
+        var value = snap.avgs ? snap.avgs[L] : null;
+        if (value == null && snap.avgs) value = snap.avgs[String(L)];
+        avgs[L] = typeof value === "number" && isFinite(value) ? value : null;
+      }
+      var answers = Object.create(null);
+      if (snap.answers && typeof snap.answers === "object") {
+        Object.keys(snap.answers).forEach(function (id) {
+          if (isScale(snap.answers[id])) answers[id] = snap.answers[id];
+        });
+      }
+      out.push({ date: snap.date, level: snap.level, avgs: avgs, answers: answers });
+    });
+    return out.slice(-CONFIG.MAX_SNAPSHOTS);
+  }
+
+  function summaryShape(raw, idx) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { ok: false, message: "This file could not be read." };
+    if (raw.kind !== CONFIG.KIND_SUMMARY) return { ok: false, message: "This file is not the right kind of file." };
+    if (typeof raw.schemaVersion !== "number" || raw.schemaVersion > CONFIG.SCHEMA_VERSION || raw.schemaVersion < 1) {
+      return { ok: false, message: "This file uses a newer format than this page understands." };
+    }
+    if (!isHexId(raw.assessmentId)) return { ok: false, message: "This file does not have a valid assessment id." };
+    if (typeof raw.raterCount !== "number" || !Number.isInteger(raw.raterCount) || raw.raterCount < CONFIG.MIN_RATERS) {
+      return { ok: false, message: "A team summary needs at least 3 raters." };
+    }
+    if (!raw.items || typeof raw.items !== "object" || Array.isArray(raw.items)) {
+      return { ok: false, message: "A count in this summary is not valid." };
+    }
+    var items = Object.create(null);
+    var keys = Object.keys(raw.items);
+    for (var i = 0; i < keys.length; i += 1) {
+      if (!idx.quickSet[keys[i]]) return { ok: false, message: "This file contains an unknown item." };
+    }
+    for (var q = 0; q < idx.quickIds.length; q += 1) {
+      var id = idx.quickIds[q];
+      var cell = raw.items[id];
+      if (!cell || typeof cell.n !== "number" || !Number.isInteger(cell.n) || typeof cell.sum !== "number" || !Number.isInteger(cell.sum)) {
+        return { ok: false, message: "A count in this summary is not valid." };
+      }
+      if (cell.n < 0 || cell.n > raw.raterCount || cell.sum < cell.n || cell.sum > CONFIG.SCALE_MAX * cell.n) {
+        return { ok: false, message: "A count in this summary is not valid." };
+      }
+      items[id] = { n: cell.n, sum: cell.sum };
+    }
+    return {
+      ok: true,
+      data: {
+        kind: CONFIG.KIND_SUMMARY,
+        schemaVersion: CONFIG.SCHEMA_VERSION,
+        contentVersion: asString(raw.contentVersion, 20) || CONFIG.CONTENT_VERSION,
+        assessmentId: raw.assessmentId.toLowerCase(),
+        raterCount: raw.raterCount,
+        items: items
+      }
+    };
+  }
+
+  function normalize(raw, idx) {
+    var src = raw && typeof raw === "object" ? raw : {};
+    var team = null;
+    if (src.team_summary && typeof src.team_summary === "object") {
+      var checked = summaryShape(src.team_summary, idx);
+      if (checked.ok && checked.data.assessmentId === String(src.assessmentId || "").toLowerCase()) team = checked.data;
+    }
+    var date = isISODate(src.date) ? src.date : todayISO();
+    var length = src.length === "full" ? "full" : "quick";
+    return {
+      kind: CONFIG.KIND_ASSESSMENT,
+      schemaVersion: CONFIG.SCHEMA_VERSION,
+      contentVersion: typeof src.contentVersion === "string" && src.contentVersion ? src.contentVersion.slice(0, 20) : (idx.content.contentVersion || CONFIG.CONTENT_VERSION),
+      assessmentId: String(src.assessmentId || "").toLowerCase(),
+      leader: {
+        name: asString(src.leader && src.leader.name, 200),
+        role: asString(src.leader && src.leader.role, 200),
+        org: asString(src.leader && src.leader.org, 200)
+      },
+      team: asString(src.team, 200),
+      date: date,
+      length: length,
+      answers: copyAnswers(src.answers, idx.allow),
+      team_summary: team,
+      snapshots: normalizeSnapshots(src.snapshots),
+      plan: normalizePlan(src.plan),
+      updatedAt: typeof src.updatedAt === "string" && src.updatedAt ? src.updatedAt.slice(0, 40) : new Date().toISOString()
+    };
+  }
+
+  function reject(message) {
+    return { ok: false, message: message };
+  }
+
+  function checkHeader(raw, allowMissingSchema) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return reject("This file could not be read.");
+    if (raw.schemaVersion == null && allowMissingSchema) {
+      /* older partial files: normalize fills schemaVersion */
+    } else if (typeof raw.schemaVersion !== "number" || raw.schemaVersion > CONFIG.SCHEMA_VERSION || raw.schemaVersion < 1) {
+      return reject("This file uses a newer format than this page understands.");
+    }
+    if (!isHexId(raw.assessmentId)) return reject("This file does not have a valid assessment id.");
+    return null;
+  }
+
+  function validate(file, expectedKind, idx, opts) {
+    var raw = file;
+    if (typeof file === "string") {
+      try { raw = JSON.parse(file); }
+      catch (err) { return reject("This file could not be read as JSON."); }
+    }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return reject("This file could not be read as JSON.");
+    if (raw.kind !== expectedKind) return reject("This file is not the right kind of file.");
+    var header = checkHeader(raw, expectedKind === CONFIG.KIND_ASSESSMENT);
+    if (header) return header;
+    if (expectedKind === CONFIG.KIND_SUMMARY) {
+      var summary = summaryShape(raw, idx);
+      if (!summary.ok) return summary;
+      if (opts && opts.assessmentId && summary.data.assessmentId !== String(opts.assessmentId).toLowerCase()) {
+        return reject("This summary belongs to a different assessment.");
+      }
+      return summary;
+    }
+    if (expectedKind === CONFIG.KIND_SETUP) {
+      if (!isISODate(raw.date)) return reject("A date in this file is not valid.");
+      if (raw.length !== "quick") return reject("This file is not a rater setup.");
+      if (!raw.leader || typeof raw.leader !== "object" || typeof raw.leader.name !== "string" || !raw.leader.name.trim()) {
+        return reject("This setup file is missing the leader's name.");
+      }
+      if (typeof raw.team !== "string") return reject("This setup file is missing the team.");
+      if (raw.answers) return reject("This file is not the right kind of file.");
+      return {
+        ok: true,
+        data: {
+          kind: CONFIG.KIND_SETUP,
+          schemaVersion: CONFIG.SCHEMA_VERSION,
+          contentVersion: asString(raw.contentVersion, 20) || CONFIG.CONTENT_VERSION,
+          assessmentId: raw.assessmentId.toLowerCase(),
+          leader: { name: asString(raw.leader.name, 200) },
+          team: asString(raw.team, 200),
+          date: raw.date,
+          length: "quick"
+        }
+      };
+    }
+    if (expectedKind === CONFIG.KIND_RESPONSE) {
+      if (!isHexId(raw.raterId)) return reject("This file does not have a valid assessment id.");
+      if (!isISODate(raw.submittedOn)) return reject("A date in this file is not valid.");
+      if (!raw.answers || typeof raw.answers !== "object" || Array.isArray(raw.answers)) {
+        return reject("This response is missing answers.");
+      }
+      var keys = Object.keys(raw.answers);
+      for (var i = 0; i < keys.length; i += 1) {
+        if (!idx.quickSet[keys[i]]) return reject("This file contains an unknown item.");
+        var value = raw.answers[keys[i]];
+        if (!(isScale(value) || value === "DK")) return reject("A rating in this file is outside the scale.");
+      }
+      var answers = Object.create(null);
+      for (var q = 0; q < idx.quickIds.length; q += 1) {
+        var id = idx.quickIds[q];
+        if (!(isScale(raw.answers[id]) || raw.answers[id] === "DK")) return reject("This response is missing answers.");
+        answers[id] = raw.answers[id];
+      }
+      return {
+        ok: true,
+        data: {
+          kind: CONFIG.KIND_RESPONSE,
+          schemaVersion: CONFIG.SCHEMA_VERSION,
+          contentVersion: asString(raw.contentVersion, 20) || CONFIG.CONTENT_VERSION,
+          assessmentId: raw.assessmentId.toLowerCase(),
+          raterId: raw.raterId.toLowerCase(),
+          submittedOn: raw.submittedOn,
+          answers: answers
+        }
+      };
+    }
+    if (expectedKind === CONFIG.KIND_ASSESSMENT) {
+      if (raw.date != null && raw.date !== "" && !isISODate(raw.date)) return reject("A date in this file is not valid.");
+      if (raw.length != null && raw.length !== "quick" && raw.length !== "full") return reject("The assessment length is not valid.");
+      if (raw.leader != null && (typeof raw.leader !== "object" || Array.isArray(raw.leader))) return reject("This file could not be read.");
+      if (raw.answers != null) {
+        if (typeof raw.answers !== "object" || Array.isArray(raw.answers)) return reject("A rating in this file is outside the scale.");
+        var answerIds = Object.keys(raw.answers);
+        for (var a = 0; a < answerIds.length; a += 1) {
+          if (!idx.allow[answerIds[a]]) return reject("This file contains an unknown item.");
+          if (!isScale(raw.answers[answerIds[a]])) return reject("A rating in this file is outside the scale.");
+        }
+      }
+      if (raw.team_summary != null) {
+        var teamCheck = summaryShape(raw.team_summary, idx);
+        if (!teamCheck.ok) return teamCheck;
+        if (teamCheck.data.assessmentId !== raw.assessmentId.toLowerCase()) {
+          return reject("This summary belongs to a different assessment.");
+        }
+      }
+      return { ok: true, data: normalize(raw, idx) };
+    }
+    return reject("This file is not the right kind of file.");
+  }
+
+  function classifyResponses(setupId, parsedFiles, idx) {
+    var seen = Object.create(null);
+    var accepted = [];
+    var rows = [];
+    parsedFiles.forEach(function (file) {
+      if (!file || file.error) {
+        rows.push({ status: "invalid file" });
+        return;
+      }
+      var result = validate(file.data, CONFIG.KIND_RESPONSE, idx);
+      if (!result.ok) {
+        rows.push({ status: "invalid file" });
+        return;
+      }
+      if (result.data.assessmentId !== String(setupId || "").toLowerCase()) {
+        rows.push({ status: "wrong assessment" });
+        return;
+      }
+      if (seen[result.data.raterId]) {
+        rows.push({ status: "duplicate ignored" });
+        return;
+      }
+      seen[result.data.raterId] = true;
+      accepted.push(result.data);
+      rows.push({ status: "accepted" });
+    });
+    return { accepted: accepted, rows: rows };
+  }
+
+  function buildSummary(assessmentId, responses, idx, contentVersion) {
+    var items = Object.create(null);
+    idx.quickIds.forEach(function (id) {
+      var n = 0;
+      var sum = 0;
+      responses.forEach(function (response) {
+        var value = response.answers[id];
+        if (isScale(value)) {
+          n += 1;
+          sum += value;
+        }
+      });
+      items[id] = { n: n, sum: sum };
+    });
+    return {
+      kind: CONFIG.KIND_SUMMARY,
+      schemaVersion: CONFIG.SCHEMA_VERSION,
+      contentVersion: contentVersion || CONFIG.CONTENT_VERSION,
+      assessmentId: String(assessmentId).toLowerCase(),
+      raterCount: responses.length,
+      items: items
+    };
+  }
+
+  function teamReady(summary) {
+    return !!(summary && typeof summary.raterCount === "number" && summary.raterCount >= CONFIG.MIN_RATERS && summary.items);
+  }
+
+  function viewBundle(answers, summary, idx) {
+    var selfStat = statFromAnswers(idx.partAIds.concat(idx.essentials.map(function (item) { return item.id; })), answers, idx);
+    var selfScored = scoreLevels(selfStat, "self", idx);
+    var selfLive = liveWarnings(selfStat, idx);
+    var team = null;
+    if (teamReady(summary)) {
+      var teamStat = statFromSummary(idx.quickIds, summary);
+      var teamScored = scoreLevels(teamStat, "team", idx);
+      var teamLive = liveWarnings(teamStat, idx);
+      team = {
+        stat: teamStat,
+        scored: teamScored,
+        live: teamLive,
+        headlines: headlines(teamScored, teamLive, idx, "team"),
+        gaps: analyzeGaps(selfStat, teamStat, idx),
+        strengths: strengthsAndGaps(teamStat, idx),
+        raterCount: summary.raterCount
+      };
+    }
+    var basisStat = team ? team.stat : selfStat;
+    var basisMode = team ? "team" : "self";
+    var planStat = Object.create(null);
+    Object.keys(basisStat).forEach(function (id) { planStat[id] = basisStat[id]; });
+    planStat.__mode = basisMode;
+    return {
+      selfStat: selfStat,
+      selfScored: selfScored,
+      selfLive: selfLive,
+      selfHeadlines: headlines(selfScored, selfLive, idx, "self"),
+      selfStrengths: strengthsAndGaps(selfStat, idx),
+      team: team,
+      plan: buildPlan(planStat, answers, idx),
+      profile: profile(answers, team ? team.stat : null, idx),
+      basis: basisMode
+    };
+  }
+
+  function counts(idx) {
+    var clusterCounts = {};
+    idx.clusters.forEach(function (cluster) {
+      clusterCounts[cluster.id] = idx.attributes.filter(function (item) { return item.cluster === cluster.id; }).length;
+    });
+    var levelCounts = {};
+    for (var L = 1; L <= 5; L += 1) levelCounts[L] = idx.levels[L].item_ids.length;
+    return {
+      partA: idx.partAIds.length,
+      behaviors: idx.orderA.length,
+      warnings: idx.orderW.length,
+      essentials: idx.essentials.length,
+      attributes: idx.attributes.length,
+      table52: idx.warnings.length,
+      quick: idx.quickIds.length,
+      full: idx.fullIds.length,
+      clusters: clusterCounts,
+      levels: levelCounts
+    };
+  }
+
+  return {
+    CONFIG: CONFIG,
+    trunc2: trunc2,
+    meets: meets,
+    localISODate: localISODate,
+    todayISO: todayISO,
+    parseISODate: parseISODate,
+    isISODate: isISODate,
+    addDays: addDays,
+    addMonths: addMonths,
+    fullMonths: fullMonths,
+    randomId: randomId,
+    escapeHtml: escapeHtml,
+    indexContent: indexContent,
+    effective: effective,
+    scoreLevels: scoreLevels,
+    statFromAnswers: statFromAnswers,
+    statFromSummary: statFromSummary,
+    missingPartA: missingPartA,
+    partANumber: partANumber,
+    liveWarnings: liveWarnings,
+    headlines: headlines,
+    blockedNote: blockedNote,
+    barText: barText,
+    basedOnText: basedOnText,
+    scaleWord: scaleWord,
+    strengthsAndGaps: strengthsAndGaps,
+    analyzeGaps: analyzeGaps,
+    gapLabel: gapLabel,
+    profile: profile,
+    buildPlan: buildPlan,
+    baseSelfAnswers: baseSelfAnswers,
+    normalize: normalize,
+    validate: validate,
+    classifyResponses: classifyResponses,
+    buildSummary: buildSummary,
+    teamReady: teamReady,
+    viewBundle: viewBundle,
+    counts: counts,
+    isScale: isScale
+  };
+});
+</script>
+<script>"use strict";
+(function () {
+  var content = JSON.parse(document.getElementById("content").textContent);
+  var idx = TLA.indexContent(content);
+  var esc = TLA.escapeHtml;
+
+  var G_SHORT = "Your score shows where you stand with your people, never nearness to the pinnacle, which belongs to Allah alone.";
+  var G_FULL = "Your score shows where you stand with your people on the trustee's path: what your influence with them currently rests on. It can differ from person to person. Maxwell makes the same point: a leader is not on the same level with every person. It is never a measure of nearness to the pinnacle. The pinnacle belongs to Allah alone, and the fullest human example has already lived in the Prophet \uFDFA. A high score on Level 5 means you are preparing well to hand the trust on. It does not mean you have arrived.";
+  var G_SOURCE = "Maxwell: John C. Maxwell, The 5 Levels of Leadership (New York: Center Street, 2011).";
+  var PRIVACY = "This page runs entirely in your browser. Nothing you enter is sent to any server, and there is no analytics or tracking. Your answers are saved in this browser, on this device only. Files you export are yours to keep or to send to whomever you choose.";
+  var PART_A_HELP = "Read each statement and choose the number that best describes what you actually do, not what you intend. Think of the last three months. Answer for one team at a time; if you lead several groups, you may get different results for each.";
+  var SCALE_LEGEND = "1 = Never   2 = Rarely   3 = Sometimes   4 = Often   5 = Always";
+  var WARN_SELF = "These statements describe failure modes, not strengths. Rate how often they actually happen, not how often you intend to avoid them. In this section, Never (1) is the healthy answer and Always (5) is a warning. Use the same scale and the same three-month window.";
+  var RATER_HELP = "Think of the last three months, and rate what you have actually seen. Choose \"Don't know\" if you have not had a chance to observe a behavior; it is left out of the averages.";
+  var WARN_RATER = "These statements describe failure modes, not strengths. Rate how often you have actually seen them in the last three months. In this section, Never (1) is the healthy answer and Always (5) is a warning. Choose \"Don't know\" if you have not had a chance to observe the behavior.";
+  var ANON = "Your answers are anonymous: no name is collected, and the leader sees only averages, and only when at least three people have rated.";
+  var FACILITATOR_NOTE = "Anonymity depends on someone other than the leader collecting and merging these files. If you are the leader, please ask a colleague to do this step.";
+  var TEAM_ABSENT = "Team results appear after at least 3 people have rated you. Fewer than three raters cannot stay anonymous, so team results are not shown.";
+  var HUMAN = "Each item rates the human share a leader can reflect, never the Name itself. No one equals Allah.";
+  var ESSENTIAL_HELP = "How often is each of these true of this leader? (For the self version, of you.)";
+  var ATTR_HELP = "How often is each of these true of you? Think of the last three months.";
+  var WARN_UNDER = "A raw score of 4 or 5, or a low reversed score, is the failure mode for that level showing itself.";
+  var BLIND_UNDER = "Where you rate yourself 2 or more points higher than your team does, you have found a blind spot. Thank the raters; do not hunt for who said what.";
+  var TOP_TEN = "If you are weak in any of the first ten, work there before anything else.";
+  var STORAGE_BANNER = "Auto-save is off in this browser. Export your file before you close this page.";
+  var BOOK_START = "Start one level up, not at the top, unless a warning is live on your established level, in which case start there.";
+  var BOOK_COMPARE = "Compare self and 360. Thank the raters; do not hunt for who said what.";
+  var BOOK_L5 = "Treat Level 5 as preparation, not achievement.";
+  var CHAPTER = "See Chapter 6 for examples.";
+  var DAY1 = "Pick one visible change from the focus areas above and start. One behavior for the next ninety days.";
+  var YEARLY = "Once a year, read the Table 5.2 warnings and ask, honestly, where you have begun to claim what is not yours: greatness, indispensability, ownership, the right to compel.";
+
+  var mem = Object.create(null);
+  var S = {
+    storageOn: true,
+    index: [],
+    byId: Object.create(null),
+    current: null,
+    draft: { name: "", role: "", org: "", team: "", date: TLA.todayISO(), length: "quick" },
+    error: "",
+    notice: "",
+    dialog: null,
+    inviteName: "",
+    showInvite: false,
+    openClusters: Object.create(null),
+    rater: { setup: null, raterId: "", answers: Object.create(null) },
+    fac: { setup: null, rows: [], accepted: [] }
+  };
+
+  function detectStorage() {
+    try {
+      var key = "tla.v1.probe";
+      localStorage.setItem(key, "1");
+      localStorage.removeItem(key);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function storeGet(key) {
+    if (!S.storageOn) return mem[key] == null ? null : mem[key];
+    try { return localStorage.getItem(key); }
+    catch (err) { S.storageOn = false; return mem[key] == null ? null : mem[key]; }
+  }
+
+  function storeSet(key, value) {
+    if (!S.storageOn) { mem[key] = value; return; }
+    try { localStorage.setItem(key, value); }
+    catch (err) { S.storageOn = false; mem[key] = value; }
+  }
+
+  function route() {
+    var path = (location.hash || "#/start").replace(/^#/, "").split("?")[0];
+    if (path.charAt(0) !== "/") path = "/" + path;
+    if (path === "/start" || path === "/leader" || path === "/results" || path === "/plan" || path === "/rater" || path === "/facilitator") return path;
+    return "/start";
+  }
+
+  function loadAll() {
+    S.storageOn = detectStorage();
+    var raw = storeGet(TLA.CONFIG.INDEX_KEY);
+    var items = [];
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items)) items = parsed.items;
+      } catch (err) { items = []; }
+    }
+    S.index = [];
+    S.byId = Object.create(null);
+    items.forEach(function (item) {
+      if (!item || typeof item.id !== "string") return;
+      var body = storeGet(TLA.CONFIG.ASSESSMENT_PREFIX + item.id);
+      if (!body) return;
+      var record = null;
+      try { record = JSON.parse(body); } catch (err2) { return; }
+      if (record && typeof record.schemaVersion === "number" && record.schemaVersion > 1) {
+        S.notice = "A saved assessment uses a newer format and was left unopened.";
+        return;
+      }
+      var filled = TLA.normalize(record, idx);
+      if (!filled.assessmentId) return;
+      S.byId[filled.assessmentId] = filled;
+      S.index.push({ id: filled.assessmentId, name: filled.leader.name, team: filled.team, date: filled.date });
+    });
+    var currentId = storeGet(TLA.CONFIG.CURRENT_KEY);
+    if (currentId && S.byId[currentId]) S.current = S.byId[currentId];
+  }
+
+  function writeIndex() {
+    var items = S.index.map(function (item) {
+      return { id: item.id, name: item.name, team: item.team, date: item.date };
+    });
+    storeSet(TLA.CONFIG.INDEX_KEY, JSON.stringify({ items: items }));
+  }
+
+  function saveCurrent() {
+    if (!S.current) return;
+    S.current.updatedAt = new Date().toISOString();
+    var filled = TLA.normalize(S.current, idx);
+    filled.updatedAt = S.current.updatedAt;
+    S.current = filled;
+    S.byId[filled.assessmentId] = filled;
+    storeSet(TLA.CONFIG.ASSESSMENT_PREFIX + filled.assessmentId, JSON.stringify(filled));
+    var kept = false;
+    S.index.forEach(function (item) {
+      if (item.id === filled.assessmentId) {
+        item.name = filled.leader.name;
+        item.team = filled.team;
+        item.date = filled.date;
+        kept = true;
+      }
+    });
+    if (!kept) S.index.unshift({ id: filled.assessmentId, name: filled.leader.name, team: filled.team, date: filled.date });
+    writeIndex();
+    storeSet(TLA.CONFIG.CURRENT_KEY, filled.assessmentId);
+  }
+
+  function saveRater() {
+    if (!S.rater.setup) return;
+    storeSet(TLA.CONFIG.RATER_PREFIX + S.rater.setup.assessmentId, JSON.stringify({
+      raterId: S.rater.raterId,
+      answers: S.rater.answers
+    }));
+  }
+
+  function fileSafe(name) {
+    var text = String(name || "leader").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    return text || "leader";
+  }
+
+  function download(filename, obj) {
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function formatName(name) {
+    var match = /^(.*)\(([^)]*)\)\s*$/.exec(String(name || ""));
+    if (!match || !/[\u0600-\u06FF]/.test(match[2])) return esc(name);
+    return esc(match[1].trim()) + ' (<span lang="ar" dir="rtl">' + esc(match[2].trim()) + "</span>)";
+  }
+
+  function monthsBanner(assessment) {
+    var n = TLA.fullMonths(assessment.date, TLA.todayISO());
+    if (n < 6) return "";
+    var html = '<p class="banner">It has been ' + n + " months. The book suggests repeating the assessment after six to twelve months, ideally with the same raters.</p>";
+    if (n >= 12) html += '<p class="banner">Time for the yearly warnings audit (Table 5.2). It is in the Full assessment.</p>';
+    return html;
+  }
+
+  function banner() {
+    var html = "";
+    if (!S.storageOn) html += '<p class="banner" role="status">' + STORAGE_BANNER + "</p>";
+    if (S.error) html += '<p class="error" role="alert">' + esc(S.error) + "</p>";
+    if (S.notice) html += '<p class="note" role="status">' + esc(S.notice) + "</p>";
+    return html;
+  }
+
+  function header(current) {
+    var html = '<header class="top"><p class="mark">The Trustee Leader</p><nav aria-label="Pages">';
+    function link(path, label) {
+      html += '<a href="#' + path + '"' + (current === path ? ' aria-current="page"' : "") + ">" + label + "</a>";
+    }
+    link("/start", "Start");
+    if (S.current && current !== "/rater" && current !== "/facilitator") {
+      link("/leader", "Leader");
+      link("/results", "Results");
+      link("/plan", "Plan");
+    }
+    html += "</nav></header>";
+    return html;
+  }
+
+  function footer() {
+    return '<footer>Content version ' + esc(content.contentVersion) + ". Local assessment. Nothing on this page is sent to a server.</footer>";
+  }
+
+  function field(id, label, value, bind, type) {
+    return '<label class="field" for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || "text") + '" data-bind="' + bind + '" value="' + esc(value || "") + '">';
+  }
+
+  function ratings(id, current, withDK) {
+    var html = '<div class="choices">';
+    content.scale.forEach(function (step) {
+      var checked = current === step.value ? " checked" : "";
+      html += '<label class="choice"><input type="radio" name="q-' + id + '" id="q-' + id + "-" + step.value + '" value="' + step.value + '"' + checked + "><span>" + step.value + " " + esc(step.label) + "</span></label>";
+    });
+    if (withDK) {
+      html += '<label class="choice"><input type="radio" name="q-' + id + '" id="q-' + id + '-DK" value="DK"' + (current === "DK" ? " checked" : "") + "><span>" + esc(content.dont_know.label) + "</span></label>";
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function answeredCount(ids, answers) {
+    var n = 0;
+    ids.forEach(function (id) {
+      var value = answers[id];
+      if (TLA.isScale(value) || value === "DK") n += 1;
+    });
+    return n;
+  }
+
+  function bundleOf(assessment) {
+    return TLA.viewBundle(assessment.answers, assessment.team_summary, idx);
+  }
+
+  function wording(assessment, id, book) {
+    var edit = assessment.plan.behaviorEdits[id];
+    if (typeof edit === "string" && edit !== book) return { text: edit, custom: true };
+    return { text: book, custom: false };
+  }
+
+  function inviteMessage() {
+    var who = S.inviteName.trim() || "the facilitator";
+    return 'Please rate my leadership over the last three months, honestly. It takes about as long as a short survey. Open the app, choose "I am rating a leader", load the attached file, answer, and send the file it gives you back to ' + who + ", not to me. You will not be asked for your name.";
+  }
+
+  function setupFile(assessment) {
+    return {
+      kind: TLA.CONFIG.KIND_SETUP,
+      schemaVersion: 1,
+      contentVersion: content.contentVersion,
+      assessmentId: assessment.assessmentId,
+      leader: { name: assessment.leader.name },
+      team: assessment.team,
+      date: assessment.date,
+      length: "quick"
+    };
+  }
+
+  function invitePanel(assessment) {
+    var html = '<section class="card" id="invite"><h2>Invite raters</h2>';
+    html += '<label class="field" for="facilitator-name">Who will collect the ratings?</label>';
+    html += '<input id="facilitator-name" type="text" data-bind="invite" value="' + esc(S.inviteName) + '">';
+    html += '<label class="field" for="invite-text">Suggested message</label>';
+    html += '<textarea id="invite-text" readonly>' + esc(inviteMessage()) + "</textarea>";
+    html += '<div class="row-actions"><button type="button" class="primary" data-action="copy-invite">Copy invitation</button>';
+    html += '<button type="button" data-action="export-setup">Download setup file</button></div>';
+    html += '<p class="small">Send the setup file and this page. Raters send their files to the person collecting them.</p></section>';
+    return html;
+  }
+
+  function identityFields(assessment) {
+    var html = '<fieldset class="setup"><legend>This assessment</legend>';
+    html += field("leader-name", "Leader name", assessment.leader.name, "name");
+    html += field("leader-role", "Role", assessment.leader.role, "role");
+    html += field("leader-org", "Organization", assessment.leader.org, "org");
+    html += field("team", "Team", assessment.team, "team");
+    html += '<p class="small">One team at a time. A leader of several groups may get different results for each.</p>';
+    html += field("assessment-date", "Assessment date", assessment.date, "date", "date");
+    html += '<label class="field" for="length">Length</label><select id="length" data-bind="length">';
+    html += '<option value="quick"' + (assessment.length !== "full" ? " selected" : "") + ">Quick</option>";
+    html += '<option value="full"' + (assessment.length === "full" ? " selected" : "") + ">Full</option></select>";
+    html += '<p class="small">Quick is 38 ratings. Full is 122 ratings and can be done in several sittings. Moving to Full keeps the answers you already gave.</p>';
+    html += '<div class="row-actions"><button type="button" data-action="another-team">Start another assessment for a different team</button>';
+    html += '<button type="button" data-action="refresh">Show the statements</button>';
+    html += '<button type="button" data-action="toggle-invite">Invite raters</button></div>';
+    if (S.showInvite) html += invitePanel(assessment);
+    html += "</fieldset>";
+    return html;
+  }
+
+  function leaderItems(assessment) {
+    var answers = assessment.answers;
+    var missing = TLA.missingPartA(answers, idx);
+    var html = '<div class="scale-sticky">' + SCALE_LEGEND + "</div>";
+    html += '<p aria-live="polite">' + answeredCount(idx.partAIds, answers) + " of 31 answered</p>";
+    html += '<p><button type="button" data-action="first-unanswered">Go to first unanswered</button></p>';
+    html += "<h2>Leadership behaviors</h2><p>" + PART_A_HELP + "</p>";
+    idx.orderA.forEach(function (id, index) {
+      var item = idx.items[id];
+      html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + (index + 1) + "</span> " + esc(item.self) + "</legend>";
+      html += ratings(id, answers[id], false) + "</fieldset>";
+    });
+    html += "<h2>Warning signs</h2><p>" + WARN_SELF + "</p>";
+    idx.orderW.forEach(function (id) {
+      var item = idx.items[id];
+      html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + esc(id) + "</span> " + esc(item.self) + "</legend>";
+      html += ratings(id, answers[id], false) + "</fieldset>";
+    });
+    if (missing.length) {
+      html += "<p>Answer all 31 statements to see your level.</p><p>Missing: " + missing.map(function (id) { return esc(TLA.partANumber(id, idx)); }).join(", ") + "</p>";
+    } else {
+      html += '<p class="note">All 31 statements are answered. <a href="#/results">See your level</a></p>';
+    }
+    html += "<h2>Essentials</h2><p>" + HUMAN + "</p><p>" + ESSENTIAL_HELP + "</p>";
+    idx.essentials.forEach(function (item) {
+      html += '<fieldset class="item" id="item-' + item.id + '"><legend>' + esc(item.label) + "</legend>";
+      html += '<p class="small">' + esc(item.names) + "</p>";
+      html += '<p><span class="k">Reflect:</span> ' + esc(item.test_question) + "</p>";
+      html += '<p><span class="k">Red flag:</span> ' + esc(item.red_flag) + "</p>";
+      html += ratings(item.id, answers[item.id], false);
+      html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
+    });
+    if (assessment.length === "full") {
+      html += "<h2>Attributes</h2><p>" + HUMAN + "</p><p>" + ATTR_HELP + "</p>";
+      idx.clusters.forEach(function (cluster) {
+        var attrs = idx.attributes.filter(function (item) { return item.cluster === cluster.id; });
+        var rated = attrs.filter(function (item) { return TLA.isScale(answers[item.id]); }).length;
+        var open = S.openClusters[String(cluster.id)] ? " open" : "";
+        html += '<details data-cluster="' + cluster.id + '"' + open + "><summary>" + esc(cluster.name) + " <span class=\"small\">" + rated + " of " + attrs.length + " rated</span></summary>";
+        html += '<p class="small">' + esc(cluster.description) + "</p>";
+        attrs.forEach(function (item) {
+          html += '<fieldset class="item" id="item-' + item.id + '"><legend><span lang="ar" dir="rtl">' + esc(item.arabic) + "</span> " + esc(item.name);
+          if (item.top_ten) html += ' <span class="pill">Top Ten</span>';
+          html += "</legend><p>" + esc(item.label) + "</p>";
+          if (item.plain) html += '<p class="plain">' + esc(item.plain) + "</p>";
+          html += ratings(item.id, answers[item.id], false);
+          html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
+        });
+        html += "</details>";
+      });
+      html += "<h2>Allah-alone warnings</h2><p>" + HUMAN + "</p><p>" + WARN_SELF + "</p>";
+      idx.warnings.forEach(function (item) {
+        html += '<fieldset class="item" id="item-' + item.id + '"><legend>' + formatName(item.name) + "</legend>";
+        html += "<p>" + esc(item.prompt) + "</p>";
+        html += ratings(item.id, answers[item.id], false);
+        html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
+      });
+    }
+    return html;
+  }
+
+  function createForm() {
+    var d = S.draft;
+    var html = "<h1>I am the leader</h1>";
+    html += field("leader-name", "Leader name", d.name, "draft-name");
+    html += field("leader-role", "Role", d.role, "draft-role");
+    html += field("leader-org", "Organization", d.org, "draft-org");
+    html += field("team", "Team", d.team, "draft-team");
+    html += '<p class="small">One team at a time. A leader of several groups may get different results for each.</p>';
+    html += field("assessment-date", "Assessment date", d.date, "draft-date", "date");
+    html += '<label class="field" for="length">Length</label><select id="length" data-bind="draft-length"><option value="quick"' + (d.length !== "full" ? " selected" : "") + '>Quick</option><option value="full"' + (d.length === "full" ? " selected" : "") + ">Full</option></select>";
+    html += '<p class="small">Quick is 38 ratings. Full is 122 ratings and can be done in several sittings.</p>';
+    html += '<div class="row-actions"><button type="button" class="primary" data-action="create">Continue</button></div>';
+    return html;
+  }
+
+  function leaderView() {
+    if (!S.current) return createForm();
+    var html = "<h1>" + esc(S.current.leader.name || "Leader") + "</h1>";
+    html += monthsBanner(S.current);
+    html += identityFields(S.current);
+    if (S.current.leader.name.trim() && S.current.team.trim()) html += leaderItems(S.current);
+    else html += '<p class="note">Enter the leader name and the team to show the statements.</p>';
+    return html;
+  }
+
+  function barRow(level, scored, selfAvg) {
+    var meta = idx.levels[level];
+    var value = scored.avg[level];
+    var pct = value == null ? 0 : Math.max(0, Math.min(100, (value / 5) * 100));
+    var status = scored.status[level];
+    var text = TLA.barText(scored, level);
+    var based = TLA.basedOnText(scored, level);
+    var shown = value == null ? "" : TLA.trunc2(value);
+    var label = "Level " + level + ", " + meta.name + ". " + text + (based ? ". " + based : "") + (shown ? ". Average " + shown : "");
+    var html = '<div class="bar-row"><h3>Level ' + level + ", " + esc(meta.name) + '</h3><p class="small">' + esc(meta.failure_mode) + "</p>";
+    html += '<div class="track" role="img" aria-label="' + esc(label) + '"><div class="fill ' + status + '" style="width:' + pct.toFixed(2) + '%"></div><div class="marker" style="left:90%"></div>';
+    if (selfAvg != null) {
+      var mark = Math.max(0, Math.min(100, (selfAvg / 5) * 100));
+      html += '<div class="self-marker" style="left:' + mark.toFixed(2) + '%"></div>';
+    }
+    html += '</div><p class="small marker-label">4.50</p>';
+    if (selfAvg != null) html += '<p class="small">Your view ' + esc(TLA.trunc2(selfAvg)) + "</p>";
+    html += '<p class="status-' + status + '">' + esc(text) + (based ? " " + esc(based) : "") + "</p>";
+    if (shown) html += '<p class="small">Average ' + esc(shown) + "</p></div>";
+    else html += "</div>";
+    return html;
+  }
+
+  function levelsBlock(scored, selfAvgs) {
+    var html = "";
+    for (var level = 1; level <= 5; level += 1) html += barRow(level, scored, selfAvgs ? selfAvgs[level] : null);
+    var note = TLA.blockedNote(scored);
+    if (note) html += '<p class="book">' + esc(note) + "</p>";
+    return html;
+  }
+
+  function warningsBlock(live) {
+    var html = "<h3>Warning signs to work on first</h3>";
+    if (!live.length) html += "<p>No warning sign rated Often or Always.</p>";
+    live.forEach(function (item) {
+      html += '<article class="warn-card"><p class="book">' + esc(item.statement) + "</p><p>Level " + item.level + ", " + esc(idx.levels[item.level].name) + ". " + esc(TLA.scaleWord(item.raw, content.scale)) + "</p></article>";
+    });
+    return html;
+  }
+
+  function barsColumn(lines, scored, selfAvgs) {
+    var html = lines.map(function (line) { return '<p class="book">' + esc(line) + "</p>"; }).join("");
+    html += levelsBlock(scored, selfAvgs);
+    return html;
+  }
+
+  function strengthBlock(pack) {
+    var html = "<h2>Top strengths</h2>";
+    if (!pack.strengths.length) html += "<p>No item at 4.50 or higher yet.</p>";
+    pack.strengths.forEach(function (row) {
+      html += '<p class="book">' + esc(row.statement) + ' <span class="small">' + esc(TLA.trunc2(row.eff)) + "</span></p>";
+    });
+    html += "<h2>Top gaps</h2>";
+    pack.gaps.forEach(function (row) {
+      html += '<p class="book">' + esc(row.statement) + ' <span class="small">' + esc(TLA.trunc2(row.eff)) + "</span></p>";
+    });
+    return html;
+  }
+
+  function gapBlock(gaps) {
+    var html = "<h2>Blind spots and hidden strengths</h2>";
+    gaps.blind.concat(gaps.hidden).forEach(function (item) {
+      html += '<article class="card"><p class="k">' + esc(TLA.gapLabel(item)) + '</p><p class="book">' + esc(item.statement) + "</p><p>" + esc(TLA.trunc2(item.gap)) + "</p></article>";
+    });
+    html += '<p class="book">' + BLIND_UNDER + "</p>";
+    return html;
+  }
+
+  function neutralBar(label, value, extra) {
+    var pct = value == null ? 0 : Math.max(0, Math.min(100, (value / 5) * 100));
+    var shown = value == null ? "Not rated" : TLA.trunc2(value);
+    return '<div class="bar-row neutral"><h3>' + esc(label) + '</h3><div class="track" role="img" aria-label="' + esc(label + " " + shown) + '"><div class="fill" style="width:' + pct.toFixed(2) + '%"></div></div><p>' + esc(shown) + (extra ? " " + extra : "") + "</p></div>";
+  }
+
+  function profileBlock(assessment, profile) {
+    if (!profile.anyEssential && !profile.anyAttribute && !profile.anyAudit) return "";
+    var html = "<h2>Character profile</h2><p>" + HUMAN + "</p>";
+    if (profile.anyEssential) {
+      html += "<h3>Essentials</h3>";
+      profile.essentialsSorted.forEach(function (item) {
+        var extra = item.team != null ? esc("Team " + TLA.trunc2(item.team)) : "";
+        html += neutralBar(item.label, item.self, extra);
+        html += '<p><span class="k">Red flag:</span> ' + esc(item.red_flag) + "</p>";
+      });
+    }
+    if (profile.anyAttribute || assessment.length === "full") {
+      html += "<h3>Clusters</h3>";
+      profile.clusters.forEach(function (cluster) {
+        var extra = cluster.rated + " of " + cluster.size + " rated";
+        if (cluster.avg == null) html += '<div class="bar-row"><h3>' + esc(cluster.name) + "</h3><p>Not enough ratings. " + extra + "</p></div>";
+        else html += neutralBar(cluster.name, cluster.avg, esc(extra));
+      });
+      html += "<h3>Top Ten</h3>";
+      if (profile.topTen == null) html += "<p>Not enough ratings.</p>";
+      else html += neutralBar("Top Ten average", profile.topTen, "");
+      html += "<p>" + TOP_TEN + "</p>";
+      if (profile.highest.length) {
+        html += "<h3>Highest five</h3><ul>";
+        profile.highest.forEach(function (item) { html += "<li>" + esc(item.name) + " " + esc(TLA.trunc2(item.value)) + "</li>"; });
+        html += "</ul><h3>Lowest five</h3><ul>";
+        profile.lowest.forEach(function (item) { html += "<li>" + esc(item.name) + " " + esc(TLA.trunc2(item.value)) + "</li>"; });
+        html += "</ul>";
+      }
+    }
+    if (assessment.length === "full" || profile.anyAudit) {
+      html += "<h3>Yearly warnings audit</h3>";
+      var live = profile.warnings.filter(function (item) { return item.live; });
+      if (!live.length) html += "<p>No warning sign rated Often or Always.</p>";
+      live.forEach(function (item) {
+        html += '<article class="warn-card"><h3>' + formatName(item.name) + "</h3><p>" + esc(item.prompt) + "</p><p>" + esc(item.human_share) + "</p><p>" + esc(TLA.scaleWord(item.raw, content.scale)) + "</p></article>";
+      });
+    }
+    return html;
+  }
+
+  function gFull() {
+    return '<p class="guard book">' + esc(G_FULL) + '</p><p class="small">' + esc(G_SOURCE) + "</p>";
+  }
+
+  function resultsBody(assessment) {
+    var missing = TLA.missingPartA(assessment.answers, idx);
+    if (missing.length) {
+      return "<p>Answer all 31 statements to see your level.</p><p>Missing: " + missing.map(function (id) { return esc(TLA.partANumber(id, idx)); }).join(", ") + '</p><p><a href="#/leader">Back to the statements</a></p>';
+    }
+    var bundle = bundleOf(assessment);
+    var html = '<p class="guard">' + esc(G_SHORT) + "</p>";
+    html += "<p>" + esc(assessment.leader.name) + (assessment.team ? " · " + esc(assessment.team) : "") + " · " + esc(assessment.date) + "</p>";
+    if (bundle.team) {
+      html += '<div class="panels"><section class="panel"><h2>Your view</h2>' + barsColumn(bundle.selfHeadlines, bundle.selfScored, null) + '</section>';
+      html += '<section class="panel"><h2>Team view (' + bundle.team.raterCount + " raters)</h2>" + barsColumn(bundle.team.headlines, bundle.team.scored, bundle.selfScored.avg) + "</section></div>";
+    } else {
+      html += "<p>Based on your own answers.</p>";
+      html += "<p>" + TEAM_ABSENT + "</p>";
+      html += barsColumn(bundle.selfHeadlines, bundle.selfScored, null);
+    }
+    html += gFull();
+    if (bundle.team) html += "<h3>Your view</h3>";
+    html += warningsBlock(bundle.selfLive);
+    if (bundle.team) {
+      html += "<h3>Team view</h3>";
+      html += warningsBlock(bundle.team.live);
+    }
+    html += '<p class="book">' + WARN_UNDER + "</p>";
+    if (bundle.team) html += "<p>Based on your team's view</p>";
+    html += strengthBlock(bundle.team ? bundle.team.strengths : bundle.selfStrengths);
+    if (bundle.team) html += gapBlock(bundle.team.gaps);
+    html += profileBlock(assessment, bundle.profile);
+    return html;
+  }
+
+  function resultsView() {
+    if (!S.current) return '<p>Answer all 31 statements to see your level.</p><p><a href="#/leader">I am the leader</a></p>';
+    var html = "<h1>Results</h1>" + monthsBanner(S.current) + resultsBody(S.current);
+    html += '<div class="buttons">';
+    html += '<a class="button" href="#/plan">See my action plan</a>';
+    html += '<button type="button" class="primary" data-action="print-report">Print report</button>';
+    html += '<button type="button" data-action="export-assessment">Export my file</button>';
+    html += '<button type="button" data-action="toggle-invite">Invite raters</button>';
+    html += '<label class="file-btn">Add team view<input type="file" accept="application/json,.json" data-action="import-summary"></label>';
+    html += '<button type="button" data-action="start-new">Start a new assessment</button></div>';
+    if (S.showInvite) html += invitePanel(S.current);
+    return html;
+  }
+
+  function focusRateItems(plan) {
+    var rows = [];
+    plan.focuses.forEach(function (focus) {
+      if (focus.itemId) rows.push({ id: focus.itemId, label: focus.statement });
+      if (focus.type === "NAMES" && focus.mode === "rated") {
+        focus.groups.forEach(function (group) {
+          group.names.forEach(function (name) { rows.push({ id: name.id, label: name.label }); });
+        });
+      }
+      if (focus.type === "NAMES" && focus.mode === "unrated") {
+        idx.levels[plan.target].names.forEach(function (name) {
+          rows.push({ id: "N" + name.attr, label: name.label });
+        });
+      }
+    });
+    return rows;
+  }
+
+  function planBody(assessment, interactive) {
+    var missing = TLA.missingPartA(assessment.answers, idx);
+    if (missing.length) return "<p>Answer all 31 statements to see your level.</p>";
+    var bundle = bundleOf(assessment);
+    var plan = bundle.plan;
+    var html = "<p>" + (bundle.basis === "team" ? "Based on your team's view" : "Based on your own answers") + "</p>";
+    html += '<p class="book">' + BOOK_START + "</p><p class=\"book\">" + BOOK_COMPARE + "</p>";
+    if (plan.established === 5) html += '<p class="book">' + BOOK_L5 + "</p>";
+    html += '<p class="small">' + CHAPTER + "</p>";
+    plan.focuses.forEach(function (focus, index) {
+      html += '<article class="focus"><h2>Focus ' + (index + 1) + "</h2>";
+      html += '<p class="suggested">' + esc(focus.why) + "</p>";
+      if (focus.type === "NAMES") html += namesFocusHtml(assessment, focus, interactive);
+      else html += behaviorHtml(assessment, focus, interactive);
+      if (interactive) {
+        var checked = assessment.plan.chosen === String(index) ? " checked" : "";
+        html += '<label class="choice"><input type="radio" name="ninety" value="' + index + '"' + checked + "><span>One behavior for the next ninety days</span></label>";
+      }
+      html += "</article>";
+    });
+    if (plan.also.length) {
+      html += "<h2>Also keep an eye on</h2>";
+      plan.also.forEach(function (item) {
+        html += '<p class="book">' + esc(item.statement) + " <span class=\"small\">Level " + item.level + ", " + esc(TLA.scaleWord(item.raw, content.scale)) + "</span></p>";
+      });
+    }
+    html += "<h2>Reflection</h2>";
+    plan.reflections.forEach(function (line) { html += "<p class=\"book\">" + esc(line) + "</p>"; });
+    var d30 = TLA.addDays(assessment.date, 30);
+    var d60 = TLA.addDays(assessment.date, 60);
+    var d90 = TLA.addDays(assessment.date, 90);
+    var from = TLA.addMonths(assessment.date, 6);
+    var to = TLA.addMonths(assessment.date, 12);
+    html += '<section class="timeline suggested"><p class="k">Suggested</p>';
+    html += "<h2>Day 1</h2><p>" + DAY1 + "</p>";
+    html += checkinBlock(assessment, "d30", "Day 30 (" + d30 + ")", interactive);
+    html += checkinBlock(assessment, "d60", "Day 60 (" + d60 + ")", interactive);
+    html += "<h2>Day 90 (" + esc(d90) + ")</h2><p>Re-rate your focus items</p>";
+    if (interactive) html += rerateForm(assessment, plan);
+    else if (assessment.plan.lastRerate) html += compareHtml(assessment.plan.lastRerate);
+    html += "<p>Repeat the whole assessment between " + esc(from) + " and " + esc(to) + ", with the same raters if possible.</p>";
+    html += "<p>" + YEARLY + " Due " + esc(to) + ".</p></section>";
+    if (interactive) {
+      html += '<label class="field" for="mentor">A mentor to share this with</label><input id="mentor" type="text" data-bind="mentor" value="' + esc(assessment.plan.mentor) + '">';
+      html += '<label class="field" for="commitments">Commitments I will make</label><textarea id="commitments" data-bind="commitments">' + esc(assessment.plan.commitments) + "</textarea>";
+    } else {
+      if (assessment.plan.mentor) html += "<p>A mentor to share this with: " + esc(assessment.plan.mentor) + "</p>";
+      if (assessment.plan.commitments) html += "<p>Commitments I will make: " + esc(assessment.plan.commitments) + "</p>";
+    }
+    if (assessment.snapshots.length) {
+      html += "<h2>Snapshots</h2><ol>";
+      assessment.snapshots.forEach(function (snap) {
+        var bits = [];
+        for (var level = 1; level <= 5; level += 1) bits.push(snap.avgs[level] == null ? "—" : TLA.trunc2(snap.avgs[level]));
+        html += "<li>" + esc(snap.date) + " · Level " + snap.level + " · " + bits.join(" / ") + "</li>";
+      });
+      html += "</ol>";
+    }
+    return html;
+  }
+
+  function behaviorHtml(assessment, focus, interactive) {
+    var book = focus.statement;
+    var current = wording(assessment, focus.itemId, book);
+    var html = "";
+    if (focus.type === "STOP") html += "<p class=\"k\">Stop doing this:</p>";
+    else html += "<p class=\"k\">Make this true more often:</p>";
+    html += '<p class="book">' + esc(book) + "</p>";
+    if (current.custom) html += '<p class="k">Your wording</p><p>' + esc(current.text) + "</p>";
+    if (interactive) {
+      html += '<label class="field" for="edit-' + focus.itemId + '">Your wording</label>';
+      html += '<textarea id="edit-' + focus.itemId + '" data-edit="' + focus.itemId + '">' + esc(current.custom ? current.text : book) + "</textarea>";
+    }
+    if (focus.humanShare) html += '<p class="k">The praiseworthy human share (Table 5.2):</p><p class="book">' + esc(focus.humanShare) + "</p>";
+    return html;
+  }
+
+  function namesFocusHtml(assessment, focus, interactive) {
+    if (focus.mode === "unrated") {
+      var html = "<p>Rate these Names in the Full assessment to see which to work on:</p><ul>";
+      focus.labels.forEach(function (label) { html += "<li>" + esc(label) + "</li>"; });
+      return html + "</ul>";
+    }
+    var html = "";
+    focus.groups.forEach(function (group) {
+      var title = group.names.map(function (name) {
+        return name.label + " (" + name.id + ", " + TLA.trunc2(name.value) + ")";
+      }).join(", ");
+      html += "<h3>" + esc(title) + "</h3>";
+      if (group.empty || !group.statements.length) html += "<p>No matching behavior statement yet.</p>";
+      group.statements.forEach(function (statement, index) {
+        var itemId = group.item_ids ? group.item_ids[index] : (group.names[0] && group.names[0].item_ids ? group.names[0].item_ids[index] : "");
+        html += '<p class="k">Make this true more often:</p><p class="book">' + esc(statement);
+        if (group.sameAs) html += " (same behavior as focus " + group.sameAs + ")";
+        html += "</p>";
+        if (interactive && itemId) {
+          var current = wording(assessment, itemId, statement);
+          if (current.custom) html += '<p class="k">Your wording</p><p>' + esc(current.text) + "</p>";
+          html += '<label class="field" for="edit-' + itemId + '">Your wording</label><textarea id="edit-' + itemId + '" data-edit="' + itemId + '">' + esc(current.custom ? current.text : statement) + "</textarea>";
+        }
+      });
+    });
+    return html;
+  }
+
+  function checkinBlock(assessment, key, title, interactive) {
+    var node = assessment.plan.checkins[key];
+    var html = "<h2>" + esc(title) + "</h2>";
+    if (interactive) {
+      html += '<label class="field" for="' + key + '-did">What did I do?</label><textarea id="' + key + '-did" data-checkin="' + key + '" data-part="did">' + esc(node.did) + "</textarea>";
+      html += '<label class="field" for="' + key + '-notice">What did I notice?</label><textarea id="' + key + '-notice" data-checkin="' + key + '" data-part="notice">' + esc(node.notice) + "</textarea>";
+    } else {
+      html += "<p>What did I do? " + esc(node.did) + "</p><p>What did I notice? " + esc(node.notice) + "</p>";
+    }
+    return html;
+  }
+
+  function rerateForm(assessment, plan) {
+    var html = "";
+    focusRateItems(plan).forEach(function (row) {
+      var current = assessment.plan.rerate[row.id] != null ? assessment.plan.rerate[row.id] : assessment.answers[row.id];
+      html += '<fieldset class="item"><legend>' + esc(row.label) + "</legend>";
+      html += ratings("re-" + row.id, current, false).replace(/name="q-re-/g, 'data-rerate="' + row.id + '" name="re-');
+      html += "</fieldset>";
+    });
+    if (assessment.plan.lastRerate) html += compareHtml(assessment.plan.lastRerate);
+    html += '<button type="button" class="primary" data-action="save-rerate">Save this re-rating</button>';
+    return html;
+  }
+
+  function compareHtml(compare) {
+    var html = "<h3>Before and after</h3><ul>";
+    Object.keys(compare.after).forEach(function (id) {
+      var before = compare.before[id];
+      html += "<li>" + esc(id) + ": " + esc(before == null ? "—" : TLA.scaleWord(before, content.scale)) + " → " + esc(TLA.scaleWord(compare.after[id], content.scale)) + "</li>";
+    });
+    return html + "</ul>";
+  }
+
+  function planView() {
+    if (!S.current) return "<p>Answer all 31 statements to see your level.</p>";
+    var html = "<h1>Action plan</h1>" + monthsBanner(S.current) + planBody(S.current, true);
+    html += '<div class="buttons"><button type="button" data-action="print-card">Print leader card</button><button type="button" data-action="print-report">Print report</button></div>';
+    return html;
+  }
+
+  function chosenText(assessment, plan) {
+    if (assessment.plan.chosen === "") return DAY1;
+    var index = Number(assessment.plan.chosen);
+    var focus = plan.focuses[index];
+    if (!focus) return DAY1;
+    if (focus.type === "NAMES") {
+      if (focus.mode !== "rated") return focus.labels.join("; ");
+      return focus.groups.map(function (group) {
+        if (!group.statements.length) return "No matching behavior statement yet.";
+        return group.statements.join(" ");
+      }).join(" ");
+    }
+    return wording(assessment, focus.itemId, focus.statement).text;
+  }
+
+  function cardBody(assessment) {
+    var missing = TLA.missingPartA(assessment.answers, idx);
+    if (missing.length) return "<p>Answer all 31 statements to see your level.</p>";
+    var bundle = bundleOf(assessment);
+    var pack = bundle.team ? bundle.team.strengths : bundle.selfStrengths;
+    var stop = null;
+    bundle.plan.focuses.forEach(function (focus) { if (!stop && focus.type === "STOP") stop = focus; });
+    var from = TLA.addMonths(assessment.date, 6);
+    var to = TLA.addMonths(assessment.date, 12);
+    var html = "<h1>" + esc(assessment.leader.name) + "</h1>";
+    html += "<p>" + esc(assessment.team) + " · " + esc(assessment.date) + "</p>";
+    html += "<p>" + (bundle.basis === "team" ? "Based on your team's view" : "Based on your own answers") + "</p>";
+    var lines = bundle.basis === "team" ? bundle.team.headlines : bundle.selfHeadlines;
+    lines.forEach(function (line) { html += '<p class="book">' + esc(line) + "</p>"; });
+    html += '<p class="guard">' + esc(G_SHORT) + "</p>";
+    html += "<h2>Top strengths</h2>";
+    if (!pack.strengths.length) html += "<p>No item at 4.50 or higher yet.</p>";
+    pack.strengths.forEach(function (row) { html += "<p>" + esc(row.statement) + "</p>"; });
+    html += "<h2>Top gaps</h2>";
+    pack.gaps.forEach(function (row) { html += "<p>" + esc(row.statement) + "</p>"; });
+    if (stop) html += "<h2>Stop doing this:</h2><p>" + esc(wording(assessment, stop.itemId, stop.statement).text) + "</p>";
+    html += "<h2>Ninety days</h2><p>" + esc(chosenText(assessment, bundle.plan)) + "</p>";
+    html += "<p>Day 30 (" + esc(TLA.addDays(assessment.date, 30)) + ") · Day 60 (" + esc(TLA.addDays(assessment.date, 60)) + ") · Day 90 (" + esc(TLA.addDays(assessment.date, 90)) + ")</p>";
+    html += "<p>Repeat the whole assessment between " + esc(from) + " and " + esc(to) + ", with the same raters if possible.</p>";
+    html += "<p>" + YEARLY + " Due " + esc(to) + ".</p>";
+    return html;
+  }
+
+  function fillPrint() {
+    var full = document.getElementById("print-full");
+    var card = document.getElementById("print-card");
+    if (!S.current) { full.innerHTML = ""; card.innerHTML = ""; return; }
+    full.innerHTML = '<article class="print-sheet"><h1>Results</h1>' + resultsBody(S.current) + "<h1>Action plan</h1>" + planBody(S.current, false) + "</article>";
+    card.innerHTML = '<article class="print-sheet">' + cardBody(S.current) + "</article>";
+  }
+
+  function raterItems() {
+    var answers = S.rater.answers;
+    var setup = S.rater.setup;
+    var html = "<h1>Rating " + esc(setup.leader.name) + "</h1>";
+    html += "<p>" + esc(setup.team) + " · " + esc(setup.date) + "</p>";
+    html += "<p>" + ANON + "</p>";
+    html += '<div class="scale-sticky">' + SCALE_LEGEND + "</div>";
+    html += '<p aria-live="polite">' + answeredCount(idx.quickIds, answers) + " of 38 answered</p>";
+    html += '<p><button type="button" data-action="first-unanswered">Go to first unanswered</button></p>';
+    html += "<p>" + RATER_HELP + "</p><h2>Leadership behaviors</h2>";
+    idx.orderA.forEach(function (id, index) {
+      html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + (index + 1) + "</span> " + esc(idx.items[id].rater) + "</legend>" + ratings(id, answers[id], true) + "</fieldset>";
+    });
+    html += "<h2>Warning signs</h2><p>" + WARN_RATER + "</p>";
+    idx.orderW.forEach(function (id) {
+      html += '<fieldset class="item" id="item-' + id + '"><legend><span class="num">' + esc(id) + "</span> " + esc(idx.items[id].rater) + "</legend>" + ratings(id, answers[id], true) + "</fieldset>";
+    });
+    html += "<h2>Essentials</h2><p>" + HUMAN + "</p><p>" + ESSENTIAL_HELP + "</p>";
+    idx.essentials.forEach(function (item) {
+      html += '<fieldset class="item" id="item-' + item.id + '"><legend>' + esc(item.label) + "</legend>";
+      if (item.rater_question) html += "<p>" + esc(item.rater_question) + "</p>";
+      html += '<p><span class="k">Red flag:</span> ' + esc(item.red_flag) + "</p>";
+      html += ratings(item.id, answers[item.id], true);
+      html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
+    });
+    html += '<div class="buttons"><button type="button" class="primary" data-action="export-rater">Export my ratings</button>';
+    html += '<button type="button" data-action="clear-rater">Clear my answers from this browser</button></div>';
+    return html;
+  }
+
+  function raterView() {
+    if (!S.rater.setup) {
+      return "<h1>I am rating a leader</h1><p>" + ANON + '</p><label class="file-btn">Load the setup file<input id="rater-file" type="file" accept="application/json,.json" data-action="load-setup"></label>';
+    }
+    return raterItems();
+  }
+
+  function facilitatorView() {
+    var html = "<h1>I am collecting ratings</h1><p class=\"banner\">" + FACILITATOR_NOTE + "</p>";
+    html += '<div class="row-actions"><label class="file-btn">Load the setup file<input type="file" accept="application/json,.json" data-action="fac-setup"></label>';
+    if (S.fac.setup) {
+      html += '<label class="file-btn">Load response files<input type="file" accept="application/json,.json" multiple data-action="fac-responses"></label>';
+    }
+    html += "</div>";
+    if (!S.fac.setup) return html;
+    html += "<p>" + esc(S.fac.setup.leader.name) + " · " + esc(S.fac.setup.team) + "</p>";
+    html += "<p>Raters accepted: " + S.fac.accepted.length + "</p><ul>";
+    S.fac.rows.forEach(function (row, index) {
+      html += "<li>File " + (index + 1) + ": " + esc(row.status) + "</li>";
+    });
+    html += "</ul>";
+    if (S.fac.rows.length && S.fac.accepted.length < 3) {
+      html += "<p>Only " + S.fac.accepted.length + " rater(s) so far. Fewer than three raters cannot stay anonymous, so team results are not shown.</p>";
+    }
+    if (S.fac.rows.length) html += '<button type="button" data-action="fac-clear">Clear loaded files</button> ';
+    html += '<button type="button" class="primary" data-action="export-summary"' + (S.fac.accepted.length < 3 ? " disabled" : "") + ">Export team summary</button>";
+    return html;
+  }
+
+  function startView() {
+    var html = "<h1>The Trustee Leader self-assessment</h1>";
+    html += "<p>See where you stand on the trustee's path, compare your view with the people you lead, and leave with a 90-day plan.</p>";
+    html += '<div class="roles"><button type="button" class="primary" data-action="go-leader">I am the leader</button>';
+    html += '<button type="button" data-action="go-rater">I am rating a leader</button>';
+    html += '<button type="button" data-action="go-fac">I am collecting ratings</button></div>';
+    html += "<p>" + PRIVACY + "</p>";
+    html += '<label class="file-btn">Import an assessment file<input type="file" accept="application/json,.json" data-action="import-assessment"></label>';
+    if (S.index.length) {
+      html += "<h2>Assessments on this device</h2><ul>";
+      S.index.forEach(function (item) {
+        html += "<li>" + esc(item.name || "Leader") + " · " + esc(item.team || "") + " · " + esc(item.date || "") + ' <button type="button" data-action="open" data-id="' + esc(item.id) + '">Open</button></li>';
+      });
+      html += "</ul>";
+    }
+    return html;
+  }
+
+  function dialogHtml() {
+    var incomingTime = String((S.dialog.raw && S.dialog.raw.updatedAt) || "");
+    var existingTime = String((S.dialog.existing && S.dialog.existing.updatedAt) || "");
+    var replaceDefault = incomingTime >= existingTime;
+    var html = '<div class="dialog-back"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">';
+    html += '<h2 id="dlg-title">Replace the saved copy, keep both (as a new assessment), or cancel?</h2>';
+    html += '<div class="row-actions">';
+    html += '<button type="button" id="dlg-replace" data-action="import-replace"' + (replaceDefault ? " autofocus" : "") + ">Replace the saved copy</button>";
+    html += '<button type="button" data-action="import-both">Keep both</button>';
+    html += '<button type="button" id="dlg-cancel" data-action="import-cancel"' + (replaceDefault ? "" : " autofocus") + ">Cancel</button>";
+    html += "</div></div></div>";
+    return html;
+  }
+
+  function view() {
+    var path = route();
+    var html = banner() + header(path);
+    if (path === "/start") html += startView();
+    else if (path === "/leader") html += leaderView();
+    else if (path === "/results") html += resultsView();
+    else if (path === "/plan") html += planView();
+    else if (path === "/rater") html += raterView();
+    else html += facilitatorView();
+    html += footer();
+    if (S.dialog) html += dialogHtml();
+    return html;
+  }
+
+  function render() {
+    var y = window.scrollY;
+    var active = document.activeElement;
+    var key = active && active.id ? active.id : "";
+    var sel = null;
+    if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA") && typeof active.selectionStart === "number") {
+      sel = { start: active.selectionStart, end: active.selectionEnd };
+    }
+    document.getElementById("app").innerHTML = view();
+    fillPrint();
+    if (S.dialog) {
+      var button = document.getElementById(String((S.dialog.raw && S.dialog.raw.updatedAt) || "") >= String((S.dialog.existing && S.dialog.existing.updatedAt) || "") ? "dlg-replace" : "dlg-cancel");
+      if (button) button.focus();
+      return;
+    }
+    if (key) {
+      var el = document.getElementById(key);
+      if (el && el.focus) {
+        try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+        if (sel && el.setSelectionRange) { try { el.setSelectionRange(sel.start, sel.end); } catch (err2) {} }
+      }
+    }
+    window.scrollTo(0, y);
+  }
+
+  function readFiles(list, done) {
+    var files = Array.prototype.slice.call(list || []);
+    var out = new Array(files.length);
+    var left = files.length;
+    if (!left) { done([]); return; }
+    files.forEach(function (file, index) {
+      var reader = new FileReader();
+      reader.onload = function () { out[index] = { name: file.name, text: String(reader.result || "") }; if (--left === 0) done(out); };
+      reader.onerror = function () { out[index] = { name: file.name, error: true }; if (--left === 0) done(out); };
+      reader.readAsText(file);
+    });
+  }
+
+  function parseText(text) {
+    try { return { data: JSON.parse(text) }; }
+    catch (err) { return { error: true }; }
+  }
+
+  function go(path) {
+    if (location.hash !== "#" + path) location.hash = path;
+    else render();
+  }
+
+  function bindValue(key, value) {
+    if (key.indexOf("draft-") === 0) {
+      S.draft[key.slice(6)] = value;
+      return;
+    }
+    if (!S.current) {
+      if (key === "invite") S.inviteName = value;
+      return;
+    }
+    if (key === "name") S.current.leader.name = value;
+    else if (key === "role") S.current.leader.role = value;
+    else if (key === "org") S.current.leader.org = value;
+    else if (key === "team") S.current.team = value;
+    else if (key === "date") { if (TLA.isISODate(value)) S.current.date = value; }
+    else if (key === "length") S.current.length = value === "full" ? "full" : "quick";
+    else if (key === "mentor") S.current.plan.mentor = value;
+    else if (key === "commitments") S.current.plan.commitments = value;
+    else if (key === "invite") {
+      S.inviteName = value;
+      var box = document.getElementById("invite-text");
+      if (box) box.value = inviteMessage();
+    }
+  }
+
+  function adopt(data) {
+    S.current = data;
+    S.byId[data.assessmentId] = data;
+    saveCurrent();
+    S.dialog = null;
+    S.error = "";
+    go("/leader");
+  }
+
+  function firstUnanswered() {
+    var ids;
+    var answers;
+    if (route() === "/rater") {
+      ids = idx.quickIds;
+      answers = S.rater.answers;
+    } else if (S.current) {
+      ids = idx.partAIds;
+      answers = S.current.answers;
+    } else return;
+    var found = "";
+    ids.forEach(function (id) {
+      if (found) return;
+      var value = answers[id];
+      var ok = route() === "/rater" ? (TLA.isScale(value) || value === "DK") : TLA.isScale(value);
+      if (!ok) found = id;
+    });
+    if (!found) return;
+    var node = document.getElementById("item-" + found);
+    if (node && node.scrollIntoView) node.scrollIntoView({ block: "center" });
+    var input = node && node.querySelector("input");
+    if (input) input.focus();
+  }
+
+  function exportAssessment() {
+    if (!S.current) return;
+    saveCurrent();
+    download("assessment-" + fileSafe(S.current.leader.name) + ".json", S.current);
+  }
+
+  function exportSetup() {
+    if (!S.current) return;
+    if (!S.current.leader.name.trim() || !S.current.team.trim()) {
+      S.error = "Leader name and team are required.";
+      render();
+      return;
+    }
+    download("setup-" + fileSafe(S.current.leader.name) + ".json", setupFile(S.current));
+  }
+
+  function exportRater() {
+    var missing = idx.quickIds.filter(function (id) {
+      var value = S.rater.answers[id];
+      return !(TLA.isScale(value) || value === "DK");
+    });
+    if (missing.length) {
+      S.error = "Every statement needs a rating or Don't know. Missing: " + missing.map(function (id) { return TLA.partANumber(id, idx); }).join(", ");
+      render();
+      return;
+    }
+    var file = {
+      kind: TLA.CONFIG.KIND_RESPONSE,
+      schemaVersion: 1,
+      contentVersion: content.contentVersion,
+      assessmentId: S.rater.setup.assessmentId,
+      raterId: S.rater.raterId,
+      submittedOn: TLA.todayISO(),
+      answers: S.rater.answers
+    };
+    var checked = TLA.validate(file, TLA.CONFIG.KIND_RESPONSE, idx);
+    if (!checked.ok) { S.error = checked.message; render(); return; }
+    download("rating-" + fileSafe(S.rater.setup.leader.name) + "-" + TLA.randomId().slice(0, 4) + ".json", checked.data);
+    S.notice = "Ratings file downloaded.";
+    S.error = "";
+    render();
+  }
+
+  function saveRerate() {
+    var assessment = S.current;
+    var plan = bundleOf(assessment).plan;
+    var before = Object.create(null);
+    var after = Object.create(null);
+    focusRateItems(plan).forEach(function (row) {
+      before[row.id] = TLA.isScale(assessment.answers[row.id]) ? assessment.answers[row.id] : null;
+      if (TLA.isScale(assessment.plan.rerate[row.id])) {
+        assessment.answers[row.id] = assessment.plan.rerate[row.id];
+        after[row.id] = assessment.plan.rerate[row.id];
+      }
+    });
+    var stat = TLA.statFromAnswers(idx.partAIds, assessment.answers, idx);
+    var scored = TLA.scoreLevels(stat, "self", idx);
+    var avgs = {};
+    for (var level = 1; level <= 5; level += 1) avgs[level] = scored.avg[level];
+    var answers = Object.create(null);
+    Object.keys(assessment.answers).forEach(function (id) { if (TLA.isScale(assessment.answers[id])) answers[id] = assessment.answers[id]; });
+    assessment.snapshots = assessment.snapshots.concat([{ date: TLA.todayISO(), level: scored.established, avgs: avgs, answers: answers }]).slice(-TLA.CONFIG.MAX_SNAPSHOTS);
+    assessment.plan.lastRerate = { date: TLA.todayISO(), before: before, after: after };
+    saveCurrent();
+    S.notice = "Re-rating saved.";
+    render();
+  }
+
+  function onFile(action, input) {
+    readFiles(input.files, function (files) {
+      input.value = "";
+      if (action === "import-assessment") {
+        var parsed = files[0] && !files[0].error ? parseText(files[0].text) : { error: true };
+        if (parsed.error) { S.error = "This file could not be read as JSON."; render(); return; }
+        var result = TLA.validate(parsed.data, TLA.CONFIG.KIND_ASSESSMENT, idx);
+        if (!result.ok) { S.error = result.message; render(); return; }
+        var existing = S.byId[result.data.assessmentId];
+        if (existing) { S.dialog = { raw: parsed.data, incoming: result.data, existing: existing }; S.error = ""; render(); return; }
+        S.error = "";
+        adopt(result.data);
+        return;
+      }
+      if (action === "import-summary") {
+        if (!S.current) return;
+        var summaryParsed = files[0] && !files[0].error ? parseText(files[0].text) : { error: true };
+        if (summaryParsed.error) { S.error = "This file could not be read as JSON."; render(); return; }
+        var summary = TLA.validate(summaryParsed.data, TLA.CONFIG.KIND_SUMMARY, idx, { assessmentId: S.current.assessmentId });
+        if (!summary.ok) { S.error = summary.message; render(); return; }
+        S.current.team_summary = summary.data;
+        saveCurrent();
+        S.error = "";
+        S.notice = "Team view added.";
+        render();
+        return;
+      }
+      if (action === "load-setup") {
+        var setupParsed = files[0] && !files[0].error ? parseText(files[0].text) : { error: true };
+        if (setupParsed.error) { S.error = "This file could not be read as JSON."; render(); return; }
+        var setup = TLA.validate(setupParsed.data, TLA.CONFIG.KIND_SETUP, idx);
+        if (!setup.ok) { S.error = setup.message; render(); return; }
+        var draftRaw = storeGet(TLA.CONFIG.RATER_PREFIX + setup.data.assessmentId);
+        var draft = null;
+        if (draftRaw) { try { draft = JSON.parse(draftRaw); } catch (err) { draft = null; } }
+        S.rater.setup = setup.data;
+        S.rater.raterId = draft && typeof draft.raterId === "string" ? draft.raterId : TLA.randomId();
+        S.rater.answers = Object.create(null);
+        if (draft && draft.answers) {
+          Object.keys(draft.answers).forEach(function (id) {
+            if (TLA.isScale(draft.answers[id]) || draft.answers[id] === "DK") S.rater.answers[id] = draft.answers[id];
+          });
+        }
+        S.error = "";
+        render();
+        return;
+      }
+      if (action === "fac-setup") {
+        var facParsed = files[0] && !files[0].error ? parseText(files[0].text) : { error: true };
+        if (facParsed.error) { S.error = "This file could not be read as JSON."; render(); return; }
+        var facSetup = TLA.validate(facParsed.data, TLA.CONFIG.KIND_SETUP, idx);
+        if (!facSetup.ok) { S.error = facSetup.message; render(); return; }
+        S.fac = { setup: facSetup.data, rows: [], accepted: [] };
+        S.error = "";
+        render();
+        return;
+      }
+      if (action === "fac-responses") {
+        if (!S.fac.setup) return;
+        var parsedFiles = files.map(function (file) {
+          if (file.error) return { error: true };
+          return parseText(file.text);
+        });
+        var prior = S.fac._parsed || [];
+        var combined = prior.concat(parsedFiles);
+        var again = TLA.classifyResponses(S.fac.setup.assessmentId, combined, idx);
+        S.fac._parsed = combined;
+        S.fac.rows = again.rows;
+        S.fac.accepted = again.accepted;
+        S.error = "";
+        render();
+      }
+    });
+  }
+
+  document.body.addEventListener("input", function (event) {
+    var target = event.target;
+    if (target.dataset && target.dataset.bind) {
+      bindValue(target.dataset.bind, target.value);
+      if (S.current && target.dataset.bind.indexOf("draft-") !== 0 && target.dataset.bind !== "invite") saveCurrent();
+      return;
+    }
+    if (target.dataset && target.dataset.edit && S.current) {
+      var book = "";
+      var id = target.dataset.edit;
+      if (idx.items[id] && idx.items[id].self) book = idx.items[id].self;
+      if (target.value === book) delete S.current.plan.behaviorEdits[id];
+      else S.current.plan.behaviorEdits[id] = target.value;
+      saveCurrent();
+      return;
+    }
+    if (target.dataset && target.dataset.checkin && S.current) {
+      S.current.plan.checkins[target.dataset.checkin][target.dataset.part] = target.value;
+      saveCurrent();
+    }
+  });
+
+  document.body.addEventListener("change", function (event) {
+    var target = event.target;
+    if (target.dataset && target.dataset.action && target.type === "file") {
+      onFile(target.dataset.action, target);
+      return;
+    }
+    if (target.dataset && target.dataset.bind) {
+      bindValue(target.dataset.bind, target.value);
+      if (S.current && target.dataset.bind.indexOf("draft-") !== 0) saveCurrent();
+      if (target.dataset.bind === "length") render();
+      return;
+    }
+    if (target.name && target.name.indexOf("q-") === 0) {
+      var id = target.name.slice(2);
+      var value = target.value === "DK" ? "DK" : Number(target.value);
+      if (route() === "/rater") {
+        S.rater.answers[id] = value;
+        saveRater();
+      } else if (S.current && TLA.isScale(value)) {
+        S.current.answers[id] = value;
+        saveCurrent();
+      }
+      render();
+      return;
+    }
+    if (target.name && target.name.indexOf("re-") === 0 && S.current) {
+      var rid = target.getAttribute("data-rerate");
+      if (rid && TLA.isScale(Number(target.value))) {
+        S.current.plan.rerate[rid] = Number(target.value);
+        saveCurrent();
+      }
+      return;
+    }
+    if (target.name === "ninety" && S.current) {
+      S.current.plan.chosen = target.value;
+      saveCurrent();
+      render();
+    }
+  });
+
+  document.body.addEventListener("click", function (event) {
+    var target = event.target.closest("[data-action]");
+    if (!target || target.type === "file") return;
+    var action = target.dataset.action;
+    if (action === "go-leader") { go("/leader"); return; }
+    if (action === "go-rater") { go("/rater"); return; }
+    if (action === "go-fac") { go("/facilitator"); return; }
+    if (action === "create") {
+      if (!S.draft.name.trim() || !S.draft.team.trim()) { S.error = "Leader name and team are required."; render(); return; }
+      S.current = TLA.normalize({
+        kind: TLA.CONFIG.KIND_ASSESSMENT,
+        schemaVersion: 1,
+        contentVersion: content.contentVersion,
+        assessmentId: TLA.randomId(),
+        leader: { name: S.draft.name.trim(), role: S.draft.role.trim(), org: S.draft.org.trim() },
+        team: S.draft.team.trim(),
+        date: TLA.isISODate(S.draft.date) ? S.draft.date : TLA.todayISO(),
+        length: S.draft.length === "full" ? "full" : "quick"
+      }, idx);
+      S.error = "";
+      saveCurrent();
+      render();
+      return;
+    }
+    if (action === "open") {
+      var found = S.byId[target.dataset.id];
+      if (!found) return;
+      S.current = found;
+      storeSet(TLA.CONFIG.CURRENT_KEY, found.assessmentId);
+      go("/leader");
+      return;
+    }
+    if (action === "another-team" && S.current) {
+      S.draft = {
+        name: S.current.leader.name,
+        role: S.current.leader.role,
+        org: S.current.leader.org,
+        team: "",
+        date: TLA.todayISO(),
+        length: S.current.length
+      };
+      S.current = null;
+      go("/leader");
+      return;
+    }
+    if (action === "refresh") { render(); return; }
+    if (action === "toggle-invite") { S.showInvite = !S.showInvite; render(); return; }
+    if (action === "clear" && target.dataset.id) {
+      if (route() === "/rater") delete S.rater.answers[target.dataset.id];
+      else if (S.current) delete S.current.answers[target.dataset.id];
+      if (route() === "/rater") saveRater(); else saveCurrent();
+      render();
+      return;
+    }
+    if (action === "first-unanswered") { firstUnanswered(); return; }
+    if (action === "export-assessment") { exportAssessment(); return; }
+    if (action === "export-setup") { exportSetup(); return; }
+    if (action === "export-rater") { exportRater(); return; }
+    if (action === "clear-rater") {
+      if (S.rater.setup) storeSet(TLA.CONFIG.RATER_PREFIX + S.rater.setup.assessmentId, "");
+      S.rater.raterId = TLA.randomId();
+      S.rater.answers = Object.create(null);
+      saveRater();
+      S.notice = "Answers cleared from this browser.";
+      render();
+      return;
+    }
+    if (action === "fac-clear") {
+      S.fac.rows = [];
+      S.fac.accepted = [];
+      S.fac._parsed = [];
+      render();
+      return;
+    }
+    if (action === "export-summary") {
+      if (!S.fac.setup || S.fac.accepted.length < 3) return;
+      var summary = TLA.buildSummary(S.fac.setup.assessmentId, S.fac.accepted, idx, content.contentVersion);
+      download("summary-" + fileSafe(S.fac.setup.leader.name) + ".json", summary);
+      return;
+    }
+    if (action === "print-report") {
+      document.body.classList.remove("print-card");
+      document.body.classList.add("print-full");
+      window.print();
+      return;
+    }
+    if (action === "print-card") {
+      document.body.classList.remove("print-full");
+      document.body.classList.add("print-card");
+      window.print();
+      return;
+    }
+    if (action === "start-new") {
+      S.current = null;
+      S.draft = { name: "", role: "", org: "", team: "", date: TLA.todayISO(), length: "quick" };
+      storeSet(TLA.CONFIG.CURRENT_KEY, "");
+      go("/leader");
+      return;
+    }
+    if (action === "copy-invite") {
+      var text = inviteMessage();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { S.notice = "Invitation text copied."; render(); }, function () {
+          S.error = "Select the invitation text and copy it.";
+          render();
+        });
+      }
+      return;
+    }
+    if (action === "save-rerate") { saveRerate(); return; }
+    if (action === "import-replace" && S.dialog) { adopt(S.dialog.incoming); return; }
+    if (action === "import-cancel") { S.dialog = null; render(); return; }
+    if (action === "import-both" && S.dialog) {
+      var raw = JSON.parse(JSON.stringify(S.dialog.raw));
+      raw.assessmentId = TLA.randomId();
+      if (raw.team_summary && typeof raw.team_summary === "object") raw.team_summary.assessmentId = raw.assessmentId;
+      var copied = TLA.validate(raw, TLA.CONFIG.KIND_ASSESSMENT, idx);
+      if (!copied.ok) { S.dialog = null; S.error = copied.message; render(); return; }
+      adopt(copied.data);
+    }
+  });
+
+  document.body.addEventListener("toggle", function (event) {
+    var node = event.target;
+    if (node && node.dataset && node.dataset.cluster) S.openClusters[node.dataset.cluster] = node.open;
+  }, true);
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && S.dialog) { S.dialog = null; render(); }
+  });
+
+  window.addEventListener("hashchange", function () { S.error = ""; render(); });
+  window.addEventListener("beforeprint", function () {
+    if (!document.body.classList.contains("print-card") && !document.body.classList.contains("print-full")) document.body.classList.add("print-full");
+  });
+  window.addEventListener("afterprint", function () {
+    document.body.classList.remove("print-full", "print-card");
+  });
+
+  if (!location.hash) history.replaceState(null, "", "#/start");
+  loadAll();
+  render();
+})();
+</script>
+</body>
+</html>
