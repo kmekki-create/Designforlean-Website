@@ -630,7 +630,63 @@ check("T16 a 360 summary writes both ids and the rater saw the question once", f
   assert.deepStrictEqual(round.data.items.N8, { n: 3, sum: 14 });
 });
 
-check("built page contains the guardrails and no network", function () {
+check("T17 a training share keeps ratings and a code, and drops identity", function () {
+  var id = "d4".repeat(16);
+  var person = "e5".repeat(16);
+  var assessment = TLA.normalize({
+    kind: TLA.CONFIG.KIND_ASSESSMENT,
+    schemaVersion: 1,
+    assessmentId: id,
+    leader: { name: "Amina Hassan", role: "Director of Secret Ops", org: "Secret Org" },
+    team: "Night shift",
+    date: "2026-06-01",
+    length: "full",
+    answers: base(),
+    plan: { commitments: "Call Amina Hassan every Friday", mentor: "Khalid Mentor", behaviorEdits: { A1: "Amina's private note" } },
+    snapshots: [{ date: "2026-01-01", level: 1, avgs: { 1: 3 }, answers: { A1: 3, note: "Amina Hassan" } }]
+  }, idx);
+  assessment.answers.N1 = 4;
+  assessment.answers.notAnItem = "Amina Hassan";
+  var leader = TLA.trainingRecord("leader", assessment, idx);
+  var text = JSON.stringify(leader);
+  assert.strictEqual(leader.kind, "training");
+  assert.strictEqual(leader.source, "leader");
+  assert.strictEqual(leader.code, id);
+  assert.strictEqual(leader.answers.A1, 5);
+  assert.strictEqual(leader.answers.N1, 4);
+  assert.strictEqual(leader.history.length, 1);
+  assert.strictEqual(leader.history[0].answers.A1, 3);
+  assert.strictEqual(text.indexOf("Amina"), -1);
+  assert.strictEqual(text.indexOf("Secret"), -1);
+  assert.strictEqual(text.indexOf("Night shift"), -1);
+  assert.strictEqual(text.indexOf("mentor"), -1);
+  assert.strictEqual(text.indexOf("commitments"), -1);
+  assert.ok(!Object.prototype.hasOwnProperty.call(leader, "leader"));
+  var summary = summaryFromLists(id, [raterBase(), raterBase({ A1: 4, E1: "DK" }), raterBase()]);
+  var withTeam = TLA.trainingRecord("leader", Object.assign({}, assessment, { team_summary: summary }), idx);
+  assert.strictEqual(withTeam.teamSummary.raterCount, 3);
+  assert.strictEqual(withTeam.teamSummary.items.A1.sum, 14);
+  assert.strictEqual(JSON.stringify(withTeam).indexOf("Amina"), -1);
+  var rater = TLA.trainingRecord("rater", {
+    assessmentId: id,
+    raterId: person,
+    submittedOn: "2026-06-02",
+    contentVersion: "2.0",
+    answers: raterBase({ A2: "DK", leaked: "Amina Hassan" })
+  }, idx);
+  assert.strictEqual(rater.personCode, person);
+  assert.strictEqual(rater.answers.A2, "DK");
+  assert.strictEqual(JSON.stringify(rater).indexOf("Amina"), -1);
+  assert.strictEqual(JSON.stringify(rater).indexOf("leaked"), -1);
+  var team = TLA.trainingRecord("team", summary, idx);
+  assert.strictEqual(team.source, "team");
+  assert.strictEqual(team.raterCount, 3);
+  assert.strictEqual(team.items.A1.n, 3);
+  assert.strictEqual(TLA.trainingRecord("rater", { assessmentId: id, raterId: "not-a-code", answers: {} }, idx), null);
+  assert.strictEqual(TLA.trainingRecord("leader", { assessmentId: "short", leader: { name: "Amina Hassan" } }, idx), null);
+});
+
+check("built page contains the guardrails and the training share only", function () {
   var file = path.join(__dirname, "trustee-leader-assessment.html");
   if (!fs.existsSync(file)) {
     console.log("skip page file until assemble");
@@ -642,9 +698,16 @@ check("built page contains the guardrails and no network", function () {
   assert.ok(html.indexOf("Your score shows where you stand with your people, never nearness to the pinnacle, which belongs to Allah alone.") !== -1);
   assert.ok(html.indexOf("Maxwell: John C. Maxwell, The 5 Levels of Leadership (New York: Center Street, 2011).") !== -1);
   assert.ok(html.indexOf('id="content"') !== -1);
-  assert.strictEqual(html.indexOf("fetch("), -1);
   assert.strictEqual(html.indexOf("http://"), -1);
-  assert.strictEqual(html.indexOf("https://"), -1);
+  var urls = html.match(/https?:\/\/[^"'\\\s);]+/g) || [];
+  var hosts = urls.filter(function (url, index) { return urls.indexOf(url) === index; });
+  assert.ok(hosts.length > 0);
+  hosts.forEach(function (url) {
+    assert.ok(url.indexOf("https://api.web3forms.com") === 0, url);
+  });
+  assert.ok(hosts.indexOf("https://api.web3forms.com/submit") !== -1);
+  assert.ok(html.indexOf("connect-src https://api.web3forms.com") !== -1);
+  assert.ok(html.indexOf("Share coded ratings for training") !== -1);
   assert.ok(html.indexOf("This page runs entirely in your browser.") !== -1);
   assert.ok(html.indexOf("Draft wording, pending author approval; a later change request may revise text only (no logic changes).") !== -1);
   assert.ok(html.indexOf('autocomplete="name"') !== -1);

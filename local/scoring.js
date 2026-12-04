@@ -1156,6 +1156,70 @@
     return !!(summary && typeof summary.raterCount === "number" && summary.raterCount >= CONFIG.MIN_RATERS && summary.items);
   }
 
+  function ratedAnswers(answers, idx, allowDK) {
+    var out = Object.create(null);
+    if (!answers || typeof answers !== "object") return out;
+    Object.keys(answers).forEach(function (id) {
+      if (!idx.allow[id]) return;
+      if (isScale(answers[id])) out[id] = answers[id];
+      else if (allowDK && answers[id] === "DK" && idx.quickSet[id]) out[id] = "DK";
+    });
+    return out;
+  }
+
+  function summaryCounts(summary, idx) {
+    if (!summary || typeof summary !== "object" || !summary.items) return null;
+    if (typeof summary.raterCount !== "number" || !Number.isInteger(summary.raterCount) || summary.raterCount < CONFIG.MIN_RATERS) return null;
+    var items = Object.create(null);
+    for (var i = 0; i < idx.quickIds.length; i += 1) {
+      var id = idx.quickIds[i];
+      var cell = summary.items[id];
+      if (!cell || typeof cell.n !== "number" || !Number.isInteger(cell.n) || typeof cell.sum !== "number" || !Number.isInteger(cell.sum)) return null;
+      items[id] = { n: cell.n, sum: cell.sum };
+    }
+    idx.pairs.forEach(function (pair) {
+      if (items[pair.asked_as]) items[pair.fills] = { n: items[pair.asked_as].n, sum: items[pair.asked_as].sum };
+    });
+    return { raterCount: summary.raterCount, items: items };
+  }
+
+  function trainingRecord(source, raw, idx) {
+    if (!raw || typeof raw !== "object") return null;
+    if (source !== "leader" && source !== "rater" && source !== "team") return null;
+    var code = String(raw.assessmentId || "").toLowerCase();
+    if (!isHexId(code)) return null;
+    var record = {
+      kind: "training",
+      source: source,
+      schemaVersion: CONFIG.SCHEMA_VERSION,
+      contentVersion: asString(raw.contentVersion, 20) || (idx.content && idx.content.contentVersion) || CONFIG.CONTENT_VERSION,
+      code: code
+    };
+    if (source === "leader") {
+      record.date = isISODate(raw.date) ? raw.date : "";
+      record.length = raw.length === "full" ? "full" : "quick";
+      record.answers = copyAnswers(raw.answers, idx);
+      var counts = summaryCounts(raw.team_summary, idx);
+      if (counts) record.teamSummary = counts;
+      var history = normalizeSnapshots(raw.snapshots).map(function (snap) {
+        return { date: snap.date, level: snap.level, answers: copyAnswers(snap.answers, idx) };
+      });
+      if (history.length) record.history = history;
+    } else if (source === "rater") {
+      var person = String(raw.raterId || "").toLowerCase();
+      if (!isHexId(person)) return null;
+      record.personCode = person;
+      record.date = isISODate(raw.submittedOn) ? raw.submittedOn : "";
+      record.answers = ratedAnswers(raw.answers, idx, true);
+    } else {
+      var team = summaryCounts(raw, idx);
+      if (!team) return null;
+      record.raterCount = team.raterCount;
+      record.items = team.items;
+    }
+    return record;
+  }
+
   function viewBundle(answers, summary, idx) {
     var selfStat = statFromAnswers(idx.partAIds.concat(idx.essentials.map(function (item) { return item.id; })), answers, idx);
     var selfScored = scoreLevels(selfStat, "self", idx);
@@ -1255,6 +1319,7 @@
     classifyResponses: classifyResponses,
     buildSummary: buildSummary,
     teamReady: teamReady,
+    trainingRecord: trainingRecord,
     viewBundle: viewBundle,
     counts: counts,
     isScale: isScale

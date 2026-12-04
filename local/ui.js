@@ -7,7 +7,10 @@
   var G_SHORT = "Your score shows where you stand with your people, never nearness to the pinnacle, which belongs to Allah alone.";
   var G_FULL = "Your score shows where you stand with your people on the trustee's path: what your influence with them currently rests on. It can differ from person to person. Maxwell makes the same point: a leader is not on the same level with every person. It is never a measure of nearness to the pinnacle. The pinnacle belongs to Allah alone, and the fullest human example has already lived in the Prophet \uFDFA. A high score on Level 5 means you are preparing well to hand the trust on. It does not mean you have arrived.";
   var G_SOURCE = "Maxwell: John C. Maxwell, The 5 Levels of Leadership (New York: Center Street, 2011).";
-  var PRIVACY = "This page runs entirely in your browser. Nothing you enter is sent to any server, and there is no analytics or tracking. Your answers are saved in this browser, on this device only. Files you export are yours to keep or to send to whomever you choose.";
+  var PRIVACY = "This page runs entirely in your browser. Nothing is sent unless you press Share coded ratings for training. That send contains ratings and a random code only. Name, role, organization, and team are left out. There is no analytics or tracking. Your answers stay in this browser, on this device, until you export them or choose to share.";
+  var SHARE_URL = "https://api.web3forms.com/submit";
+  var SHARE_KEY = "7e2847d1-11a8-4428-8d10-2890efc41125";
+  var SHARE_NOTE = "Send these ratings to Design for Lean for training and analysis. The message contains the ratings and a random code only. Name, role, organization, and team are left out. The code lets a leader's ratings and the team's ratings be studied together.";
   var PART_A_HELP = "Read each statement and choose the number that best describes what you actually do, not what you intend. Think of the last three months. Answer for one team at a time; if you lead several groups, you may get different results for each.";
   var SCALE_LEGEND = "1 = Never   2 = Rarely   3 = Sometimes   4 = Often   5 = Always";
   var WARN_SELF = "These statements describe failure modes, not strengths. Rate how often they actually happen, not how often you intend to avoid them. In this section, Never (1) is the healthy answer and Always (5) is a warning. Use the same scale and the same three-month window.";
@@ -45,7 +48,9 @@
     showInvite: false,
     openClusters: Object.create(null),
     rater: { setup: null, raterId: "", answers: Object.create(null) },
-    fac: { setup: null, rows: [], accepted: [] }
+    fac: { setup: null, rows: [], accepted: [] },
+    pendingShare: null,
+    sending: false
   };
 
   function detectStorage() {
@@ -204,7 +209,7 @@
   }
 
   function footer() {
-    return '<footer>Content version ' + esc(content.contentVersion) + ". Local assessment. Nothing on this page is sent to a server.</footer>";
+    return '<footer>Content version ' + esc(content.contentVersion) + ". Local assessment. Ratings stay on this device unless you export them or choose Share coded ratings for training.</footer>";
   }
 
   function field(id, label, value, bind, type, complete) {
@@ -560,6 +565,7 @@
     html += '<button type="button" class="primary" data-action="print-report">Print report</button>';
     html += '<button type="button" data-action="export-assessment">Export my file</button>';
     html += '<button type="button" data-action="export-csv">Export CSV</button>';
+    html += '<button type="button" data-action="share-ask" data-share="leader">Share coded ratings for training</button>';
     html += '<button type="button" data-action="toggle-invite">Invite raters</button>';
     html += '<label class="file-btn">Add team view<input type="file" accept="application/json,.json" data-action="import-summary"></label>';
     html += '<button type="button" data-action="start-new">Start a new assessment</button></div>';
@@ -815,6 +821,7 @@
       html += '<button type="button" class="texty" data-action="clear" data-id="' + item.id + '">Clear</button></fieldset>';
     });
     html += '<div class="buttons"><button type="button" class="primary" data-action="export-rater">Export my ratings</button>';
+    html += '<button type="button" data-action="share-ask" data-share="rater">Share coded ratings for training</button>';
     html += '<button type="button" data-action="clear-rater">Clear my answers from this browser</button></div>';
     return html;
   }
@@ -844,7 +851,8 @@
       html += "<p>Only " + S.fac.accepted.length + " rater(s) so far. Fewer than three raters cannot stay anonymous, so team results are not shown.</p>";
     }
     if (S.fac.rows.length) html += '<button type="button" data-action="fac-clear">Clear loaded files</button> ';
-    html += '<button type="button" class="primary" data-action="export-summary"' + (S.fac.accepted.length < 3 ? " disabled" : "") + ">Export team summary</button>";
+    html += '<button type="button" class="primary" data-action="export-summary"' + (S.fac.accepted.length < 3 ? " disabled" : "") + ">Export team summary</button> ";
+    html += '<button type="button" data-action="share-ask" data-share="team"' + (S.fac.accepted.length < 3 ? " disabled" : "") + ">Share coded team summary for training</button>";
     return html;
   }
 
@@ -864,6 +872,95 @@
       html += "</ul>";
     }
     return html;
+  }
+
+  function trainingReady(source) {
+    if (source === "leader") {
+      if (!S.current) return { error: "Open an assessment before sharing." };
+      var missing = TLA.missingPartA(S.current.answers, idx);
+      if (missing.length) return { error: "Answer all 31 statements before sharing." };
+      var leader = TLA.trainingRecord("leader", S.current, idx);
+      if (!leader) return { error: "These ratings could not be coded for sharing." };
+      return { payload: leader };
+    }
+    if (source === "rater") {
+      if (!S.rater.setup) return { error: "Load the setup file before sharing." };
+      var unanswered = idx.quickIds.filter(function (id) {
+        var value = S.rater.answers[id];
+        return !(TLA.isScale(value) || value === "DK");
+      });
+      if (unanswered.length) return { error: "Every statement needs a rating or Don't know before sharing." };
+      var rater = TLA.trainingRecord("rater", {
+        assessmentId: S.rater.setup.assessmentId,
+        raterId: S.rater.raterId,
+        submittedOn: TLA.todayISO(),
+        contentVersion: content.contentVersion,
+        answers: S.rater.answers
+      }, idx);
+      if (!rater) return { error: "These ratings could not be coded for sharing." };
+      return { payload: rater };
+    }
+    if (!S.fac.setup || S.fac.accepted.length < 3) return { error: "A coded team summary needs at least 3 raters." };
+    var summary = TLA.buildSummary(S.fac.setup.assessmentId, S.fac.accepted, idx, content.contentVersion);
+    var team = TLA.trainingRecord("team", summary, idx);
+    if (!team) return { error: "These ratings could not be coded for sharing." };
+    return { payload: team };
+  }
+
+  function shareDialog() {
+    var source = S.pendingShare;
+    var title = source === "team" ? "Share the coded team summary?" : "Share coded ratings for training?";
+    var html = '<div class="dialog-back"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">';
+    html += '<h2 id="share-title">' + title + "</h2>";
+    html += "<p>" + SHARE_NOTE + "</p>";
+    html += '<div class="row-actions">';
+    html += '<button type="button" class="primary" id="share-send" data-action="share-send"' + (S.sending ? " disabled" : "") + ">Send coded ratings</button>";
+    html += '<button type="button" data-action="share-cancel"' + (S.sending ? " disabled" : "") + ">Cancel</button>";
+    html += "</div></div></div>";
+    return html;
+  }
+
+  function trainingFilename(payload) {
+    return "training-" + payload.source + "-" + payload.code.slice(0, 8) + ".json";
+  }
+
+  function shareFailed(payload) {
+    download(trainingFilename(payload), payload);
+    S.sending = false;
+    S.pendingShare = null;
+    S.notice = "";
+    S.error = "The send did not go through. A coded file was downloaded. Email it to info@designforlean.com. It has no name, role, organization, or team.";
+    render();
+  }
+
+  function postTraining(payload) {
+    S.sending = true;
+    S.error = "";
+    S.notice = "";
+    render();
+    var body = {
+      access_key: SHARE_KEY,
+      subject: "Trustee Leader training share (" + payload.source + " " + payload.code.slice(0, 8) + ")",
+      from_name: "Trustee Leader assessment",
+      botcheck: "",
+      message: "Coded ratings for training and analysis. No name, role, organization, or team.\n" + JSON.stringify(payload)
+    };
+    fetch(SHARE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.json();
+    }).then(function (data) {
+      if (!data || data.success !== true) { shareFailed(payload); return; }
+      S.sending = false;
+      S.pendingShare = null;
+      S.error = "";
+      S.notice = "Coded ratings sent for training. Name, role, organization, and team were not included.";
+      render();
+    }).catch(function () {
+      shareFailed(payload);
+    });
   }
 
   function dialogHtml() {
@@ -891,6 +988,7 @@
     else html += facilitatorView();
     html += footer();
     if (S.dialog) html += dialogHtml();
+    if (S.pendingShare) html += shareDialog();
     return html;
   }
 
@@ -904,8 +1002,8 @@
     }
     document.getElementById("app").innerHTML = view();
     fillPrint();
-    if (S.dialog) {
-      var button = document.getElementById(String((S.dialog.raw && S.dialog.raw.updatedAt) || "") >= String((S.dialog.existing && S.dialog.existing.updatedAt) || "") ? "dlg-replace" : "dlg-cancel");
+    if (S.dialog || S.pendingShare) {
+      var button = document.getElementById(S.pendingShare ? "share-send" : (String((S.dialog.raw && S.dialog.raw.updatedAt) || "") >= String((S.dialog.existing && S.dialog.existing.updatedAt) || "") ? "dlg-replace" : "dlg-cancel"));
       if (button) button.focus();
       return;
     }
@@ -1300,6 +1398,22 @@
       render();
       return;
     }
+    if (action === "share-ask") {
+      var ready = trainingReady(target.dataset.share);
+      if (ready.error) { S.error = ready.error; S.pendingShare = null; render(); return; }
+      S.error = "";
+      S.pendingShare = target.dataset.share;
+      render();
+      return;
+    }
+    if (action === "share-cancel") { S.pendingShare = null; render(); return; }
+    if (action === "share-send") {
+      if (S.sending || !S.pendingShare) return;
+      var packed = trainingReady(S.pendingShare);
+      if (packed.error) { S.pendingShare = null; S.error = packed.error; render(); return; }
+      postTraining(packed.payload);
+      return;
+    }
     if (action === "export-summary") {
       if (!S.fac.setup || S.fac.accepted.length < 3) return;
       var summary = TLA.buildSummary(S.fac.setup.assessmentId, S.fac.accepted, idx, content.contentVersion);
@@ -1354,7 +1468,11 @@
   }, true);
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && S.dialog) { S.dialog = null; render(); }
+    if (event.key === "Escape" && (S.dialog || S.pendingShare) && !S.sending) {
+      S.dialog = null;
+      S.pendingShare = null;
+      render();
+    }
   });
 
   window.addEventListener("hashchange", function () { S.error = ""; render(); });
