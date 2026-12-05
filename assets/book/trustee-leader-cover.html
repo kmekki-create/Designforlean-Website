@@ -34,9 +34,10 @@ html, body { margin: 0; background: #111; }
 }
 .inner {
   position: absolute;
-  inset: 48px 46px 44px;
+  inset: 42px 36px 40px;
   display: flex;
   flex-direction: column;
+  container-type: inline-size;
 }
 .brand {
   display: flex;
@@ -54,11 +55,11 @@ html, body { margin: 0; background: #111; }
 .bars i:nth-child(2) { height: 13px; }
 .bars i:nth-child(3) { height: 18px; }
 .mark {
-  margin-top: 78px;
+  margin-top: 48px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  width: 250px;
+  gap: 10px;
+  width: 100%;
 }
 .mark span {
   display: block;
@@ -72,55 +73,55 @@ html, body { margin: 0; background: #111; }
 .mark span:nth-child(4) { width: 82%; }
 .mark span:nth-child(5) { width: 100%; }
 .kicker {
-  margin-top: 56px;
+  margin-top: 40px;
   color: #e8be72;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 560;
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 h1 {
-  margin: 10px 0 0;
-  font-size: 68px;
+  margin: 8px 0 0;
+  font-size: 18.6cqi;
   font-weight: 560;
-  letter-spacing: -0.035em;
-  line-height: 0.92;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
 }
 .rule {
-  width: 56px;
-  height: 2px;
-  margin: 28px 0 18px;
+  width: 72px;
+  height: 3px;
+  margin: 22px 0 16px;
   background: #d9a441;
 }
 .sub {
   margin: 0;
-  max-width: 390px;
   color: #d5d7dc;
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 450;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
 }
 .counts {
   display: flex;
-  gap: 28px;
+  justify-content: space-between;
+  gap: 16px;
   list-style: none;
-  margin: 32px 0 0;
+  width: 100%;
+  margin: 28px 0 0;
   padding: 0;
 }
 .counts li { display: flex; flex-direction: column; min-width: 0; }
 .counts strong {
   color: #f3d189;
-  font-size: 36px;
+  font-size: 48px;
   font-weight: 560;
   letter-spacing: -0.04em;
   line-height: 1;
 }
 .counts span {
-  margin-top: 6px;
-  max-width: 88px;
+  margin-top: 8px;
   color: #b7b9bf;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 560;
   letter-spacing: 0.08em;
   line-height: 1.25;
@@ -128,19 +129,18 @@ h1 {
 }
 .foot { margin-top: auto; }
 .app {
-  margin: 0 0 22px;
-  max-width: 360px;
+  margin: 0 0 20px;
   color: #e8be72;
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 560;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 .author {
   margin: 0;
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 560;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 .role {
   margin: 6px 0 0;
@@ -164,14 +164,14 @@ h1 {
       <p class="kicker">The</p>
       <h1>Trustee<br>Leader</h1>
       <div class="rule"></div>
-      <p class="sub">Leading with Character<br>Through the 99 Beautiful<br>Names of Allah</p>
+      <p class="sub">Leading with Character Through<br>the 99 Beautiful Names of Allah</p>
       <ul class="counts">
         <li><strong>7</strong><span>Essentials</span></li>
         <li><strong>7</strong><span>Clusters</span></li>
         <li><strong>99</strong><span>Beautiful Names</span></li>
       </ul>
       <div class="foot">
-        <p class="app">Includes the Trustee Leader<br>Self-Assessment</p>
+        <p class="app">Test where you stand<br>on the Leadership Ladder</p>
         <p class="author">Khalid Mekki, PhD</p>
       </div>
     </div>
