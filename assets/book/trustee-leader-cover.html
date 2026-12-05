@@ -101,7 +101,41 @@ h1 {
   line-height: 1.35;
   letter-spacing: -0.015em;
 }
+.counts {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+}
+.counts li { display: flex; flex-direction: column; min-width: 0; }
+.counts strong {
+  color: #f3d189;
+  font-size: 36px;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.counts span {
+  margin-top: 6px;
+  max-width: 88px;
+  color: #b7b9bf;
+  font-size: 12px;
+  font-weight: 560;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
 .foot { margin-top: auto; }
+.app {
+  margin: 0 0 22px;
+  max-width: 360px;
+  color: #e8be72;
+  font-size: 20px;
+  font-weight: 560;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
 .author {
   margin: 0;
   font-size: 18px;
@@ -131,7 +165,13 @@ h1 {
       <h1>Trustee<br>Leader</h1>
       <div class="rule"></div>
       <p class="sub">Leading with Character<br>Through the 99 Beautiful<br>Names of Allah</p>
+      <ul class="counts">
+        <li><strong>7</strong><span>Essentials</span></li>
+        <li><strong>7</strong><span>Clusters</span></li>
+        <li><strong>99</strong><span>Beautiful Names</span></li>
+      </ul>
       <div class="foot">
+        <p class="app">Includes the Trustee Leader<br>Self-Assessment</p>
         <p class="author">Khalid Mekki, PhD</p>
       </div>
     </div>
