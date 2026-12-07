@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Trustee Leader — cover alternative</title>
+<style>
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("../fonts/Inter-Variable.woff2") format("woff2");
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #111; }
+.stage { width: 600px; height: 900px; }
+.cover {
+  width: 600px;
+  height: 900px;
+  position: relative;
+  overflow: hidden;
+  background: #0a0b0d;
+  color: #f6f6f5;
+  font-family: Inter, "Segoe UI", sans-serif;
+  text-align: center;
+}
+.top {
+  height: 620px;
+  padding: 32px 28px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  container-type: inline-size;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e8be72;
+  font-size: 12px;
+  font-weight: 560;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.bars i { display: block; width: 4px; border-radius: 1px; background: linear-gradient(180deg, #f3d189, #b27f2c); }
+.bars i:nth-child(1) { height: 7px; }
+.bars i:nth-child(2) { height: 11px; }
+.bars i:nth-child(3) { height: 16px; }
+.ladder {
+  margin-top: 22px;
+  width: 92px;
+  height: 92px;
+  position: relative;
+}
+.ladder .rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f3d189, #b27f2c);
+}
+.ladder .rail.l { left: 8px; }
+.ladder .rail.r { right: 8px; }
+.ladder .rung {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: #e8be72;
+}
+.ladder .rung:nth-child(3) { top: 2px; }
+.ladder .rung:nth-child(4) { top: 23px; }
+.ladder .rung:nth-child(5) { top: 44px; }
+.ladder .rung:nth-child(6) { top: 65px; }
+.ladder .rung:nth-child(7) { top: 86px; }
+.kicker {
+  margin: 28px 0 0;
+  color: #e8be72;
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 8px 0 0;
+  width: 100%;
+  font-size: 19.4cqi;
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.sub {
+  margin: 18px 0 0;
+  max-width: 100%;
+  color: #d5d7dc;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 280px;
+  background: linear-gradient(180deg, #f3d189, #d9a441 55%, #b27f2c);
+  color: #1a1206;
+  padding: 28px 36px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.app {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.counts {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.counts li { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.counts strong {
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.counts span {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.author {
+  margin: auto 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <article class="cover">
+    <div class="top">
+      <div class="brand">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        Design for Lean
+      </div>
+      <div class="ladder" aria-hidden="true">
+        <span class="rail l"></span>
+        <span class="rail r"></span>
+        <span class="rung"></span>
+        <span class="rung"></span>
+        <span class="rung"></span>
+        <span class="rung"></span>
+        <span class="rung"></span>
+      </div>
+      <p class="kicker">The</p>
+      <h1>Trustee<br>Leader</h1>
+      <p class="sub">Leading with Character Through<br>the 99 Beautiful Names of Allah</p>
+    </div>
+    <div class="panel">
+      <p class="app">Climb the Leadership Ladder<br>and see how high you stand.</p>
+      <ul class="counts">
+        <li><strong>7</strong><span>Essentials</span></li>
+        <li><strong>10</strong><span>Warnings</span></li>
+        <li><strong>99</strong><span>Beautiful Names</span></li>
+      </ul>
+      <p class="author">Khalid Mekki, PhD</p>
+    </div>
+  </article>
+</div>
+</body>
+</html>
