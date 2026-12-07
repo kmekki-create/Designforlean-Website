@@ -26,10 +26,11 @@ html, body { margin: 0; background: #111; }
 }
 .top {
   height: 620px;
-  padding: 36px 40px 0;
+  padding: 32px 28px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  container-type: inline-size;
 }
 .brand {
   display: flex;
@@ -47,34 +48,34 @@ html, body { margin: 0; background: #111; }
 .bars i:nth-child(2) { height: 11px; }
 .bars i:nth-child(3) { height: 16px; }
 .ladder {
-  margin-top: 36px;
-  width: 168px;
-  height: 168px;
+  margin-top: 22px;
+  width: 92px;
+  height: 92px;
   position: relative;
 }
 .ladder .rail {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: 3px;
   border-radius: 2px;
   background: linear-gradient(180deg, #f3d189, #b27f2c);
 }
-.ladder .rail.l { left: 18px; }
-.ladder .rail.r { right: 18px; }
+.ladder .rail.l { left: 8px; }
+.ladder .rail.r { right: 8px; }
 .ladder .rung {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  height: 4px;
+  left: 8px;
+  right: 8px;
+  height: 3px;
   border-radius: 2px;
   background: #e8be72;
 }
-.ladder .rung:nth-child(3) { top: 8px; }
-.ladder .rung:nth-child(4) { top: 44px; }
-.ladder .rung:nth-child(5) { top: 80px; }
-.ladder .rung:nth-child(6) { top: 116px; }
-.ladder .rung:nth-child(7) { top: 152px; }
+.ladder .rung:nth-child(3) { top: 2px; }
+.ladder .rung:nth-child(4) { top: 23px; }
+.ladder .rung:nth-child(5) { top: 44px; }
+.ladder .rung:nth-child(6) { top: 65px; }
+.ladder .rung:nth-child(7) { top: 86px; }
 .kicker {
   margin: 28px 0 0;
   color: #e8be72;
@@ -85,14 +86,15 @@ html, body { margin: 0; background: #111; }
 }
 h1 {
   margin: 8px 0 0;
-  font-size: 64px;
+  width: 100%;
+  font-size: 19.4cqi;
   font-weight: 560;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
 }
 .sub {
   margin: 18px 0 0;
-  max-width: 460px;
+  max-width: 100%;
   color: #d5d7dc;
   font-size: 20px;
   font-weight: 450;
@@ -168,7 +170,7 @@ h1 {
       </div>
       <p class="kicker">The</p>
       <h1>Trustee<br>Leader</h1>
-      <p class="sub">Leading with Character Through the 99 Beautiful Names of Allah</p>
+      <p class="sub">Leading with Character Through<br>the 99 Beautiful Names of Allah</p>
     </div>
     <div class="panel">
       <p class="app">Climb the Leadership Ladder<br>and see how high you stand.</p>
