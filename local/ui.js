@@ -292,6 +292,11 @@
     return html;
   }
 
+  function lengthNote(moving) {
+    var n = TLA.counts(idx);
+    return '<p class="small">Quick is ' + n.quick + " ratings. Full is " + n.full + " ratings and can be done in several sittings." + (moving ? " Moving to Full keeps the answers you already gave." : "") + "</p>";
+  }
+
   function identityFields(assessment) {
     var html = '<form autocomplete="on"><fieldset class="setup"><legend>This assessment</legend>';
     html += field("leader-name", "Leader name", assessment.leader.name, "name", "text", "name");
@@ -303,7 +308,7 @@
     html += '<label class="field" for="length">Length</label><select id="length" data-bind="length">';
     html += '<option value="quick"' + (assessment.length !== "full" ? " selected" : "") + ">Quick</option>";
     html += '<option value="full"' + (assessment.length === "full" ? " selected" : "") + ">Full</option></select>";
-    html += '<p class="small">Quick is 38 ratings. Full is 115 ratings and can be done in several sittings. Moving to Full keeps the answers you already gave.</p>';
+    html += lengthNote(true);
     html += '<div class="row-actions"><button type="button" data-action="another-team">Start another assessment for a different team</button>';
     html += '<button type="button" data-action="refresh">Show the statements</button>';
     html += '<button type="button" data-action="toggle-invite">Invite raters</button></div>';
@@ -316,7 +321,7 @@
     var answers = assessment.answers;
     var missing = TLA.missingPartA(answers, idx);
     var html = '<div class="scale-sticky">' + SCALE_LEGEND + "</div>";
-    html += '<p aria-live="polite">' + answeredCount(idx.partAIds, answers) + " of 31 answered</p>";
+    html += '<p aria-live="polite">' + answeredCount(idx.partAIds, answers) + " of " + idx.partAIds.length + " answered</p>";
     html += '<p><button type="button" data-action="first-unanswered">Go to first unanswered</button></p>';
     html += '<h2 class="band band-do">Leadership behaviors</h2><p>' + PART_A_HELP + "</p>";
     idx.orderA.forEach(function (id, index) {
@@ -331,9 +336,9 @@
       html += ratings(id, answers[id], false) + "</fieldset>";
     });
     if (missing.length) {
-      html += "<p>Answer all 31 statements to see your level.</p><p>Missing: " + missing.map(function (id) { return esc(TLA.partANumber(id, idx)); }).join(", ") + "</p>";
+      html += "<p>Answer all " + idx.partAIds.length + " statements to see your level.</p><p>Missing: " + missing.map(function (id) { return esc(TLA.partANumber(id, idx)); }).join(", ") + "</p>";
     } else {
-      html += '<p class="note">All 31 statements are answered. <a href="#/results">See your level</a></p>';
+      html += '<p class="note">All ' + idx.partAIds.length + ' statements are answered. <a href="#/results">See your level</a></p>';
     }
     html += draftNote();
     html += '<h2 class="band band-essential">Essentials</h2><p>' + HUMAN + "</p><p>" + ESSENTIAL_HELP + "</p>";
@@ -392,7 +397,7 @@
     html += '<p class="small">One team at a time. A leader of several groups may get different results for each.</p>';
     html += field("assessment-date", "Assessment date", d.date, "draft-date", "date");
     html += '<label class="field" for="length">Length</label><select id="length" data-bind="draft-length"><option value="quick"' + (d.length !== "full" ? " selected" : "") + '>Quick</option><option value="full"' + (d.length === "full" ? " selected" : "") + ">Full</option></select>";
-    html += '<p class="small">Quick is 38 ratings. Full is 115 ratings and can be done in several sittings.</p>';
+    html += lengthNote(false);
     html += '<div class="row-actions"><button type="button" class="primary" data-action="create">Continue</button></div></form>';
     return html;
   }
@@ -529,7 +534,7 @@
   function resultsBody(assessment) {
     var missing = TLA.missingPartA(assessment.answers, idx);
     if (missing.length) {
-      return "<p>Answer all 31 statements to see your level.</p><p>Missing: " + missing.map(function (id) { return esc(TLA.partANumber(id, idx)); }).join(", ") + '</p><p><a href="#/leader">Back to the statements</a></p>';
+      return "<p>Answer all " + idx.partAIds.length + " statements to see your level.</p><p>Missing: " + missing.map(function (id) { return esc(TLA.partANumber(id, idx)); }).join(", ") + '</p><p><a href="#/leader">Back to the statements</a></p>';
     }
     var bundle = bundleOf(assessment);
     var html = '<p class="guard">' + esc(G_SHORT) + "</p>";
@@ -558,7 +563,7 @@
   }
 
   function resultsView() {
-    if (!S.current) return '<p>Answer all 31 statements to see your level.</p><p><a href="#/leader">I am the leader</a></p>';
+    if (!S.current) return '<p>Answer all ' + idx.partAIds.length + ' statements to see your level.</p><p><a href="#/leader">I am the leader</a></p>';
     var html = "<h1>Results</h1>" + monthsBanner(S.current) + resultsBody(S.current);
     html += '<div class="buttons">';
     html += '<a class="button" href="#/plan">See my action plan</a>';
@@ -593,7 +598,7 @@
 
   function planBody(assessment, interactive) {
     var missing = TLA.missingPartA(assessment.answers, idx);
-    if (missing.length) return "<p>Answer all 31 statements to see your level.</p>";
+    if (missing.length) return "<p>Answer all " + idx.partAIds.length + " statements to see your level.</p>";
     var bundle = bundleOf(assessment);
     var plan = bundle.plan;
     var html = "<p>" + (bundle.basis === "team" ? "Based on your team's view" : "Based on your own answers") + "</p>";
@@ -738,7 +743,7 @@
   }
 
   function planView() {
-    if (!S.current) return "<p>Answer all 31 statements to see your level.</p>";
+    if (!S.current) return "<p>Answer all " + idx.partAIds.length + " statements to see your level.</p>";
     var html = "<h1>Action plan</h1>" + monthsBanner(S.current) + planBody(S.current, true);
     html += '<div class="buttons"><button type="button" data-action="print-card">Print leader card</button><button type="button" data-action="print-report">Print report</button></div>';
     return html;
@@ -761,7 +766,7 @@
 
   function cardBody(assessment) {
     var missing = TLA.missingPartA(assessment.answers, idx);
-    if (missing.length) return "<p>Answer all 31 statements to see your level.</p>";
+    if (missing.length) return "<p>Answer all " + idx.partAIds.length + " statements to see your level.</p>";
     var bundle = bundleOf(assessment);
     var pack = bundle.team ? bundle.team.strengths : bundle.selfStrengths;
     var stop = null;
@@ -802,7 +807,7 @@
     html += "<p>" + esc(setup.team) + " · " + esc(setup.date) + "</p>";
     html += "<p>" + ANON + "</p>";
     html += '<div class="scale-sticky">' + SCALE_LEGEND + "</div>";
-    html += '<p aria-live="polite">' + answeredCount(idx.quickIds, answers) + " of 38 answered</p>";
+    html += '<p aria-live="polite">' + answeredCount(idx.quickIds, answers) + " of " + idx.quickIds.length + " answered</p>";
     html += '<p><button type="button" data-action="first-unanswered">Go to first unanswered</button></p>';
     html += "<p>" + RATER_HELP + '</p>' + draftNote() + '<h2 class="band band-do">Leadership behaviors</h2>';
     idx.orderA.forEach(function (id, index) {
@@ -878,7 +883,7 @@
     if (source === "leader") {
       if (!S.current) return { error: "Open an assessment before sharing." };
       var missing = TLA.missingPartA(S.current.answers, idx);
-      if (missing.length) return { error: "Answer all 31 statements before sharing." };
+      if (missing.length) return { error: "Answer all " + idx.partAIds.length + " statements before sharing." };
       var leader = TLA.trainingRecord("leader", S.current, idx);
       if (!leader) return { error: "These ratings could not be coded for sharing." };
       return { payload: leader };

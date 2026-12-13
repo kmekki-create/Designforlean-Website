@@ -29,8 +29,6 @@
     MAX_GAPS: 3,
     MAX_NAMES: 3,
     TOP_TEN_MIN: 5,
-    TEAM_NEED_OF_6: 4,
-    TEAM_NEED_OF_7: 5,
     SCALE_MIN: 1,
     SCALE_MAX: 5,
     INDEX_KEY: "tla.v1.index",
@@ -208,7 +206,7 @@
 
   function levelNeed(mode, count) {
     if (mode === "self") return count;
-    return count === 7 ? CONFIG.TEAM_NEED_OF_7 : CONFIG.TEAM_NEED_OF_6;
+    return Math.ceil((2 * count) / 3);
   }
 
   function scoreLevels(stat, mode, idx) {
@@ -1272,7 +1270,7 @@
       attributes: idx.attributes.length,
       table52: idx.warnings.length,
       quick: idx.quickIds.length,
-      full: idx.askedIds.length,
+      full: idx.fullIds.length,
       clusters: clusterCounts,
       levels: levelCounts
     };

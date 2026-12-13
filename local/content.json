@@ -50,7 +50,8 @@
    "A20",
    "A21",
    "A22",
-   "A23"
+   "A23",
+   "A24"
   ],
   "display_order_W": [
    "W1",
@@ -60,7 +61,8 @@
    "W5",
    "W6",
    "W7",
-   "W8"
+   "W8",
+   "W9"
   ],
   "items": [
    {
@@ -352,6 +354,16 @@
     "also_fills": "N38"
    },
    {
+    "id": "A24",
+    "level": 3,
+    "reverse": false,
+    "self": "I place each person in the role that fits their strengths, even when another arrangement would be easier for me.",
+    "rater": "This leader places each person in the role that fits their strengths, even when another arrangement would be easier for them.",
+    "basis": "Al-Muqaddim & Al-Mu'akhkhir",
+    "table52": null,
+    "source": "Change Request 04, approved 2026-12-13. Chapter 2 Level 3 reflection on placing each person in the role that fits them."
+   },
+   {
     "id": "W1",
     "level": 1,
     "reverse": true,
@@ -459,6 +471,16 @@
     ],
     "legacy_id": "3.6",
     "source": "appendix_c_redesign_draft.md Section B item W8 (current appendix_c.txt 3.6); wording identical to appendix_c.txt apart from the removed (R) tag"
+   },
+   {
+    "id": "W9",
+    "level": 1,
+    "reverse": true,
+    "self": "I pursue titles or authority for their own sake, more than for the good the role lets me do.",
+    "rater": "This leader seems to pursue titles or authority for their own sake, more than for the good the role brings.",
+    "basis": "Warning: seeking authority for its own sake (Level 1 warning, Ch2)",
+    "table52": [],
+    "source": "Change Request 04, approved 2026-12-13. Chapter 2 Level 1 warning: seeking authority for its own sake."
    }
   ],
   "levels": [
@@ -476,7 +498,8 @@
      "A20",
      "A15",
      "W1",
-     "W6"
+     "W6",
+     "W9"
     ],
     "reflection": [
      "Did I seek this role, or was I given it? What does my answer suggest about where my help will come from?",
@@ -587,6 +610,7 @@
      "A16",
      "A21",
      "A11",
+     "A24",
      "W3",
      "W8"
     ],
@@ -628,7 +652,8 @@
       "label": "Al-Muqaddim & Al-Mu'akhkhir",
       "attr": 60,
       "item_ids": [
-       "A11"
+       "A11",
+       "A24"
       ]
      }
     ],
@@ -2509,10 +2534,9 @@
    }
   ],
   "counts": {
-   "quick": 38,
-   "full": 115,
-   "full_was": 122,
-   "part_a": 31,
+   "quick": 40,
+   "full": 124,
+   "part_a": 33,
    "essentials": 7,
    "attributes_in_profile": 74,
    "attributes_asked_separately": 67,

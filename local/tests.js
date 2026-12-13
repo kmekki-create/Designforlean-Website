@@ -75,19 +75,19 @@ if (process.argv.indexOf("--tz-child") !== -1) {
 
 check("counts", function () {
   var c = TLA.counts(idx);
-  assert.strictEqual(c.partA, 31);
-  assert.strictEqual(c.behaviors, 23);
-  assert.strictEqual(c.warnings, 8);
+  assert.strictEqual(c.partA, 33);
+  assert.strictEqual(c.behaviors, 24);
+  assert.strictEqual(c.warnings, 9);
   assert.strictEqual(c.essentials, 7);
   assert.strictEqual(c.attributes, 74);
   assert.strictEqual(c.table52, 10);
-  assert.strictEqual(c.quick, 38);
-  assert.strictEqual(c.full, 115);
+  assert.strictEqual(c.quick, 40);
+  assert.strictEqual(c.full, 124);
   assert.strictEqual(content.contentVersion, "2.0");
   assert.strictEqual(idx.askedIds.indexOf("N8"), -1);
   assert.strictEqual(idx.askedIds.filter(function (id) { return id === "A16"; }).length, 1);
   assert.ok(idx.askedIds.indexOf("N29") !== -1);
-  assert.deepStrictEqual(c.levels, { 1: 6, 2: 6, 3: 7, 4: 6, 5: 6 });
+  assert.deepStrictEqual(c.levels, { 1: 7, 2: 6, 3: 8, 4: 6, 5: 6 });
   assert.deepStrictEqual(c.clusters, { 1: 6, 2: 12, 3: 10, 4: 14, 5: 14, 6: 9, 7: 9 });
 });
 
@@ -159,9 +159,9 @@ check("T2 all 1s", function () {
   var view = selfView(answers);
   assert.strictEqual(view.scored.established, 0);
   assert.strictEqual(view.scored.status[1], "not_established");
-  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "2.33");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "2.71");
   assert.strictEqual(TLA.trunc2(view.scored.avg[2]), "2.33");
-  assert.strictEqual(TLA.trunc2(view.scored.avg[3]), "2.14");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[3]), "2.00");
   assert.strictEqual(TLA.trunc2(view.scored.avg[4]), "1.66");
   assert.strictEqual(TLA.trunc2(view.scored.avg[5]), "1.66");
   assert.strictEqual(view.scored.status[4], "not_established");
@@ -169,21 +169,30 @@ check("T2 all 1s", function () {
   assert.strictEqual(view.headlines[0], "You are working toward Level 1, which is where every leader begins.");
 });
 
-check("T3 single Often warning", function () {
+check("T3 exactly 4.5", function () {
   var answers = base();
-  answers.W1 = 4;
+  answers.W3 = 5;
   var view = selfView(answers);
-  assert.strictEqual(view.scored.status[1], "established_with_warning");
-  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "4.50");
+  assert.strictEqual(view.scored.status[3], "established_with_warning");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[3]), "4.50");
+  assert.strictEqual(view.scored.status[1], "established");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "5.00");
   assert.strictEqual(view.scored.status[2], "established");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[2]), "5.00");
+  assert.strictEqual(view.scored.status[4], "established");
+  assert.strictEqual(view.scored.status[5], "established");
   assert.strictEqual(view.scored.established, 5);
-  assert.deepStrictEqual(view.live.map(function (item) { return item.id; }), ["W1"]);
+  assert.deepStrictEqual(view.live.map(function (item) { return item.id; }), ["W3"]);
   assert.strictEqual(view.headlines[0], "Your established level: Level 5, Returning the Trust (established, with a warning)");
+  var often = base();
+  often.W1 = 4;
+  var level1 = selfView(often);
+  assert.strictEqual(TLA.trunc2(level1.scored.avg[1]), "4.57");
   var stat = view.stat;
   stat.__mode = "self";
   var plan = TLA.buildPlan(stat, answers, idx);
   assert.strictEqual(plan.focuses[0].type, "STOP");
-  assert.strictEqual(plan.focuses[0].itemId, "W1");
+  assert.strictEqual(plan.focuses[0].itemId, "W3");
 });
 
 check("T4 single Always blocks", function () {
@@ -191,7 +200,7 @@ check("T4 single Always blocks", function () {
   answers.W1 = 5;
   var view = selfView(answers);
   assert.strictEqual(view.scored.status[1], "not_established");
-  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "4.33");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "4.42");
   assert.strictEqual(view.scored.status[2], "blocked");
   assert.strictEqual(TLA.trunc2(view.scored.avg[2]), "5.00");
   assert.strictEqual(view.scored.status[5], "blocked");
@@ -202,27 +211,27 @@ check("T4 single Always blocks", function () {
   assert.strictEqual(TLA.blockedNote(view.scored), "A high Level 2 average sitting on an unestablished Level 1 is not Level 2. It means Level 1 is where the work is.");
 });
 
-check("T4b 7-item truncation", function () {
+check("T4b truncation", function () {
   var answers = base();
-  answers.W3 = 5;
+  answers.W1 = 5;
   var view = selfView(answers);
-  assert.strictEqual(view.scored.status[1], "established");
-  assert.strictEqual(view.scored.status[2], "established");
-  assert.strictEqual(view.scored.status[3], "not_established");
-  assert.strictEqual(TLA.trunc2(view.scored.avg[3]), "4.42");
-  assert.notStrictEqual(TLA.trunc2(view.scored.avg[3]), "4.43");
+  assert.strictEqual(view.scored.status[1], "not_established");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "4.42");
+  assert.notStrictEqual(TLA.trunc2(view.scored.avg[1]), "4.43");
+  assert.strictEqual(view.scored.status[2], "blocked");
+  assert.strictEqual(view.scored.status[3], "blocked");
   assert.strictEqual(view.scored.status[4], "blocked");
   assert.strictEqual(view.scored.status[5], "blocked");
-  assert.strictEqual(view.scored.established, 2);
-  assert.strictEqual(view.headlines[0], "Your established level: Level 2, Trusted");
+  assert.strictEqual(view.scored.established, 0);
+  assert.strictEqual(view.headlines[0], "You are working toward Level 1, which is where every leader begins.");
 });
 
-check("T4c Often on 7-item level", function () {
+check("T4c Often on the 8-item level", function () {
   var answers = base();
   answers.W3 = 4;
   var view = selfView(answers);
   assert.strictEqual(view.scored.status[3], "established_with_warning");
-  assert.strictEqual(TLA.trunc2(view.scored.avg[3]), "4.57");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[3]), "4.62");
   assert.strictEqual(view.scored.established, 5);
   assert.strictEqual(view.live[0].id, "W3");
 });
@@ -235,10 +244,10 @@ check("T5a team minimum met", function () {
   var scored = TLA.scoreLevels(stat, "team", idx);
   assert.strictEqual(scored.status[1], "established");
   assert.strictEqual(TLA.trunc2(scored.avg[1]), "5.00");
-  assert.strictEqual(scored.scoredCount[1].n, 4);
-  assert.strictEqual(TLA.basedOnText(scored, 1), "based on 4 of 6 items");
+  assert.strictEqual(scored.scoredCount[1].n, 5);
+  assert.strictEqual(TLA.basedOnText(scored, 1), "based on 5 of 7 items");
   assert.strictEqual(scored.established, 5);
-  assert.strictEqual(scored.scoredCount[3].n, 7);
+  assert.strictEqual(scored.scoredCount[3].n, 8);
 });
 
 check("T5b team minimum missed", function () {
@@ -249,25 +258,25 @@ check("T5b team minimum missed", function () {
   var scored = TLA.scoreLevels(stat, "team", idx);
   var live = TLA.liveWarnings(stat, idx);
   assert.strictEqual(scored.status[1], "unscored");
-  assert.strictEqual(scored.scoredCount[1].n, 3);
+  assert.strictEqual(scored.scoredCount[1].n, 4);
   assert.strictEqual(scored.status[2], "blocked");
   assert.strictEqual(TLA.trunc2(scored.avg[2]), "5.00");
   assert.strictEqual(scored.established, 0);
-  assert.strictEqual(TLA.headlines(scored, live, idx, "team")[0], "Not enough answers to score Level 1 (3 of 6 items scored; 4 needed).");
+  assert.strictEqual(TLA.headlines(scored, live, idx, "team")[0], "Not enough answers to score Level 1 (4 of 7 items scored; 5 needed).");
 });
 
-check("T5c level 3 needs 5 of 7", function () {
+check("T5c level 3 needs 6 of 8", function () {
   var id = "c".repeat(32);
   var run1 = raterBase({}, ["A1", "A6"]);
   var s1 = TLA.statFromSummary(idx.partAIds, summaryFromLists(id, [run1, clone(run1), clone(run1)]));
   var scored1 = TLA.scoreLevels(s1, "team", idx);
   assert.strictEqual(scored1.status[3], "established");
-  assert.strictEqual(scored1.scoredCount[3].n, 5);
+  assert.strictEqual(scored1.scoredCount[3].n, 6);
   var run2 = raterBase({}, ["A1", "A6", "W3"]);
   var s2 = TLA.statFromSummary(idx.partAIds, summaryFromLists(id, [run2, clone(run2), clone(run2)]));
   var scored2 = TLA.scoreLevels(s2, "team", idx);
   assert.strictEqual(scored2.status[3], "unscored");
-  assert.strictEqual(scored2.scoredCount[3].n, 4);
+  assert.strictEqual(scored2.scoredCount[3].n, 5);
   assert.strictEqual(scored2.status[1], "established");
   assert.strictEqual(scored2.status[2], "established");
   assert.strictEqual(scored2.established, 2);
@@ -285,7 +294,7 @@ check("T5d item needs 3 raters", function () {
   var stat = TLA.statFromSummary(idx.partAIds, summary);
   assert.strictEqual(stat.A5.mean, null);
   var scored = TLA.scoreLevels(stat, "team", idx);
-  assert.strictEqual(scored.scoredCount[1].n, 5);
+  assert.strictEqual(scored.scoredCount[1].n, 6);
   assert.strictEqual(scored.status[1], "established");
   assert.strictEqual(TLA.trunc2(scored.avg[1]), "5.00");
 });
@@ -367,7 +376,7 @@ check("T7 blind spots on warnings", function () {
   assert.strictEqual(teamScored.status[2], "not_established");
   assert.strictEqual(TLA.trunc2(teamScored.avg[2]), "4.11");
   assert.strictEqual(teamScored.status[3], "blocked");
-  assert.strictEqual(TLA.trunc2(teamScored.avg[3]), "4.71");
+  assert.strictEqual(TLA.trunc2(teamScored.avg[3]), "4.75");
   assert.strictEqual(teamScored.status[4], "blocked");
   assert.strictEqual(teamScored.established, 1);
   assert.deepStrictEqual(teamLive.map(function (item) { return item.id; }), ["W2"]);
@@ -420,7 +429,7 @@ check("T11 plan", function () {
   answers.N30 = 4;
   var view = selfView(answers);
   assert.strictEqual(view.scored.status[1], "established_with_warning");
-  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "4.50");
+  assert.strictEqual(TLA.trunc2(view.scored.avg[1]), "4.57");
   assert.strictEqual(view.scored.status[2], "not_established");
   assert.strictEqual(TLA.trunc2(view.scored.avg[2]), "4.33");
   assert.strictEqual(view.scored.status[3], "blocked");
@@ -522,8 +531,8 @@ check("months and check-in window", function () {
 });
 
 check("T12 one rating feeds the Name, the export, and the plan", function () {
-  assert.strictEqual(idx.askedIds.length, 115);
-  assert.strictEqual(idx.quickIds.length, 38);
+  assert.strictEqual(idx.askedIds.length, 117);
+  assert.strictEqual(idx.quickIds.length, 40);
   var answers = base();
   answers.A1 = 1;
   answers.A6 = 1;
@@ -558,12 +567,12 @@ check("T13 a Name-card rating changes the Part A item and the level average", fu
   var answers = base();
   TLA.setAnswer(answers, "A16", 4, idx);
   var before = TLA.scoreLevels(TLA.statFromAnswers(idx.partAIds, answers, idx), "self", idx);
-  assert.strictEqual(TLA.trunc2(before.avg[3]), "4.85");
+  assert.strictEqual(TLA.trunc2(before.avg[3]), "4.87");
   TLA.setAnswer(answers, "N8", 2, idx);
   assert.strictEqual(answers.A16, 2);
   assert.strictEqual(answers.N8, 2);
   var after = TLA.scoreLevels(TLA.statFromAnswers(idx.partAIds, answers, idx), "self", idx);
-  assert.strictEqual(TLA.trunc2(after.avg[3]), "4.57");
+  assert.strictEqual(TLA.trunc2(after.avg[3]), "4.62");
 });
 
 check("T14 export and import keep both ids and reject a conflict", function () {
@@ -598,8 +607,8 @@ check("T14 export and import keep both ids and reject a conflict", function () {
   assert.strictEqual(conflict.message, "A16 and N8 are a merged pair and must have the same rating.");
 });
 
-check("T15 Quick stays 38 and Full reuses the seven answers", function () {
-  assert.strictEqual(idx.quickIds.length, 38);
+check("T15 Quick stays 40 and Full reuses the seven answers", function () {
+  assert.strictEqual(idx.quickIds.length, 40);
   var id = "b2".repeat(16);
   var quick = TLA.normalize({
     kind: TLA.CONFIG.KIND_ASSESSMENT,
@@ -615,7 +624,61 @@ check("T15 Quick stays 38 and Full reuses the seven answers", function () {
   assert.strictEqual(full.answers.N8, 4);
   assert.strictEqual(full.answers.N22, 3);
   assert.strictEqual(TLA.attributeValue(full.answers, "N8", idx), 4);
-  assert.strictEqual(TLA.counts(idx).full, 115);
+  assert.strictEqual(TLA.counts(idx).full, 124);
+});
+
+check("T9 A24 and W9 are asked, scored, printed from the results, and exported", function () {
+  assert.strictEqual(idx.orderA[idx.orderA.indexOf("A23") + 1], "A24");
+  assert.strictEqual(idx.orderW[idx.orderW.indexOf("W8") + 1], "W9");
+  assert.strictEqual(idx.items.A24.level, 3);
+  assert.strictEqual(idx.items.A24.reverse, false);
+  assert.strictEqual(idx.items.A24.self, "I place each person in the role that fits their strengths, even when another arrangement would be easier for me.");
+  assert.strictEqual(idx.items.A24.rater, "This leader places each person in the role that fits their strengths, even when another arrangement would be easier for them.");
+  assert.ok(idx.levels[3].names.some(function (name) {
+    return name.item_ids.indexOf("A24") !== -1 && name.label.indexOf("Muqaddim") !== -1;
+  }));
+  assert.strictEqual(idx.items.W9.level, 1);
+  assert.strictEqual(idx.items.W9.reverse, true);
+  assert.strictEqual(idx.items.W9.self, "I pursue titles or authority for their own sake, more than for the good the role lets me do.");
+  assert.strictEqual(idx.items.W9.rater, "This leader seems to pursue titles or authority for their own sake, more than for the good the role brings.");
+  var answers = base();
+  answers.A24 = 2;
+  answers.W9 = 5;
+  var view = selfView(answers);
+  assert.ok(view.live.some(function (item) { return item.id === "W9" && item.statement === idx.items.W9.self; }));
+  var gaps = TLA.strengthsAndGaps(view.stat, idx);
+  assert.ok(gaps.gaps.some(function (row) { return row.id === "A24" && row.statement === idx.items.A24.self; }));
+  var csv = TLA.toCsv(answers, idx);
+  assert.ok(csv.indexOf("\r\nA24,2,") !== -1);
+  assert.ok(csv.indexOf("\r\nW9,5,") !== -1);
+  var id = "f6".repeat(16);
+  var saved = TLA.normalize({
+    kind: TLA.CONFIG.KIND_ASSESSMENT,
+    schemaVersion: 1,
+    assessmentId: id,
+    length: "quick",
+    answers: answers
+  }, idx);
+  assert.strictEqual(saved.answers.A24, 2);
+  assert.strictEqual(saved.answers.W9, 5);
+  var round = TLA.validate(saved, TLA.CONFIG.KIND_ASSESSMENT, idx);
+  assert.strictEqual(round.ok, true);
+  var summary = summaryFromLists(id, [raterBase({ A24: 4, W9: 5 }), raterBase({ A24: 4, W9: 5 }), raterBase({ A24: 4, W9: 5 })]);
+  assert.strictEqual(summary.items.A24.n, 3);
+  assert.strictEqual(summary.items.A24.sum, 12);
+  assert.strictEqual(summary.items.W9.sum, 15);
+  var summaryRound = TLA.validate(summary, TLA.CONFIG.KIND_SUMMARY, idx);
+  assert.strictEqual(summaryRound.ok, true);
+  var page = path.join(__dirname, "trustee-leader-assessment.html");
+  if (fs.existsSync(page)) {
+    var html = fs.readFileSync(page, "utf8");
+    assert.ok(html.indexOf(idx.items.A24.self) !== -1);
+    assert.ok(html.indexOf(idx.items.A24.rater) !== -1);
+    assert.ok(html.indexOf(idx.items.W9.self) !== -1);
+    assert.ok(html.indexOf(idx.items.W9.rater) !== -1);
+    assert.ok(html.indexOf("orderA") !== -1);
+    assert.ok(html.indexOf("orderW") !== -1);
+  }
 });
 
 check("T16 a 360 summary writes both ids and the rater saw the question once", function () {
