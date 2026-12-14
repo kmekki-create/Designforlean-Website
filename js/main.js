@@ -303,7 +303,7 @@
         .catch(function () {
           form.classList.remove("is-loading");
           submitBtn.disabled = false;
-          showStatus("error", "We couldn't reach the server. Please check your connection or email us directly at info@designforlean.com.");
+          showStatus("error", "We couldn't reach the server. Please check your connection or email us directly at kmekki@designforlean.com.");
         });
     });
 
