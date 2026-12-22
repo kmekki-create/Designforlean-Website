@@ -111,20 +111,47 @@ html, body { margin: 0; background: #111; }
   font-size: 14.5px;
   line-height: 1.45;
 }
-.levels {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
+.path {
+  margin-top: 18px;
+  position: relative;
+  width: 100%;
+  height: 118px;
 }
-.levels li {
+.path span {
+  position: absolute;
+  width: 30%;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b27f2c, #f3d189);
+}
+.path span em {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
   color: #f3d189;
-  font-size: 12px;
+  font-style: normal;
+  font-size: 11px;
   font-weight: 560;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
 }
+.path span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 5px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f3d189, #b27f2c);
+}
+.path span:nth-child(1) { left: 70%; bottom: 96px; }
+.path span:nth-child(2) { left: 52.5%; bottom: 72px; }
+.path span:nth-child(3) { left: 35%; bottom: 48px; }
+.path span:nth-child(4) { left: 17.5%; bottom: 24px; }
+.path span:nth-child(5) { left: 0; bottom: 0; }
+.path span:nth-child(5)::before { display: none; }
 .bio {
   margin-top: auto;
   display: flex;
@@ -289,13 +316,13 @@ html, body { margin: 0; background: #111; }
       <p>It joins leadership research, more than 30 years of Lean Six Sigma practice, and the 99 Beautiful Names of Allah as a framework for character. The book pairs mercy with justice, power with humility, and authority with accountability. You do not need to share the faith to use it.</p>
       <p>Five levels run from being entrusted to returning the trust. Each level asks something concrete of the way you use authority, treat people, and answer for the trust you hold.</p>
       <p>Read the book, then use the companion self-assessment to see where you stand and what to work on next. The assessment rates the essentials, the strength statements, and the warning statements, and it can compare your view with how others see you.</p>
-      <ul class="levels">
-        <li>Entrusted</li>
-        <li>Trusted</li>
-        <li>Strong and Just</li>
-        <li>Shepherd</li>
-        <li>Returning the Trust</li>
-      </ul>
+      <div class="path" aria-hidden="true">
+        <span><em>Returning the Trust</em></span>
+        <span><em>Shepherd</em></span>
+        <span><em>Strong and Just</em></span>
+        <span><em>Trusted</em></span>
+        <span><em>Entrusted</em></span>
+      </div>
       <div class="bio">
         <img src="../images/khalid-mekki.png" alt="">
         <div>
