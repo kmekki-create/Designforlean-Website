@@ -104,33 +104,23 @@ html, body { margin: 0; background: #111; }
   height: 3px;
   margin: 16px 0 16px;
   background: #d9a441;
+  flex-shrink: 0;
 }
 .back p {
-  margin: 0 0 12px;
+  margin: 0 0 9px;
   color: #d5d7dc;
   font-size: 14.5px;
   line-height: 1.45;
 }
-.levels {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-}
-.levels li {
-  color: #f3d189;
-  font-size: 12px;
-  font-weight: 560;
-  letter-spacing: 0.04em;
-}
+.audience { margin: 4px 0 0; padding-top: 14px; border-top: 1px solid rgba(232, 190, 114, 0.55); }
+.audience strong { display: block; margin: 0 0 6px; color: #f3d189; font-size: 16px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.back .audience p { margin: 0; font-size: 14px; line-height: 1.45; }
 .bio {
   margin-top: auto;
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  padding-top: 16px;
+  padding-top: 12px;
   padding-right: 168px;
 }
 .bio img {
@@ -153,7 +143,7 @@ html, body { margin: 0; background: #111; }
   line-height: 1.4;
 }
 .back p.pub {
-  margin: 32px 168px 0 0;
+  margin: 14px 168px 0 0;
   color: #e8be72;
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -289,13 +279,10 @@ html, body { margin: 0; background: #111; }
       <p>It joins leadership research, more than 30 years of Lean Six Sigma practice, and the 99 Beautiful Names of Allah as a framework for character. The book pairs mercy with justice, power with humility, and authority with accountability. You do not need to share the faith to use it.</p>
       <p>Five levels run from being entrusted to returning the trust. Each level asks something concrete of the way you use authority, treat people, and answer for the trust you hold.</p>
       <p>Read the book, then use the companion self-assessment to see where you stand and what to work on next. The assessment rates the essentials, the strength statements, and the warning statements, and it can compare your view with how others see you.</p>
-      <ul class="levels">
-        <li>Entrusted</li>
-        <li>Trusted</li>
-        <li>Strong and Just</li>
-        <li>Shepherd</li>
-        <li>Returning the Trust</li>
-      </ul>
+      <div class="audience">
+        <strong>This book is for each of us who leads, in a family, a business, a community, or a nation.</strong>
+        <p>It is written for parents raising the children who will shape our society, for executives, managers, and public servants who carry responsibility for others, and for every follower who chooses leaders and holds them to account.</p>
+      </div>
       <div class="bio">
         <img src="../images/khalid-mekki.png" alt="">
         <div>
